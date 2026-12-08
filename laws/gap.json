@@ -1,4 +1,4 @@
 {
-  "sources": ["src/index.ts"],
+  "sources": ["src/binding.ts", "src/HotkeysProvider.ts", "src/useHotkeys.ts", "src/useHotkey.ts", "src/useAppHotkeys.ts"],
   "seed": 1
 }

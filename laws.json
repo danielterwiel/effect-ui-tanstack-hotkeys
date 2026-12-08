@@ -1,0 +1,37 @@
+{
+  "files": 1,
+  "properties": [
+    {
+      "id": "hotkeys.scopes",
+      "file": "laws/hotkeys.oracle.test.ts",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "id": "hotkeys.registrations",
+      "file": "laws/hotkeys.oracle.test.ts",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "id": "hotkeys.sequences",
+      "file": "laws/hotkeys.oracle.test.ts",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "id": "hotkeys.custom",
+      "file": "laws/hotkeys.oracle.test.ts",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0
+    }
+  ],
+  "tests": 36,
+  "passed": 36,
+  "failed": 0,
+  "failures": []
+}
