@@ -69,18 +69,18 @@ A `target` option takes an element, `document`, `window` or a `{ current }` obje
 
 ## Upstream tests that fail
 
-3 tests fail in this port. They run on every `bun run test` and stay red: nothing is skipped and no test is changed to hide it. `known-failing.json` holds the list, and `bun run check` fails when the list and the run differ. Each entry is a debt, not a pass.
+1 test fails in this port. It runs on every `bun run test` and stays red: nothing is skipped and no test is changed to hide it. `known-failing.json` holds the list, and `bun run check` fails when the list and the run differ. Each entry is a debt, not a pass.
 
 | Test file | Test | Class | Reason |
 | --- | --- | --- | --- |
-| `test/react-hotkeys/tests/useFormatForDisplay.test.tsx` | useFormatForDisplay › server renders with the provider platform mac | no-equivalent-in-effect-ui | The port is a client-side binding and the test renders the React element with react-dom/server, which has no counterpart in the test shim; a server snapshot of the platform is not part of the Effect UI binding. |
-| `test/react-hotkeys/tests/useFormatForDisplay.test.tsx` | useFormatForDisplay › server renders with the provider platform windows | no-equivalent-in-effect-ui | The port is a client-side binding and the test renders the React element with react-dom/server, which has no counterpart in the test shim; a server snapshot of the platform is not part of the Effect UI binding. |
-| `test/react-hotkeys/tests/useFormatForDisplay.test.tsx` | useFormatForDisplay › hydrates without a mismatch, then shows the client platform | not-yet-ported | The test needs a server render of the hook, a one-time warning from the server platform snapshot and a hydrating render with onRecoverableError, none of which the binding or the test shim provides yet. |
+| `test/react-hotkeys/tests/useFormatForDisplay.test.tsx` | useFormatForDisplay › hydrates without a mismatch, then shows the client platform | not-yet-ported | A real difference: the adapter has no server snapshot of the platform, so it never warns once during server rendering, and Effect UI sends no state for a HotkeysProvider (it does not encode as JSON), so the client rebuilds the tree under the provider instead of hydrating it. The output is the same as the original's. |
 
 ## Known differences
 
 - A hook is a call in a view (see "Install"), not a function call: `useHotkey` in a function body has no equivalent in Effect UI.
-- Effects of a call run after the render pass that made them, the way React's effects run after commit, but in render order of the calls (parent first) where React runs children before parents. No upstream test or oracle scenario depends on it.
+- Effects of a call run after the render pass that made them, the way React's effects run after commit, but in render order of the calls (parent first) where React runs children before parents. A hotkey set inside a click handler is registered before the next task; an oracle scenario and a native test cover it.
+- No server snapshot of the platform: React's `useFormatForDisplay` warns once when it formats during server rendering and shows `linux` on the server; this adapter shows the detected platform and never warns. Effect UI also sends no state for a `HotkeysProvider` (it does not encode as JSON), so the client builds the tree under it fresh instead of hydrating it. The output is the same. The upstream test `hydrates without a mismatch` is listed above for this.
+- The server tests of `useFormatForDisplay` run through a `renderToString` shim that renders into a detached DOM node, because `HtmlServer.renderToHtml` is asynchronous and the test calls `renderToString` synchronously.
 - `UseHotkey`, `UseHotkeys` and the others take their arguments as `props`, and a callback in `props` is compared by reference like any prop.
 
 ## How the tests run
@@ -99,8 +99,6 @@ Every number below is written by a script in this repository; the command is in 
 | 4. Screenshots of both, same states | [evidence/SCREENS.md](evidence/SCREENS.md) | `bun run screens` |
 | 5. Performance | [BENCH.md](BENCH.md) | `bun run bench` |
 
-REPLACE: remove a row whose gate this repository does not have, and say why under "What is missing".
-
 ## Development
 
 ```sh
@@ -113,12 +111,12 @@ bun run check
 
 ## Licence
 
-REPLACE: the upstream licence name. [LICENSE](LICENSE) keeps the upstream text and copyright line and adds the port's. REPLACE for Apache-2.0: say here that the files were changed, and keep `NOTICE`.
+MIT, as upstream. [LICENSE](LICENSE) keeps the upstream text and copyright line and adds the port's.
 
 ## Measured (this run, `effect` 4.2.1, Chromium 156.0.8078.4)
 
-- Gate 1: 108 upstream tests: 96 ported, 12 `not-exposed`, 0 adapted, 0 not-applicable; 3 failing and listed (server rendering of `useFormatForDisplay`). 99.7 % of lines unchanged from upstream.
-- Gate 2: 9 hand-written scenarios and 25 generated sequences, 225 steps compared, 0 mismatches. A deliberately broken port gave 10 mismatches.
-- Gate 3: 4 laws, 4 models, 162 of 319 mutants killed (50.8 %). Many survivors are Schema declarations that Effect UI never reads, and code that no law reaches yet (`UseAppHotkeyList` status, the provider's `customHotkeys` and `platform` paths, hint and recorder are covered only by upstream tests and the oracle).
+- Gate 1: 108 upstream tests: 96 ported, 12 `not-exposed`, 0 adapted, 0 not-applicable; 1 failing and listed (hydration of `useFormatForDisplay`). 99.7 % of lines unchanged from upstream.
+- Gate 2: 10 hand-written scenarios and 25 generated sequences, 228 steps compared, 0 mismatches. A deliberately broken port gave 10 mismatches.
+- Gate 3: 8 laws, 8 models (12 of 12 runs pass), 202 of 369 mutants killed (54.7 %) over all 8 source files. Survivors are mostly Schema declarations that Effect UI never reads and setup-error paths in `binding.ts` and the provider.
 - Gate 4: 4 screenshot pairs, worst difference 0.00 %.
 - Gate 5: first mount (provider and 100 registered hotkeys) 12.4 ms for the port against 10.9 ms for React (1.13x slower); 1,000 key events against 100 hotkeys, mount included, 98.4 ms against 99.1 ms; gzip of a minimal consumer 73.4 kB against 68.1 kB (1.08x larger, the Effect UI runtime included).

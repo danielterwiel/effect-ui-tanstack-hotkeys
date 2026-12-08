@@ -25,7 +25,7 @@ export declare class Cell {
     begin(): void;
     select<S, R>(store: Store<S>, select: (state: S) => R): R;
     effect(run: () => (() => void) | void, deps?: ReadonlyArray<unknown>): void;
-    flush(): void;
+    flush(again?: boolean): void;
     close(): void;
 }
 export declare const render: <A>(cell: Cell, context: unknown, run: () => A) => A;

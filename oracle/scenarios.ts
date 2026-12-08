@@ -19,6 +19,7 @@ export const suite: OracleSuite = {
       subject: "board",
       steps: [click("rebind"), key("Meta+o"), key("Meta+e"), click("reset"), key("Meta+o"), key("Meta+e")]
     },
+    { name: "a hotkey set from a click works at once", subject: "board", steps: [click("rebind"), key("Meta+e"), key("Meta+e")] },
     { name: "the recorder records a chord", subject: "board", steps: [click("record"), key("Meta+k"), key("Meta+k"), click("record"), key("Escape")] },
     { name: "the recorder can be cancelled", subject: "board", steps: [click("record"), click("cancel"), key("Meta+k")] },
     { name: "a recorded hotkey rebinds an app hotkey", subject: "board", steps: [click("record"), key("Meta+k"), key("Meta+o"), key("Meta+k")] }

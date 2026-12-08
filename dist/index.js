@@ -69,8 +69,8 @@ var Cell = class {
 			deps
 		});
 	}
-	flush() {
-		if (this.flushed === this.rendering) return;
+	flush(again = false) {
+		if (!again && this.flushed === this.rendering) return;
 		this.flushed = this.rendering;
 		const stores = new Set(this.watches.map((watch) => watch.store));
 		for (const [store, off] of this.subscribed) if (!stores.has(store)) {
@@ -117,9 +117,8 @@ var startQueued = () => {
 var render = (cell, context, run) => {
 	cell.begin();
 	const out = run();
-	if (cell.started) {
-		if (context !== cell.context) cell.flush();
-	} else if (!cell.queued) {
+	if (cell.started) cell.flush();
+	else if (!cell.queued) {
 		cell.queued = true;
 		queue.push(cell);
 	}
@@ -142,7 +141,7 @@ var watching = (cell, input, tick) => [Subscription.direct("binding", identityOf
 }), Subscription.direct("rendered", `${tick}:${identityOf(input)}`, null, () => ({
 	start: () => {
 		startQueued();
-		cell.flush();
+		cell.flush(true);
 	},
 	close: () => {}
 }))];

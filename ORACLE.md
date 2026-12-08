@@ -6,9 +6,9 @@ Result: **PASS**
 
 | Measure | Count |
 | --- | --- |
-| Scenarios hand-written | 9 |
+| Scenarios hand-written | 10 |
 | Scenarios generated (sequences run, shrinking included) | 25 |
-| Steps compared | 225 |
+| Steps compared | 228 |
 | Mismatches | 0 |
 
 ## What is compared
@@ -35,6 +35,7 @@ Tags, every attribute (`role`, `aria-*`, `data-*` and the rest), text, the value
 | useHotkeys registers several | `board` | real | 3 | 3 | equal |
 | an exclusive scope suspends the others | `board` | real | 7 | 7 | equal |
 | a custom hotkey moves the registration | `board` | real | 6 | 6 | equal |
+| a hotkey set from a click works at once | `board` | real | 3 | 3 | equal |
 | the recorder records a chord | `board` | real | 5 | 5 | equal |
 | the recorder can be cancelled | `board` | real | 3 | 3 | equal |
 | a recorded hotkey rebinds an app hotkey | `board` | real | 4 | 4 | equal |

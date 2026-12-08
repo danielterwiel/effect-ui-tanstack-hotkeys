@@ -23,7 +23,9 @@ const portSettings = {
       exact("react", "test-support/react.ts"),
       exact("react/jsx-runtime", "test-support/jsx-runtime.ts"),
       exact("react/jsx-dev-runtime", "test-support/jsx-dev-runtime.ts"),
-      exact("@testing-library/react", "test-support/testing-library.ts")
+      exact("@testing-library/react", "test-support/testing-library.ts"),
+      exact("@tanstack/react-store", "test-support/react-store.ts"),
+      exact("react-dom/server", "test-support/react-dom-server.ts")
     ]
   },
   oxc: { jsx: { runtime: "automatic" as const, importSource: "react" } }

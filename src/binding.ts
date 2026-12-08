@@ -86,8 +86,8 @@ export class Cell {
     this.pending.push({ run, deps })
   }
 
-  flush(): void {
-    if (this.flushed === this.rendering) return
+  flush(again = false): void {
+    if (!again && this.flushed === this.rendering) return
     this.flushed = this.rendering
     const stores = new Set(this.watches.map((watch) => watch.store))
     for (const [store, off] of this.subscribed) {
@@ -137,9 +137,8 @@ const startQueued = (): void => {
 export const render = <A>(cell: Cell, context: unknown, run: () => A): A => {
   cell.begin()
   const out = run()
-  if (cell.started) {
-    if (context !== cell.context) cell.flush()
-  } else if (!cell.queued) {
+  if (cell.started) cell.flush()
+  else if (!cell.queued) {
     cell.queued = true
     queue.push(cell)
   }
@@ -166,7 +165,7 @@ export const watching = (cell: Cell, input: object, tick: number) => [
   Subscription.direct<null, never>("rendered", `${tick}:${identityOf(input)}`, null, () => ({
     start: () => {
       startQueued()
-      cell.flush()
+      cell.flush(true)
     },
     close: () => {}
   }))

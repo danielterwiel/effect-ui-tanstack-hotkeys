@@ -2,7 +2,7 @@ import { differs, oracleProperty, pass } from "@tanstack/oracles"
 import { render, fireEvent, act } from "effect-ui-harness"
 import fc from "fast-check"
 import { vi } from "vitest"
-import { Custom, Rack, Scopes, Sequence, customApi, fired, press, registrations, reset, snapshot } from "./fixture.ts"
+import { Custom, Format, Hint, List, Rack, Recorder, Scopes, Sequence, customApi, fired, press, recorderApi, registrations, reset } from "./fixture.ts"
 import { find, observeOrThrown } from "./support.ts"
 
 
@@ -26,10 +26,10 @@ const scopeModel = (plan: { readonly actions: ReadonlyArray<ScopeAction> }): Rea
     else if (action.type === "mode") state.mode = action.mode
     else {
       const dialogActive = state.dialogOn && state.dialogEnabled
-      const suspended = dialogActive && state.mode === 1
-      const globalSuspended = dialogActive && state.mode >= 1
+      const globalSuspended = dialogActive && state.mode === 1
+      const pageSuspended = dialogActive && state.mode >= 1
       if (action.key === "a" && !globalSuspended) counts.a += 1
-      if (action.key === "b" && state.pageOn && !suspended) counts.b += 1
+      if (action.key === "b" && state.pageOn && !pageSuspended) counts.b += 1
       if (action.key === "c" && dialogActive) counts.c += 1
     }
     seen.push([counts.a, counts.b, counts.c])
@@ -51,6 +51,19 @@ oracleProperty<{ readonly actions: ReadonlyArray<ScopeAction> }, ReadonlyArray<R
     runs: 40,
     fixedSeeds: [1, 2],
     fixed: [
+      {
+        name: "allow global keeps global and suspends page",
+        history: {
+          actions: [
+            { type: "toggle", field: "pageOn" },
+            { type: "toggle", field: "dialogOn" },
+            { type: "mode", mode: 2 },
+            { type: "press", key: "a" },
+            { type: "press", key: "b" },
+            { type: "press", key: "c" }
+          ]
+        }
+      },
       {
         name: "dialog suspends global",
         history: {
@@ -309,3 +322,197 @@ oracleProperty<{ readonly actions: ReadonlyArray<CustomAction> }, ReadonlyArray<
   ]
 })
 
+
+type HintAction = "present" | "enabled" | "hold" | "release"
+
+oracleProperty<{ readonly actions: ReadonlyArray<HintAction> }, ReadonlyArray<string>>({
+  id: "hotkeys.hint",
+  law: {
+    statement:
+      "A shortcut's hint shows only while some registration of it is enabled and its modifier is held; unregistered or disabled shortcuts never show it, whatever is held.",
+    authority: "The React original: useHotkeyHint is true when the hotkey has an enabled registration and the held modifiers reveal it.",
+    limits: "One chord, Alt+K, one registration."
+  },
+  owns: ["src/useHotkeyHint.ts", "src/binding.ts"],
+  histories: {
+    arbitrary: fc.record({ actions: fc.array(fc.constantFrom<HintAction>("present", "enabled", "hold", "release"), { maxLength: 12 }) }),
+    runs: 40,
+    fixedSeeds: [1, 2],
+    fixed: [{ name: "held before registered", history: { actions: ["hold", "present", "enabled", "enabled", "release"] } }]
+  },
+  model: (plan) => {
+    let present = false
+    let enabled = true
+    let held = false
+    return plan.actions.map((action) => {
+      if (action === "present") present = !present
+      else if (action === "enabled") enabled = !enabled
+      else held = action === "hold"
+      return String(present && enabled && held)
+    })
+  },
+  driver: (plan, observe) =>
+    observeOrThrown(observe, "hint after every action", () => {
+      reset()
+      const view = render(Hint)
+      const seen: Array<string> = []
+      for (const action of plan.actions) {
+        if (action === "present" || action === "enabled") fireEvent.click(find(view.container, action))
+        else if (action === "hold") act(() => void document.dispatchEvent(new KeyboardEvent("keydown", { key: "Alt", altKey: true, bubbles: true })))
+        else act(() => void document.dispatchEvent(new KeyboardEvent("keyup", { key: "Alt", bubbles: true })))
+        seen.push(find(view.container, "hint").textContent ?? "")
+      }
+      view.unmount()
+      return seen
+    }),
+  check: (_plan, observations, expected) => differs("hint after every action", "hint", observations[0]?.value, expected) ?? pass,
+  calibrations: [
+    {
+      name: "registration ignored",
+      law: "hint",
+      history: { fixed: "held before registered" },
+      corrupt: (trace) => trace.map((each) => ({ ...each, value: ["true", "true", "true", "true", "false"] }))
+    }
+  ]
+})
+
+oracleProperty<{ readonly actions: ReadonlyArray<HintAction | "unbind" | "rebind"> }, ReadonlyArray<string>>({
+  id: "hotkeys.list",
+  law: {
+    statement:
+      "The app hotkey list names every declared hotkey: inactive while no component registers it, active while an enabled registration exists, disabled while only a disabled one exists, and unbound while the user has cleared its hotkey.",
+    authority: "The React original: useAppHotkeyList with the status of AppHotkeysStore.getList over the manager's registrations.",
+    limits: "Two declared hotkeys, only doc.save ever registered."
+  },
+  owns: ["src/useAppHotkeys.ts", "src/binding.ts", "src/HotkeysProvider.ts"],
+  histories: {
+    arbitrary: fc.record({ actions: fc.array(fc.constantFrom<HintAction | "unbind" | "rebind">("present", "enabled", "unbind", "rebind"), { maxLength: 12 }) }),
+    runs: 40,
+    fixedSeeds: [1, 2],
+    fixed: [{ name: "register, disable, unbind", history: { actions: ["present", "enabled", "unbind", "rebind", "enabled"] } }]
+  },
+  model: (plan) => {
+    let present = false
+    let enabled = true
+    let unbound = false
+    return plan.actions.map((action) => {
+      if (action === "present") present = !present
+      else if (action === "enabled") enabled = !enabled
+      else if (action === "unbind") unbound = true
+      else if (action === "rebind") unbound = false
+      const save = unbound ? "unbound" : !present ? "inactive" : enabled ? "active" : "disabled"
+      return `doc.save=${save},doc.open=inactive`
+    })
+  },
+  driver: (plan, observe) =>
+    observeOrThrown(observe, "statuses after every action", () => {
+      reset()
+      const view = render(List)
+      const seen: Array<string> = []
+      for (const action of plan.actions) {
+        if (action === "present" || action === "enabled") fireEvent.click(find(view.container, action))
+        else if (action === "unbind") act(() => void customApi.current!.setCustomHotkey("doc.save", null))
+        else if (action === "rebind") act(() => void customApi.current!.resetCustomHotkey("doc.save"))
+        seen.push(find(view.container, "statuses").textContent ?? "")
+      }
+      view.unmount()
+      return seen
+    }),
+  check: (_plan, observations, expected) => differs("statuses after every action", "list", observations[0]?.value, expected) ?? pass,
+  calibrations: [
+    {
+      name: "disabled shown active",
+      law: "list",
+      history: { fixed: "register, disable, unbind" },
+      corrupt: (trace) =>
+        trace.map((each) => ({ ...each, value: ["doc.save=active,doc.open=inactive", "doc.save=active,doc.open=inactive", "doc.save=unbound,doc.open=inactive", "doc.save=active,doc.open=inactive", "doc.save=active,doc.open=inactive"] }))
+    }
+  ]
+})
+
+type RecorderAction = "start" | "cancel" | "stop" | "chord" | "escape"
+
+oracleProperty<{ readonly actions: ReadonlyArray<RecorderAction> }, ReadonlyArray<string>>({
+  id: "hotkeys.recorder",
+  law: {
+    statement:
+      "The recorder records the first chord pressed while it is recording and then stops; Escape and cancel and stop end a recording without recording; keys pressed while idle record nothing; the recorded hotkey stays until recording starts again or is cancelled or stopped.",
+    authority: "The React original: useHotkeyRecorder with the default maxSteps of 1.",
+    limits: "One chord, Mod+K on the mac platform; no sequences."
+  },
+  owns: ["src/useHotkeyRecorder.ts", "src/binding.ts"],
+  histories: {
+    arbitrary: fc.record({ actions: fc.array(fc.constantFrom<RecorderAction>("start", "cancel", "stop", "chord", "escape"), { maxLength: 12 }) }),
+    runs: 40,
+    fixedSeeds: [1, 2],
+    fixed: [{ name: "record then idle chord", history: { actions: ["chord", "start", "escape", "start", "chord", "start", "cancel"] } }]
+  },
+  model: (plan) => {
+    let recording = false
+    let recorded = ""
+    return plan.actions.map((action) => {
+      if (action === "start") {
+        recording = true
+        recorded = ""
+      } else if (action === "cancel" || action === "stop") {
+        recording = false
+        recorded = ""
+      } else if (action === "escape") {
+        if (recording) recorded = ""
+        recording = false
+      }
+      else if (recording) {
+        recording = false
+        recorded = "set"
+      }
+      return `${recording}:${recorded}`
+    })
+  },
+  driver: (plan, observe) =>
+    observeOrThrown(observe, "recorder after every action", () => {
+      reset()
+      const view = render(Recorder)
+      const seen: Array<string> = []
+      for (const action of plan.actions) {
+        const api = recorderApi.current!
+        if (action === "start") act(() => void api.startRecording())
+        else if (action === "cancel") act(() => void api.cancelRecording())
+        else if (action === "stop") act(() => void api.stopRecording())
+        else if (action === "escape") press("Escape")
+        else press("k", { metaKey: true, code: "KeyK" })
+        seen.push(find(view.container, "recording").textContent ?? "")
+      }
+      view.unmount()
+      return seen
+    }),
+  check: (_plan, observations, expected) => differs("recorder after every action", "recorder", observations[0]?.value, expected) ?? pass,
+  calibrations: [
+    {
+      name: "keeps recording after a chord",
+      law: "recorder",
+      history: { fixed: "record then idle chord" },
+      corrupt: (trace) => trace.map((each) => ({ ...each, value: ["false:", "true:", "false:", "true:", "true:set", "true:", "false:"] }))
+    }
+  ]
+})
+
+oracleProperty<{ readonly platform: "mac" | "windows" | undefined }, string>({
+  id: "hotkeys.format",
+  law: {
+    statement: "The label of Mod+S is the provider's platform's: a mac symbol on mac and Ctrl+S on windows; a platform passed to the formatter is used when the provider has none.",
+    authority: "The React original: useFormatForDisplay with the provider's defaultOptions.platform.",
+    limits: "One hotkey, two platforms."
+  },
+  owns: ["src/useFormatForDisplay.ts", "src/binding.ts"],
+  histories: [{ platform: "mac" }, { platform: "windows" }, { platform: undefined }],
+  model: (plan) => (plan.platform === "windows" ? "Ctrl+S" : "\u2318 S"),
+  driver: (plan, observe) =>
+    observeOrThrown(observe, "label", () => {
+      const view = render(Format, { props: plan.platform === undefined ? {} : { platform: plan.platform } })
+      const label = find(view.container, "label").textContent ?? ""
+      view.unmount()
+      return label
+    }),
+  check: (_plan, observations, expected) => differs("label", "format", observations[0]?.value, expected) ?? pass,
+  calibrations: [{ name: "wrong platform", law: "format", history: { enumerated: 0 }, corrupt: (trace) => trace.map((each) => ({ ...each, value: "Ctrl+S" })) }]
+})

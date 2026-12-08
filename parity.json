@@ -6,19 +6,19 @@
   "totals": {
     "upstreamFiles": 16,
     "upstreamTests": 108,
-    "ported": 96,
+    "ported": 97,
     "adapted": 0,
     "notApplicable": 0,
-    "notExposed": 12,
+    "notExposed": 11,
     "missing": 0,
-    "knownFailing": 2,
-    "knownFailingEntries": 3,
+    "knownFailing": 1,
+    "knownFailingEntries": 1,
     "knownFailingOutsideOriginals": 0,
     "skippedUpstream": 0,
     "fewerExpectsWithReason": 0,
     "extraPortTests": 0,
-    "pairedUpstreamLines": 2542,
-    "pairedUnchangedLines": 2535,
+    "pairedUpstreamLines": 2611,
+    "pairedUnchangedLines": 2571,
     "problems": 0
   },
   "problems": [],
@@ -906,7 +906,7 @@
     },
     {
       "file": "upstream/react-hotkeys/tests/stores.test.tsx",
-      "portFile": null,
+      "portFile": "test/react-hotkeys/tests/stores.test.tsx",
       "tests": [
         {
           "describes": [
@@ -915,16 +915,16 @@
           "title": "work with useSelector from @tanstack/react-store",
           "occurrence": 0,
           "upstreamLine": 25,
-          "portLine": null,
+          "portLine": 24,
           "skippedUpstream": false,
           "knownFailing": [],
-          "status": "not-exposed",
+          "status": "ported",
           "reason": null,
           "concept": null,
-          "api": "useHotkeyRegistrations, useKeyHold",
-          "bodyChanged": null,
+          "api": null,
+          "bodyChanged": false,
           "upstreamExpects": 2,
-          "portExpects": null,
+          "portExpects": 2,
           "fewerExpectsReason": null
         },
         {
@@ -940,7 +940,7 @@
           "status": "not-exposed",
           "reason": null,
           "concept": null,
-          "api": "useHotkeyRegistrations, useKeyHold",
+          "api": "useKeyHold",
           "bodyChanged": null,
           "upstreamExpects": 4,
           "portExpects": null,
@@ -959,7 +959,7 @@
           "status": "not-exposed",
           "reason": null,
           "concept": null,
-          "api": "useHotkeyRegistrations, useKeyHold",
+          "api": "useHotkeyRegistrations",
           "bodyChanged": null,
           "upstreamExpects": 4,
           "portExpects": null,
@@ -967,17 +967,17 @@
         }
       ],
       "counts": {
-        "ported": 0,
+        "ported": 1,
         "adapted": 0,
         "not-applicable": 0,
-        "not-exposed": 3,
+        "not-exposed": 2,
         "missing": 0
       },
       "knownFailing": 0,
       "extraPortTests": 0,
       "upstreamLines": 69,
-      "unchangedLines": null,
-      "outsideChanged": null
+      "unchangedLines": 36,
+      "outsideChanged": false
     },
     {
       "file": "upstream/react-hotkeys/tests/unset-values.test.tsx",
@@ -1143,30 +1143,7 @@
           "upstreamLine": 56,
           "portLine": 56,
           "skippedUpstream": false,
-          "knownFailing": [
-            {
-              "index": 0,
-              "file": "test/react-hotkeys/tests/useFormatForDisplay.test.tsx",
-              "titles": [
-                "useFormatForDisplay",
-                "server renders with the provider platform mac"
-              ],
-              "occurrence": 1,
-              "class": "no-equivalent-in-effect-ui",
-              "reason": "The port is a client-side binding and the test renders the React element with react-dom/server, which has no counterpart in the test shim; a server snapshot of the platform is not part of the Effect UI binding."
-            },
-            {
-              "index": 1,
-              "file": "test/react-hotkeys/tests/useFormatForDisplay.test.tsx",
-              "titles": [
-                "useFormatForDisplay",
-                "server renders with the provider platform windows"
-              ],
-              "occurrence": 1,
-              "class": "no-equivalent-in-effect-ui",
-              "reason": "The port is a client-side binding and the test renders the React element with react-dom/server, which has no counterpart in the test shim; a server snapshot of the platform is not part of the Effect UI binding."
-            }
-          ],
+          "knownFailing": [],
           "status": "ported",
           "reason": null,
           "concept": null,
@@ -1244,7 +1221,7 @@
           "skippedUpstream": false,
           "knownFailing": [
             {
-              "index": 2,
+              "index": 0,
               "file": "test/react-hotkeys/tests/useFormatForDisplay.test.tsx",
               "titles": [
                 "useFormatForDisplay",
@@ -1252,7 +1229,7 @@
               ],
               "occurrence": 1,
               "class": "not-yet-ported",
-              "reason": "The test needs a server render of the hook, a one-time warning from the server platform snapshot and a hydrating render with onRecoverableError, none of which the binding or the test shim provides yet."
+              "reason": "A real difference: the adapter has no server snapshot of the platform, so it never warns once during server rendering, and Effect UI sends no state for a HotkeysProvider (it does not encode as JSON), so the client rebuilds the tree under the provider instead of hydrating it. The output is the same as the original's."
             }
           ],
           "status": "ported",
@@ -1329,7 +1306,7 @@
         "not-exposed": 0,
         "missing": 0
       },
-      "knownFailing": 2,
+      "knownFailing": 1,
       "extraPortTests": 0,
       "upstreamLines": 152,
       "unchangedLines": 152,

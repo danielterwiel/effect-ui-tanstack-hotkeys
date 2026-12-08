@@ -1,14 +1,24 @@
 import { Schema } from "effect"
 import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
-import { HotkeyManager, defineAppHotkeys } from "@tanstack/hotkeys"
+import { HotkeyManager, KeyStateTracker, defineAppHotkeys } from "@tanstack/hotkeys"
 import { act, fireEvent } from "effect-ui-harness"
-import { HotkeysProvider, UseCustomHotkeys, UseHotkey, UseHotkeys } from "../src/index.ts"
+import {
+  HotkeysProvider,
+  UseAppHotkeyList,
+  UseCustomHotkeys,
+  UseFormatForDisplay,
+  UseHotkey,
+  UseHotkeyHint,
+  UseHotkeyRecorder,
+  UseHotkeys
+} from "../src/index.ts"
 
 export const fired = { a: 0, b: 0, c: 0, j: 0, k: 0, l: 0, seq: 0, save: 0, open: 0 }
 
 export const reset = (): void => {
   HotkeyManager.resetInstance()
+  KeyStateTracker.resetInstance()
   for (const name of Object.keys(fired)) fired[name as keyof typeof fired] = 0
 }
 
@@ -162,6 +172,123 @@ export const Custom = Html.component({ name: "Custom", model: Schema.Null, messa
                 UseHotkey(h, { key: "open", props: { hotkey: app["doc.open"], callback: count("open") }, view: () => h.div })
             })
           }
+        })
+    })
+})
+
+const Flags = UiSchema.TaggedEnum({ Present: {}, Enabled: {} })
+
+export const Hint = Html.component({
+  name: "Hint",
+  model: Schema.Struct({ present: Schema.Boolean, enabled: Schema.Boolean }),
+  message: Flags
+}).make({
+  init: () => ({ present: false, enabled: true }),
+  update: {
+    Present: ($) => $.evolve({ present: (value) => !value }),
+    Enabled: ($) => $.evolve({ enabled: (value) => !value })
+  },
+  view: (h, model) =>
+    HotkeysProvider(h, {
+      key: "root",
+      props: { defaultOptions: { platform: "mac" } },
+      view: () =>
+        UseHotkey(h, {
+          key: "registered",
+          props: { hotkey: model.present ? "Alt+K" : undefined, callback: () => {}, options: { enabled: model.enabled } },
+          view: () =>
+            UseHotkeyHint(h, {
+              key: "hint",
+              props: { hotkey: "Alt+K" },
+              view: (hint) =>
+                h.div.children(
+                  h.output.attr("data-testid", "hint").children(String(hint)),
+                  h.button.attr("data-testid", "present").on("click", Flags.Present()).children("present"),
+                  h.button.attr("data-testid", "enabled").on("click", Flags.Enabled()).children("enabled")
+                )
+            })
+        })
+    })
+})
+
+export const List = Html.component({
+  name: "List",
+  model: Schema.Struct({ present: Schema.Boolean, enabled: Schema.Boolean }),
+  message: Flags
+}).make({
+  init: () => ({ present: false, enabled: true }),
+  update: {
+    Present: ($) => $.evolve({ present: (value) => !value }),
+    Enabled: ($) => $.evolve({ enabled: (value) => !value })
+  },
+  view: (h, model) =>
+    HotkeysProvider(h, {
+      key: "root",
+      props: { appHotkeys: app, defaultOptions: { platform: "mac" } },
+      view: () =>
+        UseCustomHotkeys(h, {
+          key: "custom",
+          props: {},
+          view: (custom) =>
+            UseAppHotkeyList(h, {
+              key: "list",
+              props: {},
+              view: (list) => {
+                customApi.current = custom
+                return UseHotkey(h, {
+                  key: "save",
+                  props: { hotkey: model.present ? app["doc.save"] : undefined, callback: () => {}, options: { enabled: model.enabled } },
+                  view: () =>
+                    h.div.children(
+                      h.output.attr("data-testid", "statuses").children(list.map((item: any) => `${item.appHotkey.id}=${item.status}`).join(",")),
+                      h.button.attr("data-testid", "present").on("click", Flags.Present()).children("present"),
+                      h.button.attr("data-testid", "enabled").on("click", Flags.Enabled()).children("enabled")
+                    )
+                })
+              }
+            })
+        })
+    })
+})
+
+export const recorderApi: { current: { readonly [name: string]: any } | undefined } = { current: undefined }
+
+export const Recorder = Html.component({ name: "Recorder", model: Schema.Null, message: Schema.Never }).make({
+  init: () => null,
+  update: ($) => $.model,
+  view: (h) =>
+    HotkeysProvider(h, {
+      key: "root",
+      props: { defaultOptions: { platform: "mac" } },
+      view: () =>
+        UseHotkeyRecorder(h, {
+          key: "recorder",
+          props: { onRecord: () => {} },
+          view: (recorder) => {
+            recorderApi.current = recorder
+            return h.output.attr("data-testid", "recording").children(`${recorder.isRecording}:${recorder.recordedHotkey ? "set" : ""}`)
+          }
+        })
+    })
+})
+
+export const Format = Html.component({
+  name: "Format",
+  props: Schema.Struct({ platform: Schema.optional(Schema.Literals(["mac", "windows"])) }),
+  model: Schema.Null,
+  message: Schema.Never
+}).make({
+  init: () => null,
+  update: ($) => $.model,
+  view: (h) =>
+    HotkeysProvider(h, {
+      key: "root",
+      props: h.props.platform === undefined ? {} : { defaultOptions: { platform: h.props.platform } },
+      view: () =>
+        UseFormatForDisplay(h, {
+          key: "format",
+          props: {},
+          view: (format) => h.output.attr("data-testid", "label").children(format("Mod+S", h.props.platform === undefined ? { platform: "mac" } : {}))
         })
     })
 })

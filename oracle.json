@@ -67,6 +67,14 @@
       "mismatch": null
     },
     {
+      "name": "a hotkey set from a click works at once",
+      "subject": "board",
+      "clock": "real",
+      "steps": 3,
+      "stepsCompared": 3,
+      "mismatch": null
+    },
+    {
       "name": "the recorder records a chord",
       "subject": "board",
       "clock": "real",
@@ -109,9 +117,9 @@
   ],
   "problems": [],
   "totals": {
-    "handWritten": 9,
+    "handWritten": 10,
     "generatedSequences": 25,
-    "stepsCompared": 225,
+    "stepsCompared": 228,
     "mismatches": 0
   }
 }

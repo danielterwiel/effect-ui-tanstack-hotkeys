@@ -4,8 +4,8 @@
     {
       "id": "hotkeys.scopes",
       "file": "laws/hotkeys.oracle.test.ts",
-      "tests": 9,
-      "passed": 9,
+      "tests": 11,
+      "passed": 11,
       "failed": 0
     },
     {
@@ -28,10 +28,38 @@
       "tests": 9,
       "passed": 9,
       "failed": 0
+    },
+    {
+      "id": "hotkeys.hint",
+      "file": "laws/hotkeys.oracle.test.ts",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "id": "hotkeys.list",
+      "file": "laws/hotkeys.oracle.test.ts",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "id": "hotkeys.recorder",
+      "file": "laws/hotkeys.oracle.test.ts",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "id": "hotkeys.format",
+      "file": "laws/hotkeys.oracle.test.ts",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0
     }
   ],
-  "tests": 36,
-  "passed": 36,
+  "tests": 70,
+  "passed": 70,
   "failed": 0,
   "failures": []
 }

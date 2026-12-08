@@ -1,4 +1,13 @@
 {
-  "sources": ["src/binding.ts", "src/HotkeysProvider.ts", "src/useHotkeys.ts", "src/useHotkey.ts", "src/useAppHotkeys.ts"],
+  "sources": [
+    "src/binding.ts",
+    "src/HotkeysProvider.ts",
+    "src/useHotkeys.ts",
+    "src/useHotkey.ts",
+    "src/useAppHotkeys.ts",
+    "src/useFormatForDisplay.ts",
+    "src/useHotkeyHint.ts",
+    "src/useHotkeyRecorder.ts"
+  ],
   "seed": 1
 }
