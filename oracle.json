@@ -23,135 +23,72 @@
       "subject": "board",
       "clock": "real",
       "steps": 4,
-      "stepsCompared": 0,
-      "mismatch": {
-        "step": 0,
-        "action": "mount",
-        "kinds": [
-          "dom"
-        ],
-        "diff": "focus: original (nothing), port (nothing)\n\n--- original DOM\n+++ port DOM\n@@ -35,7 +35,7 @@\n           \"reset\"\n         <ul data-testid=\"list\">\n           <li>\n-            \"Save:⌘ S:active\"\n+            \"Save:⌘ S:inactive\"\n           <li>\n-            \"Open:⌘ O:active\"\n+            \"Open:⌘ O:inactive\"\n     \"\\n  \\n\\n\""
-      }
+      "stepsCompared": 4,
+      "mismatch": null
     },
     {
       "name": "a sequence needs both steps",
       "subject": "board",
       "clock": "real",
       "steps": 6,
-      "stepsCompared": 0,
-      "mismatch": {
-        "step": 0,
-        "action": "mount",
-        "kinds": [
-          "dom"
-        ],
-        "diff": "focus: original (nothing), port (nothing)\n\n--- original DOM\n+++ port DOM\n@@ -35,7 +35,7 @@\n           \"reset\"\n         <ul data-testid=\"list\">\n           <li>\n-            \"Save:⌘ S:active\"\n+            \"Save:⌘ S:inactive\"\n           <li>\n-            \"Open:⌘ O:active\"\n+            \"Open:⌘ O:inactive\"\n     \"\\n  \\n\\n\""
-      }
+      "stepsCompared": 6,
+      "mismatch": null
     },
     {
       "name": "a disabled hotkey stays quiet",
       "subject": "board",
       "clock": "real",
       "steps": 5,
-      "stepsCompared": 0,
-      "mismatch": {
-        "step": 0,
-        "action": "mount",
-        "kinds": [
-          "dom"
-        ],
-        "diff": "focus: original (nothing), port (nothing)\n\n--- original DOM\n+++ port DOM\n@@ -35,7 +35,7 @@\n           \"reset\"\n         <ul data-testid=\"list\">\n           <li>\n-            \"Save:⌘ S:active\"\n+            \"Save:⌘ S:inactive\"\n           <li>\n-            \"Open:⌘ O:active\"\n+            \"Open:⌘ O:inactive\"\n     \"\\n  \\n\\n\""
-      }
+      "stepsCompared": 5,
+      "mismatch": null
     },
     {
       "name": "useHotkeys registers several",
       "subject": "board",
       "clock": "real",
       "steps": 3,
-      "stepsCompared": 0,
-      "mismatch": {
-        "step": 0,
-        "action": "mount",
-        "kinds": [
-          "dom"
-        ],
-        "diff": "focus: original (nothing), port (nothing)\n\n--- original DOM\n+++ port DOM\n@@ -35,7 +35,7 @@\n           \"reset\"\n         <ul data-testid=\"list\">\n           <li>\n-            \"Save:⌘ S:active\"\n+            \"Save:⌘ S:inactive\"\n           <li>\n-            \"Open:⌘ O:active\"\n+            \"Open:⌘ O:inactive\"\n     \"\\n  \\n\\n\""
-      }
+      "stepsCompared": 3,
+      "mismatch": null
     },
     {
       "name": "an exclusive scope suspends the others",
       "subject": "board",
       "clock": "real",
       "steps": 7,
-      "stepsCompared": 0,
-      "mismatch": {
-        "step": 0,
-        "action": "mount",
-        "kinds": [
-          "dom"
-        ],
-        "diff": "focus: original (nothing), port (nothing)\n\n--- original DOM\n+++ port DOM\n@@ -35,7 +35,7 @@\n           \"reset\"\n         <ul data-testid=\"list\">\n           <li>\n-            \"Save:⌘ S:active\"\n+            \"Save:⌘ S:inactive\"\n           <li>\n-            \"Open:⌘ O:active\"\n+            \"Open:⌘ O:inactive\"\n     \"\\n  \\n\\n\""
-      }
+      "stepsCompared": 7,
+      "mismatch": null
     },
     {
       "name": "a custom hotkey moves the registration",
       "subject": "board",
       "clock": "real",
       "steps": 6,
-      "stepsCompared": 0,
-      "mismatch": {
-        "step": 0,
-        "action": "mount",
-        "kinds": [
-          "dom"
-        ],
-        "diff": "focus: original (nothing), port (nothing)\n\n--- original DOM\n+++ port DOM\n@@ -35,7 +35,7 @@\n           \"reset\"\n         <ul data-testid=\"list\">\n           <li>\n-            \"Save:⌘ S:active\"\n+            \"Save:⌘ S:inactive\"\n           <li>\n-            \"Open:⌘ O:active\"\n+            \"Open:⌘ O:inactive\"\n     \"\\n  \\n\\n\""
-      }
+      "stepsCompared": 6,
+      "mismatch": null
     },
     {
       "name": "the recorder records a chord",
       "subject": "board",
       "clock": "real",
       "steps": 5,
-      "stepsCompared": 0,
-      "mismatch": {
-        "step": 0,
-        "action": "mount",
-        "kinds": [
-          "dom"
-        ],
-        "diff": "focus: original (nothing), port (nothing)\n\n--- original DOM\n+++ port DOM\n@@ -35,7 +35,7 @@\n           \"reset\"\n         <ul data-testid=\"list\">\n           <li>\n-            \"Save:⌘ S:active\"\n+            \"Save:⌘ S:inactive\"\n           <li>\n-            \"Open:⌘ O:active\"\n+            \"Open:⌘ O:inactive\"\n     \"\\n  \\n\\n\""
-      }
+      "stepsCompared": 5,
+      "mismatch": null
     },
     {
       "name": "the recorder can be cancelled",
       "subject": "board",
       "clock": "real",
       "steps": 3,
-      "stepsCompared": 0,
-      "mismatch": {
-        "step": 0,
-        "action": "mount",
-        "kinds": [
-          "dom"
-        ],
-        "diff": "focus: original (nothing), port (nothing)\n\n--- original DOM\n+++ port DOM\n@@ -35,7 +35,7 @@\n           \"reset\"\n         <ul data-testid=\"list\">\n           <li>\n-            \"Save:⌘ S:active\"\n+            \"Save:⌘ S:inactive\"\n           <li>\n-            \"Open:⌘ O:active\"\n+            \"Open:⌘ O:inactive\"\n     \"\\n  \\n\\n\""
-      }
+      "stepsCompared": 3,
+      "mismatch": null
     },
     {
       "name": "a recorded hotkey rebinds an app hotkey",
       "subject": "board",
       "clock": "real",
       "steps": 4,
-      "stepsCompared": 0,
-      "mismatch": {
-        "step": 0,
-        "action": "mount",
-        "kinds": [
-          "dom"
-        ],
-        "diff": "focus: original (nothing), port (nothing)\n\n--- original DOM\n+++ port DOM\n@@ -35,7 +35,7 @@\n           \"reset\"\n         <ul data-testid=\"list\">\n           <li>\n-            \"Save:⌘ S:active\"\n+            \"Save:⌘ S:inactive\"\n           <li>\n-            \"Open:⌘ O:active\"\n+            \"Open:⌘ O:inactive\"\n     \"\\n  \\n\\n\""
-      }
+      "stepsCompared": 4,
+      "mismatch": null
     }
   ],
   "generated": [
@@ -160,30 +97,21 @@
       "subject": "board",
       "clock": "real",
       "seed": 20261208,
-      "path": "0:0:0",
+      "path": null,
       "sequencesRequested": 25,
-      "sequencesRun": 3,
-      "longestSequence": 5,
-      "stepsCompared": 0,
-      "shrinks": 2,
-      "counterexample": [
-        "key Meta+s"
-      ],
-      "mismatch": {
-        "step": 0,
-        "action": "mount",
-        "kinds": [
-          "dom"
-        ],
-        "diff": "focus: original (nothing), port (nothing)\n\n--- original DOM\n+++ port DOM\n@@ -35,7 +35,7 @@\n           \"reset\"\n         <ul data-testid=\"list\">\n           <li>\n-            \"Save:⌘ S:active\"\n+            \"Save:⌘ S:inactive\"\n           <li>\n-            \"Open:⌘ O:active\"\n+            \"Open:⌘ O:inactive\"\n     \"\\n  \\n\\n\""
-      }
+      "sequencesRun": 25,
+      "longestSequence": 12,
+      "stepsCompared": 182,
+      "shrinks": 0,
+      "counterexample": null,
+      "mismatch": null
     }
   ],
   "problems": [],
   "totals": {
     "handWritten": 9,
-    "generatedSequences": 3,
-    "stepsCompared": 0,
-    "mismatches": 10
+    "generatedSequences": 25,
+    "stepsCompared": 225,
+    "mismatches": 0
   }
 }
