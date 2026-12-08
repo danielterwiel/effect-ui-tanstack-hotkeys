@@ -1,0 +1,31 @@
+{
+  "tests": [
+    {
+      "file": "test/react-hotkeys/tests/useFormatForDisplay.test.tsx",
+      "titles": [
+        "useFormatForDisplay",
+        "server renders with the provider platform mac"
+      ],
+      "class": "no-equivalent-in-effect-ui",
+      "reason": "The port is a client-side binding and the test renders the React element with react-dom/server, which has no counterpart in the test shim; a server snapshot of the platform is not part of the Effect UI binding."
+    },
+    {
+      "file": "test/react-hotkeys/tests/useFormatForDisplay.test.tsx",
+      "titles": [
+        "useFormatForDisplay",
+        "server renders with the provider platform windows"
+      ],
+      "class": "no-equivalent-in-effect-ui",
+      "reason": "The port is a client-side binding and the test renders the React element with react-dom/server, which has no counterpart in the test shim; a server snapshot of the platform is not part of the Effect UI binding."
+    },
+    {
+      "file": "test/react-hotkeys/tests/useFormatForDisplay.test.tsx",
+      "titles": [
+        "useFormatForDisplay",
+        "hydrates without a mismatch, then shows the client platform"
+      ],
+      "class": "not-yet-ported",
+      "reason": "The test needs a server render of the hook, a one-time warning from the server platform snapshot and a hydrating render with onRecoverableError, none of which the binding or the test shim provides yet."
+    }
+  ]
+}

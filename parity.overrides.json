@@ -1,0 +1,8 @@
+{
+  "overrides": [
+    { "kind": "not-exposed", "file": "upstream/react-hotkeys/tests/stores.test.tsx", "api": "useHotkeyRegistrations, useKeyHold" },
+    { "kind": "not-exposed", "file": "upstream/react-hotkeys/tests/useKeyHold.test.tsx", "api": "useKeyHold" },
+    { "kind": "not-exposed", "file": "upstream/react-hotkeys/tests/useHotkeyRegistrations.test.tsx", "api": "useHotkeyRegistrations, useHotkeyScopesState" },
+    { "kind": "not-exposed", "file": "upstream/react-hotkeys/tests/skills/shortcut-settings/shortcut-settings.test.tsx", "describe": ["skill task: shortcut settings"], "test": "rejects a cheat sheet built from registrations", "api": "useHotkeyRegistrations" }
+  ]
+}

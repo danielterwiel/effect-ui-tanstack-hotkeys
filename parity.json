@@ -1,0 +1,2459 @@
+{
+  "upstreamDir": "upstream/react-hotkeys",
+  "portDir": "test/react-hotkeys",
+  "overridesFile": "parity.overrides.json",
+  "knownFailingFile": "known-failing.json",
+  "totals": {
+    "upstreamFiles": 16,
+    "upstreamTests": 108,
+    "ported": 96,
+    "adapted": 0,
+    "notApplicable": 0,
+    "notExposed": 12,
+    "missing": 0,
+    "knownFailing": 2,
+    "knownFailingEntries": 3,
+    "knownFailingOutsideOriginals": 0,
+    "skippedUpstream": 0,
+    "fewerExpectsWithReason": 0,
+    "extraPortTests": 0,
+    "pairedUpstreamLines": 2542,
+    "pairedUnchangedLines": 2535,
+    "problems": 0
+  },
+  "problems": [],
+  "files": [
+    {
+      "file": "upstream/react-hotkeys/tests/appHotkeys.test.tsx",
+      "portFile": "test/react-hotkeys/tests/appHotkeys.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "useHotkey with app hotkeys"
+          ],
+          "title": "registers with declared meta, options, and id",
+          "occurrence": 0,
+          "upstreamLine": 80,
+          "portLine": 80,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkey with app hotkeys"
+          ],
+          "title": "works without a provider using the default hotkey",
+          "occurrence": 0,
+          "upstreamLine": 97,
+          "portLine": 97,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkey with app hotkeys"
+          ],
+          "title": "applies starting custom hotkeys, including a change of kind",
+          "occurrence": 0,
+          "upstreamLine": 108,
+          "portLine": 108,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkey with app hotkeys"
+          ],
+          "title": "moves registrations when a custom hotkey changes",
+          "occurrence": 0,
+          "upstreamLine": 124,
+          "portLine": 124,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkey with app hotkeys"
+          ],
+          "title": "registers nothing while unbound",
+          "occurrence": 0,
+          "upstreamLine": 135,
+          "portLine": 135,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkey with app hotkeys"
+          ],
+          "title": "types call-site options by the declared default kind",
+          "occurrence": 0,
+          "upstreamLine": 150,
+          "portLine": 150,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 0,
+          "portExpects": 0,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkey with app hotkeys"
+          ],
+          "title": "drops call-site options for the old kind after a rebind",
+          "occurrence": 0,
+          "upstreamLine": 168,
+          "portLine": 168,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkey with chords and sequences"
+          ],
+          "title": "types options by kind",
+          "occurrence": 0,
+          "upstreamLine": 179,
+          "portLine": 179,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 0,
+          "portExpects": 0,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkey with chords and sequences"
+          ],
+          "title": "registers a one-step sequence as its chord",
+          "occurrence": 0,
+          "upstreamLine": 206,
+          "portLine": 206,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkey with chords and sequences"
+          ],
+          "title": "applies provider defaults to the matching kind only",
+          "occurrence": 0,
+          "upstreamLine": 214,
+          "portLine": 214,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useAppHotkeys and useCustomHotkeys"
+          ],
+          "title": "returns effective app hotkeys and throws without a provider",
+          "occurrence": 0,
+          "upstreamLine": 239,
+          "portLine": 239,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useAppHotkeys and useCustomHotkeys"
+          ],
+          "title": "reports changes ready to save and rejects conflicts",
+          "occurrence": 0,
+          "upstreamLine": 251,
+          "portLine": 251,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 5,
+          "portExpects": 5,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HotkeysProvider customHotkeys prop"
+          ],
+          "title": "applies saved data that loads after the first render",
+          "occurrence": 0,
+          "upstreamLine": 305,
+          "portLine": 305,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HotkeysProvider customHotkeys prop"
+          ],
+          "title": "keeps user changes while the saved value stays the same",
+          "occurrence": 0,
+          "upstreamLine": 313,
+          "portLine": 313,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HotkeysProvider customHotkeys prop"
+          ],
+          "title": "clears user changes when saved data changes from {} to null",
+          "occurrence": 0,
+          "upstreamLine": 325,
+          "portLine": 325,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HotkeysProvider customHotkeys prop"
+          ],
+          "title": "replaces custom hotkeys with another user's saved data",
+          "occurrence": 0,
+          "upstreamLine": 334,
+          "portLine": 334,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useAppHotkeyList"
+          ],
+          "title": "lists unmounted app hotkeys and tracks status as they mount",
+          "occurrence": 0,
+          "upstreamLine": 344,
+          "portLine": 344,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeyHint"
+          ],
+          "title": "reveals an app hotkey by its effective hotkey",
+          "occurrence": 0,
+          "upstreamLine": 386,
+          "portLine": 386,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeyRecorder"
+          ],
+          "title": "records a chord by default",
+          "occurrence": 0,
+          "upstreamLine": 412,
+          "portLine": 412,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeyRecorder"
+          ],
+          "title": "records up to maxSteps and exposes steps for preview",
+          "occurrence": 0,
+          "upstreamLine": 423,
+          "portLine": 423,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeyRecorder"
+          ],
+          "title": "only allows sequence commit options with maxSteps",
+          "occurrence": 0,
+          "upstreamLine": 436,
+          "portLine": 436,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 0,
+          "portExpects": 0,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 21,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 443,
+      "unchangedLines": 443,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/capture.test.tsx",
+      "portFile": "test/react-hotkeys/tests/capture.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "forwards provider capture defaults and reactive overrides for a %s",
+          "occurrence": 0,
+          "upstreamLine": 15,
+          "portLine": 15,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 12,
+          "portExpects": 12,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 1,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 67,
+      "unchangedLines": 67,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/element-order.test.tsx",
+      "portFile": "test/react-hotkeys/tests/element-order.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "runs an element target's hotkey after onKeyDown handlers inside it",
+          "occurrence": 0,
+          "upstreamLine": 46,
+          "portLine": 46,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "lets an onKeyDown handler inside the target stop the hotkey",
+          "occurrence": 0,
+          "upstreamLine": 54,
+          "portLine": 54,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 2,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 60,
+      "unchangedLines": 60,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/scopes.test.tsx",
+      "portFile": "test/react-hotkeys/tests/scopes.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "HotkeysProvider scopes"
+          ],
+          "title": "inherits app hotkeys, custom hotkeys, and defaults in nested providers",
+          "occurrence": 0,
+          "upstreamLine": 52,
+          "portLine": 52,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HotkeysProvider scopes"
+          ],
+          "title": "registers plain hotkeys in the nearest provider scope",
+          "occurrence": 0,
+          "upstreamLine": 71,
+          "portLine": 71,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HotkeysProvider scopes"
+          ],
+          "title": "lets a nested provider handle a hotkey its ancestor shares",
+          "occurrence": 0,
+          "upstreamLine": 104,
+          "portLine": 104,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HotkeysProvider scopes"
+          ],
+          "title": "suspends other scopes while an exclusive provider is mounted",
+          "occurrence": 0,
+          "upstreamLine": 121,
+          "portLine": 121,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HotkeysProvider scopes"
+          ],
+          "title": "keeps allowed scopes active and does not reactivate on rerender",
+          "occurrence": 0,
+          "upstreamLine": 167,
+          "portLine": 167,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HotkeysProvider scopes"
+          ],
+          "title": "deactivates nested scopes when an ancestor is disabled",
+          "occurrence": 0,
+          "upstreamLine": 202,
+          "portLine": 202,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HotkeysProvider scopes"
+          ],
+          "title": "lists app hotkeys suspended by an exclusive scope",
+          "occurrence": 0,
+          "upstreamLine": 228,
+          "portLine": 228,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 7,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 260,
+      "unchangedLines": 260,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx",
+      "portFile": "test/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "skill task: editor shortcuts"
+          ],
+          "title": "accepts the expected solution",
+          "occurrence": 0,
+          "upstreamLine": 14,
+          "portLine": 14,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "skill task: editor shortcuts"
+          ],
+          "title": "rejects the starting fixture",
+          "occurrence": 0,
+          "upstreamLine": 18,
+          "portLine": 18,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "skill task: editor shortcuts"
+          ],
+          "title": "rejects %s",
+          "occurrence": 0,
+          "upstreamLine": 24,
+          "portLine": 24,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 5,
+          "portExpects": 5,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "skill task: editor shortcuts"
+          ],
+          "title": "grades the submission",
+          "occurrence": 0,
+          "upstreamLine": 51,
+          "portLine": 51,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 4,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 57,
+      "unchangedLines": 57,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/skills/shortcut-settings/shortcut-settings.test.tsx",
+      "portFile": "test/react-hotkeys/tests/skills/shortcut-settings/shortcut-settings.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "skill task: shortcut settings"
+          ],
+          "title": "accepts the expected solution",
+          "occurrence": 0,
+          "upstreamLine": 12,
+          "portLine": 11,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "skill task: shortcut settings"
+          ],
+          "title": "rejects the starting fixture",
+          "occurrence": 0,
+          "upstreamLine": 16,
+          "portLine": 15,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "skill task: shortcut settings"
+          ],
+          "title": "rejects a cheat sheet built from registrations",
+          "occurrence": 0,
+          "upstreamLine": 20,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "useHotkeyRegistrations",
+          "bodyChanged": null,
+          "upstreamExpects": 1,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "skill task: shortcut settings"
+          ],
+          "title": "rejects registering the hotkey value",
+          "occurrence": 0,
+          "upstreamLine": 26,
+          "portLine": 19,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "skill task: shortcut settings"
+          ],
+          "title": "rejects saving every effective hotkey",
+          "occurrence": 0,
+          "upstreamLine": 32,
+          "portLine": 25,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "skill task: shortcut settings"
+          ],
+          "title": "grades the submission",
+          "occurrence": 0,
+          "upstreamLine": 41,
+          "portLine": 34,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 5,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 1,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 45,
+      "unchangedLines": 38,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/stores.test.tsx",
+      "portFile": null,
+      "tests": [
+        {
+          "describes": [
+            "stores"
+          ],
+          "title": "work with useSelector from @tanstack/react-store",
+          "occurrence": 0,
+          "upstreamLine": 25,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "useHotkeyRegistrations, useKeyHold",
+          "bodyChanged": null,
+          "upstreamExpects": 2,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "stores"
+          ],
+          "title": "re-render hooks only when the selected value changes",
+          "occurrence": 0,
+          "upstreamLine": 38,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "useHotkeyRegistrations, useKeyHold",
+          "bodyChanged": null,
+          "upstreamExpects": 4,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "stores"
+          ],
+          "title": "keep the same selection between renders until the store changes",
+          "occurrence": 0,
+          "upstreamLine": 53,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "useHotkeyRegistrations, useKeyHold",
+          "bodyChanged": null,
+          "upstreamExpects": 4,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 0,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 3,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 69,
+      "unchangedLines": null,
+      "outsideChanged": null
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/unset-values.test.tsx",
+      "portFile": "test/react-hotkeys/tests/unset-values.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "unset options"
+          ],
+          "title": "keep the defaults when a wrapper forwards unset props",
+          "occurrence": 0,
+          "upstreamLine": 53,
+          "portLine": 53,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "unset options"
+          ],
+          "title": "keep the provider defaults",
+          "occurrence": 0,
+          "upstreamLine": 63,
+          "portLine": 63,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "null targets"
+          ],
+          "title": "register nothing",
+          "occurrence": 0,
+          "upstreamLine": 74,
+          "portLine": 74,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "null targets"
+          ],
+          "title": "register on the element once a callback ref sets it",
+          "occurrence": 0,
+          "upstreamLine": 83,
+          "portLine": 83,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "empty hotkeys"
+          ],
+          "title": "register nothing, and clearing a hotkey unregisters it",
+          "occurrence": 0,
+          "upstreamLine": 112,
+          "portLine": 112,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "nullish hotkeys"
+          ],
+          "title": "register nothing, and a hotkey that becomes undefined unregisters",
+          "occurrence": 0,
+          "upstreamLine": 135,
+          "portLine": 135,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 6,
+          "portExpects": 6,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "nullish hotkeys"
+          ],
+          "title": "skip nullish definitions in useHotkeys",
+          "occurrence": 0,
+          "upstreamLine": 151,
+          "portLine": 151,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 7,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 160,
+      "unchangedLines": 160,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/useFormatForDisplay.test.tsx",
+      "portFile": "test/react-hotkeys/tests/useFormatForDisplay.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "useFormatForDisplay"
+          ],
+          "title": "server renders with the provider platform %s",
+          "occurrence": 0,
+          "upstreamLine": 56,
+          "portLine": 56,
+          "skippedUpstream": false,
+          "knownFailing": [
+            {
+              "index": 0,
+              "file": "test/react-hotkeys/tests/useFormatForDisplay.test.tsx",
+              "titles": [
+                "useFormatForDisplay",
+                "server renders with the provider platform mac"
+              ],
+              "occurrence": 1,
+              "class": "no-equivalent-in-effect-ui",
+              "reason": "The port is a client-side binding and the test renders the React element with react-dom/server, which has no counterpart in the test shim; a server snapshot of the platform is not part of the Effect UI binding."
+            },
+            {
+              "index": 1,
+              "file": "test/react-hotkeys/tests/useFormatForDisplay.test.tsx",
+              "titles": [
+                "useFormatForDisplay",
+                "server renders with the provider platform windows"
+              ],
+              "occurrence": 1,
+              "class": "no-equivalent-in-effect-ui",
+              "reason": "The port is a client-side binding and the test renders the React element with react-dom/server, which has no counterpart in the test shim; a server snapshot of the platform is not part of the Effect UI binding."
+            }
+          ],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useFormatForDisplay"
+          ],
+          "title": "lets a platform passed to format win over the provider",
+          "occurrence": 0,
+          "upstreamLine": 70,
+          "portLine": 70,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useFormatForDisplay"
+          ],
+          "title": "detects the platform without a provider",
+          "occurrence": 0,
+          "upstreamLine": 77,
+          "portLine": 77,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useFormatForDisplay"
+          ],
+          "title": "returns a stable function while the platform is unchanged",
+          "occurrence": 0,
+          "upstreamLine": 83,
+          "portLine": 83,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useFormatForDisplay"
+          ],
+          "title": "hydrates without a mismatch, then shows the client platform",
+          "occurrence": 0,
+          "upstreamLine": 92,
+          "portLine": 92,
+          "skippedUpstream": false,
+          "knownFailing": [
+            {
+              "index": 2,
+              "file": "test/react-hotkeys/tests/useFormatForDisplay.test.tsx",
+              "titles": [
+                "useFormatForDisplay",
+                "hydrates without a mismatch, then shows the client platform"
+              ],
+              "occurrence": 1,
+              "class": "not-yet-ported",
+              "reason": "The test needs a server render of the hook, a one-time warning from the server platform snapshot and a hydrating render with onRecoverableError, none of which the binding or the test shim provides yet."
+            }
+          ],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 5,
+          "portExpects": 5,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "provider platform"
+          ],
+          "title": "matches Mod on %s",
+          "occurrence": 0,
+          "upstreamLine": 113,
+          "portLine": 113,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "provider platform"
+          ],
+          "title": "lets a hotkey platform win over the provider",
+          "occurrence": 0,
+          "upstreamLine": 128,
+          "portLine": 128,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "provider platform"
+          ],
+          "title": "records Mod on %s",
+          "occurrence": 0,
+          "upstreamLine": 138,
+          "portLine": 138,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 8,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 2,
+      "extraPortTests": 0,
+      "upstreamLines": 152,
+      "unchangedLines": 152,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/useHotkey.test.tsx",
+      "portFile": "test/react-hotkeys/tests/useHotkey.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "useHotkey"
+          ],
+          "title": "should register a hotkey handler",
+          "occurrence": 0,
+          "upstreamLine": 33,
+          "portLine": 33,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkey"
+          ],
+          "title": "should remove handler on unmount",
+          "occurrence": 0,
+          "upstreamLine": 48,
+          "portLine": 48,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkey"
+          ],
+          "title": "should call callback when hotkey matches",
+          "occurrence": 0,
+          "upstreamLine": 67,
+          "portLine": 67,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkey"
+          ],
+          "title": "should not call callback when hotkey does not match",
+          "occurrence": 0,
+          "upstreamLine": 83,
+          "portLine": 83,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkey"
+          ],
+          "title": "should use keyup event when specified",
+          "occurrence": 0,
+          "upstreamLine": 99,
+          "portLine": 99,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkey",
+            "stale closure prevention"
+          ],
+          "title": "should have access to latest state values in callback",
+          "occurrence": 0,
+          "upstreamLine": 115,
+          "portLine": 115,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkey",
+            "stale closure prevention"
+          ],
+          "title": "should sync enabled option on every render",
+          "occurrence": 0,
+          "upstreamLine": 179,
+          "portLine": 179,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkey",
+            "stale closure prevention"
+          ],
+          "title": "should preserve registration id when toggling enabled",
+          "occurrence": 0,
+          "upstreamLine": 225,
+          "portLine": 225,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 7,
+          "portExpects": 7,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkey",
+            "target handling"
+          ],
+          "title": "should wait for ref to be attached",
+          "occurrence": 0,
+          "upstreamLine": 255,
+          "portLine": 255,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkey",
+            "target handling"
+          ],
+          "title": "follows an element that a child mounts with a callback ref",
+          "occurrence": 0,
+          "upstreamLine": 277,
+          "portLine": 277,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 6,
+          "portExpects": 6,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkey"
+          ],
+          "title": "does not run a chord for the key that completes a sequence",
+          "occurrence": 0,
+          "upstreamLine": 325,
+          "portLine": 325,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "callback context types"
+          ],
+          "title": "narrows the context to the kind of hotkey passed to useHotkey",
+          "occurrence": 0,
+          "upstreamLine": 345,
+          "portLine": 345,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 7,
+          "portExpects": 7,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "sequence steps written as objects"
+          ],
+          "title": "registers object steps in normalized form",
+          "occurrence": 0,
+          "upstreamLine": 383,
+          "portLine": 383,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 13,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 401,
+      "unchangedLines": 401,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/useHotkeyHint.test.tsx",
+      "portFile": "test/react-hotkeys/tests/useHotkeyHint.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "selects hint visibility without rerendering on unrelated keys and clears on blur",
+          "occurrence": 0,
+          "upstreamLine": 30,
+          "portLine": 30,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 6,
+          "portExpects": 6,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "hides hints for hotkeys that cannot fire",
+          "occurrence": 0,
+          "upstreamLine": 60,
+          "portLine": 60,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 6,
+          "portExpects": 6,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "shows hints for element hotkeys only while focus is inside the element",
+          "occurrence": 0,
+          "upstreamLine": 118,
+          "portLine": 118,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "preserves raw code bindings through hook normalization and sequence registration",
+          "occurrence": 0,
+          "upstreamLine": 141,
+          "portLine": 141,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "moves an unchanged binding to a new target after commit",
+          "occurrence": 0,
+          "upstreamLine": 156,
+          "portLine": 156,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 5,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 181,
+      "unchangedLines": 181,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/useHotkeyRecorder.test.tsx",
+      "portFile": "test/react-hotkeys/tests/useHotkeyRecorder.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "useHotkeyRecorder"
+          ],
+          "title": "keeps action identities across renders%s",
+          "occurrence": 0,
+          "upstreamLine": 13,
+          "portLine": 13,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 14,
+          "portExpects": 14,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 1,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 35,
+      "unchangedLines": 35,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/useHotkeyRegistrations.test.tsx",
+      "portFile": null,
+      "tests": [
+        {
+          "describes": [
+            "useHotkeyRegistrations"
+          ],
+          "title": "returns an empty array when no registrations exist",
+          "occurrence": 0,
+          "upstreamLine": 17,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "useHotkeyRegistrations, useHotkeyScopesState",
+          "bodyChanged": null,
+          "upstreamExpects": 1,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeyRegistrations"
+          ],
+          "title": "lists chords and sequences together with kind-specific views",
+          "occurrence": 0,
+          "upstreamLine": 22,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "useHotkeyRegistrations, useHotkeyScopesState",
+          "bodyChanged": null,
+          "upstreamExpects": 3,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeyRegistrations"
+          ],
+          "title": "does not expose callbacks",
+          "occurrence": 0,
+          "upstreamLine": 43,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "useHotkeyRegistrations, useHotkeyScopesState",
+          "bodyChanged": null,
+          "upstreamExpects": 2,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeyRegistrations"
+          ],
+          "title": "updates reactively as registrations are added and removed",
+          "occurrence": 0,
+          "upstreamLine": 62,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "useHotkeyRegistrations, useHotkeyScopesState",
+          "bodyChanged": null,
+          "upstreamExpects": 3,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeyRegistrations"
+          ],
+          "title": "reports sequence progress",
+          "occurrence": 0,
+          "upstreamLine": 78,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "useHotkeyRegistrations, useHotkeyScopesState",
+          "bodyChanged": null,
+          "upstreamExpects": 1,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeyRegistrations"
+          ],
+          "title": "reports whether each registration can fire",
+          "occurrence": 0,
+          "upstreamLine": 91,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "useHotkeyRegistrations, useHotkeyScopesState",
+          "bodyChanged": null,
+          "upstreamExpects": 3,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeyScopesState"
+          ],
+          "title": "updates when scopes activate and release",
+          "occurrence": 0,
+          "upstreamLine": 119,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "useHotkeyRegistrations, useHotkeyScopesState",
+          "bodyChanged": null,
+          "upstreamExpects": 3,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 0,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 7,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 137,
+      "unchangedLines": null,
+      "outsideChanged": null
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/useHotkeys-sequences.test.tsx",
+      "portFile": "test/react-hotkeys/tests/useHotkeys-sequences.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "useHotkeys with sequences"
+          ],
+          "title": "should register multiple sequence handlers",
+          "occurrence": 0,
+          "upstreamLine": 22,
+          "portLine": 22,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeys with sequences"
+          ],
+          "title": "should call the correct callback for each sequence",
+          "occurrence": 0,
+          "upstreamLine": 36,
+          "portLine": 36,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeys with sequences"
+          ],
+          "title": "should unregister all sequences on unmount",
+          "occurrence": 0,
+          "upstreamLine": 58,
+          "portLine": 58,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeys with sequences"
+          ],
+          "title": "should handle an empty array as a no-op",
+          "occurrence": 0,
+          "upstreamLine": 71,
+          "portLine": 71,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeys with sequences"
+          ],
+          "title": "should skip definitions with an empty sequence",
+          "occurrence": 0,
+          "upstreamLine": 76,
+          "portLine": 76,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeys with sequences"
+          ],
+          "title": "should register disabled sequences and keep them in the manager",
+          "occurrence": 0,
+          "upstreamLine": 86,
+          "portLine": 86,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeys with sequences"
+          ],
+          "title": "should handle dynamic array changes (add sequence)",
+          "occurrence": 0,
+          "upstreamLine": 116,
+          "portLine": 116,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeys with sequences"
+          ],
+          "title": "should move a sequence registration when only the target changes",
+          "occurrence": 0,
+          "upstreamLine": 150,
+          "portLine": 150,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeys with sequences",
+            "stale closure prevention"
+          ],
+          "title": "should have access to latest state values in callbacks",
+          "occurrence": 0,
+          "upstreamLine": 190,
+          "portLine": 190,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeys with sequences",
+            "stale closure prevention"
+          ],
+          "title": "should sync enabled option on every render",
+          "occurrence": 0,
+          "upstreamLine": 229,
+          "portLine": 229,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeys with sequences",
+            "stale closure prevention"
+          ],
+          "title": "should preserve registration id when toggling enabled",
+          "occurrence": 0,
+          "upstreamLine": 255,
+          "portLine": 255,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 11,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 276,
+      "unchangedLines": 276,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/useHotkeys.test.tsx",
+      "portFile": "test/react-hotkeys/tests/useHotkeys.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "useHotkeys"
+          ],
+          "title": "should register multiple hotkey handlers",
+          "occurrence": 0,
+          "upstreamLine": 18,
+          "portLine": 18,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeys"
+          ],
+          "title": "should call the correct callback for each hotkey",
+          "occurrence": 0,
+          "upstreamLine": 33,
+          "portLine": 33,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeys"
+          ],
+          "title": "should unregister all hotkeys on unmount",
+          "occurrence": 0,
+          "upstreamLine": 68,
+          "portLine": 68,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeys"
+          ],
+          "title": "should handle an empty array as a no-op",
+          "occurrence": 0,
+          "upstreamLine": 89,
+          "portLine": 89,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeys"
+          ],
+          "title": "should handle dynamic array changes (add hotkey)",
+          "occurrence": 0,
+          "upstreamLine": 96,
+          "portLine": 96,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeys"
+          ],
+          "title": "should handle dynamic array changes (remove hotkey)",
+          "occurrence": 0,
+          "upstreamLine": 145,
+          "portLine": 145,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeys"
+          ],
+          "title": "should merge commonOptions with per-definition options",
+          "occurrence": 0,
+          "upstreamLine": 191,
+          "portLine": 191,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeys"
+          ],
+          "title": "should move a registration when only the target changes",
+          "occurrence": 0,
+          "upstreamLine": 235,
+          "portLine": 235,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeys",
+            "stale closure prevention"
+          ],
+          "title": "should have access to latest state values in callbacks",
+          "occurrence": 0,
+          "upstreamLine": 280,
+          "portLine": 280,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeys",
+            "stale closure prevention"
+          ],
+          "title": "should sync enabled option on every render",
+          "occurrence": 0,
+          "upstreamLine": 339,
+          "portLine": 339,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "useHotkeys",
+            "stale closure prevention"
+          ],
+          "title": "should preserve registration id when toggling enabled",
+          "occurrence": 0,
+          "upstreamLine": 382,
+          "portLine": 382,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 11,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 405,
+      "unchangedLines": 405,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/useKeyHold.test.tsx",
+      "portFile": null,
+      "tests": [
+        {
+          "describes": [],
+          "title": "updates after a missed modifier keyup when the next %s event reports its release",
+          "occurrence": 0,
+          "upstreamLine": 17,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "useKeyHold",
+          "bodyChanged": null,
+          "upstreamExpects": 2,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 0,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 1,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 51,
+      "unchangedLines": null,
+      "outsideChanged": null
+    }
+  ],
+  "supportFiles": [
+    {
+      "file": "upstream/react-hotkeys/tests/skills/editor-shortcuts/fixture.tsx",
+      "upstreamLines": 31,
+      "unchangedLines": 31
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/skills/editor-shortcuts/grade.tsx",
+      "upstreamLines": 113,
+      "unchangedLines": 113
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/skills/editor-shortcuts/mistakes/enabled-flag.tsx",
+      "upstreamLines": 35,
+      "unchangedLines": 35
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/skills/editor-shortcuts/mistakes/hotkey-above-provider.tsx",
+      "upstreamLines": 38,
+      "unchangedLines": 38
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/skills/editor-shortcuts/mistakes/keydown-listener.tsx",
+      "upstreamLines": 53,
+      "unchangedLines": 53
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/skills/editor-shortcuts/mistakes/ref-current.tsx",
+      "upstreamLines": 40,
+      "unchangedLines": 40
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx",
+      "upstreamLines": 37,
+      "unchangedLines": 37
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/skills/shortcut-settings/fixture.tsx",
+      "upstreamLines": 24,
+      "unchangedLines": 24
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/skills/shortcut-settings/grade.tsx",
+      "upstreamLines": 200,
+      "unchangedLines": 200
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/skills/shortcut-settings/mistakes/full-list-storage.tsx",
+      "upstreamLines": 89,
+      "unchangedLines": 89
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/skills/shortcut-settings/mistakes/hotkey-value.tsx",
+      "upstreamLines": 85,
+      "unchangedLines": 85
+    },
+    {
+      "file": "upstream/react-hotkeys/tests/skills/shortcut-settings/solution.tsx",
+      "upstreamLines": 82,
+      "unchangedLines": 82
+    }
+  ],
+  "portOnlyFiles": [],
+  "knownFailingOutsideOriginals": []
+}
