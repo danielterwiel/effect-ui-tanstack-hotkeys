@@ -1,0 +1,327 @@
+{
+  "chromium": "156.0.8078.4",
+  "runs": 12,
+  "bundles": {
+    "original": {
+      "files": 1,
+      "bytes": 216708,
+      "gzipBytes": 68116
+    },
+    "port": {
+      "files": 1,
+      "bytes": 212943,
+      "gzipBytes": 73386
+    }
+  },
+  "cases": [
+    {
+      "name": "first mount",
+      "note": "a provider and a component that registers 100 hotkeys",
+      "original": {
+        "samples": [
+          {
+            "ms": 32.69999998807907,
+            "longTasks": 0,
+            "longTaskMs": 0
+          },
+          {
+            "ms": 12.399999976158142,
+            "longTasks": 0,
+            "longTaskMs": 0
+          },
+          {
+            "ms": 11.900000035762787,
+            "longTasks": 0,
+            "longTaskMs": 0
+          },
+          {
+            "ms": 11,
+            "longTasks": 0,
+            "longTaskMs": 0
+          },
+          {
+            "ms": 11.300000011920929,
+            "longTasks": 0,
+            "longTaskMs": 0
+          },
+          {
+            "ms": 11.100000023841858,
+            "longTasks": 0,
+            "longTaskMs": 0
+          },
+          {
+            "ms": 10.400000035762787,
+            "longTasks": 0,
+            "longTaskMs": 0
+          },
+          {
+            "ms": 10.399999976158142,
+            "longTasks": 0,
+            "longTaskMs": 0
+          },
+          {
+            "ms": 10.599999964237213,
+            "longTasks": 0,
+            "longTaskMs": 0
+          },
+          {
+            "ms": 10.599999964237213,
+            "longTasks": 0,
+            "longTaskMs": 0
+          },
+          {
+            "ms": 10.899999976158142,
+            "longTasks": 0,
+            "longTaskMs": 0
+          },
+          {
+            "ms": 10.199999988079071,
+            "longTasks": 0,
+            "longTaskMs": 0
+          }
+        ],
+        "time": {
+          "runs": 12,
+          "median": 10.949999988079071,
+          "min": 10.199999988079071,
+          "max": 32.69999998807907,
+          "q1": 10.549999982118607,
+          "q3": 11.450000017881393
+        },
+        "longTasks": 0,
+        "runsWithLongTasks": 0,
+        "longestTaskMs": 0
+      },
+      "port": {
+        "samples": [
+          {
+            "ms": 15.900000035762787,
+            "longTasks": 0,
+            "longTaskMs": 0
+          },
+          {
+            "ms": 13,
+            "longTasks": 0,
+            "longTaskMs": 0
+          },
+          {
+            "ms": 12.100000023841858,
+            "longTasks": 0,
+            "longTaskMs": 0
+          },
+          {
+            "ms": 12.599999964237213,
+            "longTasks": 0,
+            "longTaskMs": 0
+          },
+          {
+            "ms": 12.200000047683716,
+            "longTasks": 0,
+            "longTaskMs": 0
+          },
+          {
+            "ms": 13.099999964237213,
+            "longTasks": 0,
+            "longTaskMs": 0
+          },
+          {
+            "ms": 12.399999976158142,
+            "longTasks": 0,
+            "longTaskMs": 0
+          },
+          {
+            "ms": 13.299999952316284,
+            "longTasks": 0,
+            "longTaskMs": 0
+          },
+          {
+            "ms": 12.199999988079071,
+            "longTasks": 0,
+            "longTaskMs": 0
+          },
+          {
+            "ms": 12,
+            "longTasks": 0,
+            "longTaskMs": 0
+          },
+          {
+            "ms": 12.400000035762787,
+            "longTasks": 0,
+            "longTaskMs": 0
+          },
+          {
+            "ms": 11.600000023841858,
+            "longTasks": 0,
+            "longTaskMs": 0
+          }
+        ],
+        "time": {
+          "runs": 12,
+          "median": 12.400000005960464,
+          "min": 11.600000023841858,
+          "max": 15.900000035762787,
+          "q1": 12.174999997019768,
+          "q3": 13.024999991059303
+        },
+        "longTasks": 0,
+        "runsWithLongTasks": 0,
+        "longestTaskMs": 0
+      }
+    },
+    {
+      "name": "1,000 key events",
+      "note": "1,000 keydown and keyup pairs on the document, spread over 100 registered hotkeys, every callback counted",
+      "original": {
+        "samples": [
+          {
+            "ms": 115.40000003576279,
+            "longTasks": 1,
+            "longTaskMs": 103
+          },
+          {
+            "ms": 99.09999996423721,
+            "longTasks": 1,
+            "longTaskMs": 87
+          },
+          {
+            "ms": 97.90000003576279,
+            "longTasks": 1,
+            "longTaskMs": 87
+          },
+          {
+            "ms": 96.10000002384186,
+            "longTasks": 1,
+            "longTaskMs": 85
+          },
+          {
+            "ms": 99.19999998807907,
+            "longTasks": 1,
+            "longTaskMs": 88
+          },
+          {
+            "ms": 98.30000001192093,
+            "longTasks": 1,
+            "longTaskMs": 87
+          },
+          {
+            "ms": 97.69999998807907,
+            "longTasks": 1,
+            "longTaskMs": 86
+          },
+          {
+            "ms": 106.80000001192093,
+            "longTasks": 1,
+            "longTaskMs": 96
+          },
+          {
+            "ms": 101.19999998807907,
+            "longTasks": 1,
+            "longTaskMs": 90
+          },
+          {
+            "ms": 100.19999998807907,
+            "longTasks": 1,
+            "longTaskMs": 89
+          },
+          {
+            "ms": 107.10000002384186,
+            "longTasks": 1,
+            "longTaskMs": 86
+          },
+          {
+            "ms": 97.60000002384186,
+            "longTasks": 1,
+            "longTaskMs": 87
+          }
+        ],
+        "time": {
+          "runs": 12,
+          "median": 99.14999997615814,
+          "min": 96.10000002384186,
+          "max": 115.40000003576279,
+          "q1": 97.85000002384186,
+          "q3": 102.59999999403954
+        },
+        "longTasks": 12,
+        "runsWithLongTasks": 12,
+        "longestTaskMs": 103
+      },
+      "port": {
+        "samples": [
+          {
+            "ms": 108.89999997615814,
+            "longTasks": 1,
+            "longTaskMs": 96
+          },
+          {
+            "ms": 100.59999996423721,
+            "longTasks": 1,
+            "longTaskMs": 88
+          },
+          {
+            "ms": 101.40000003576279,
+            "longTasks": 1,
+            "longTaskMs": 88
+          },
+          {
+            "ms": 98,
+            "longTasks": 1,
+            "longTaskMs": 86
+          },
+          {
+            "ms": 97,
+            "longTasks": 1,
+            "longTaskMs": 85
+          },
+          {
+            "ms": 96.5,
+            "longTasks": 1,
+            "longTaskMs": 85
+          },
+          {
+            "ms": 97.80000001192093,
+            "longTasks": 1,
+            "longTaskMs": 85
+          },
+          {
+            "ms": 105.10000002384186,
+            "longTasks": 1,
+            "longTaskMs": 85
+          },
+          {
+            "ms": 108,
+            "longTasks": 1,
+            "longTaskMs": 85
+          },
+          {
+            "ms": 97.30000001192093,
+            "longTasks": 1,
+            "longTaskMs": 85
+          },
+          {
+            "ms": 97.40000003576279,
+            "longTasks": 1,
+            "longTaskMs": 85
+          },
+          {
+            "ms": 98.89999997615814,
+            "longTasks": 1,
+            "longTaskMs": 86
+          }
+        ],
+        "time": {
+          "runs": 12,
+          "median": 98.44999998807907,
+          "min": 96.5,
+          "max": 108.89999997615814,
+          "q1": 97.37500002980232,
+          "q3": 102.32500003278255
+        },
+        "longTasks": 12,
+        "runsWithLongTasks": 12,
+        "longestTaskMs": 96
+      }
+    }
+  ],
+  "problems": []
+}

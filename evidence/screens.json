@@ -1,0 +1,75 @@
+{
+  "pairs": [
+    {
+      "state": "initial",
+      "original": "initial.original.png",
+      "port": "initial.port.png",
+      "diff": "initial.diff.png",
+      "width": 1280,
+      "height": 720,
+      "differentPixels": 0,
+      "percent": 0,
+      "sizeMismatch": false,
+      "allowedPercent": 0,
+      "allowedReason": null,
+      "withinAllowance": true
+    },
+    {
+      "state": "after saves and a sequence",
+      "original": "after-saves-and-a-sequence.original.png",
+      "port": "after-saves-and-a-sequence.port.png",
+      "diff": "after-saves-and-a-sequence.diff.png",
+      "width": 1280,
+      "height": 720,
+      "differentPixels": 0,
+      "percent": 0,
+      "sizeMismatch": false,
+      "allowedPercent": 0,
+      "allowedReason": null,
+      "withinAllowance": true
+    },
+    {
+      "state": "dialog open, other scopes suspended",
+      "original": "dialog-open-other-scopes-suspended.original.png",
+      "port": "dialog-open-other-scopes-suspended.port.png",
+      "diff": "dialog-open-other-scopes-suspended.diff.png",
+      "width": 1280,
+      "height": 720,
+      "differentPixels": 0,
+      "percent": 0,
+      "sizeMismatch": false,
+      "allowedPercent": 0,
+      "allowedReason": null,
+      "withinAllowance": true
+    },
+    {
+      "state": "rebound and recording",
+      "original": "rebound-and-recording.original.png",
+      "port": "rebound-and-recording.port.png",
+      "diff": "rebound-and-recording.diff.png",
+      "width": 1280,
+      "height": 720,
+      "differentPixels": 0,
+      "percent": 0,
+      "sizeMismatch": false,
+      "allowedPercent": 0,
+      "allowedReason": null,
+      "withinAllowance": true
+    }
+  ],
+  "problems": [],
+  "worst": {
+    "state": "initial",
+    "original": "initial.original.png",
+    "port": "initial.port.png",
+    "diff": "initial.diff.png",
+    "width": 1280,
+    "height": 720,
+    "differentPixels": 0,
+    "percent": 0,
+    "sizeMismatch": false,
+    "allowedPercent": 0,
+    "allowedReason": null,
+    "withinAllowance": true
+  }
+}

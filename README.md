@@ -114,3 +114,11 @@ bun run check
 ## Licence
 
 REPLACE: the upstream licence name. [LICENSE](LICENSE) keeps the upstream text and copyright line and adds the port's. REPLACE for Apache-2.0: say here that the files were changed, and keep `NOTICE`.
+
+## Measured (this run, `effect` 4.2.1, Chromium 156.0.8078.4)
+
+- Gate 1: 108 upstream tests: 96 ported, 12 `not-exposed`, 0 adapted, 0 not-applicable; 3 failing and listed (server rendering of `useFormatForDisplay`). 99.7 % of lines unchanged from upstream.
+- Gate 2: 9 hand-written scenarios and 25 generated sequences, 225 steps compared, 0 mismatches. A deliberately broken port gave 10 mismatches.
+- Gate 3: 4 laws, 4 models, 162 of 319 mutants killed (50.8 %). Many survivors are Schema declarations that Effect UI never reads, and code that no law reaches yet (`UseAppHotkeyList` status, the provider's `customHotkeys` and `platform` paths, hint and recorder are covered only by upstream tests and the oracle).
+- Gate 4: 4 screenshot pairs, worst difference 0.00 %.
+- Gate 5: first mount (provider and 100 registered hotkeys) 12.4 ms for the port against 10.9 ms for React (1.13x slower); 1,000 key events against 100 hotkeys, mount included, 98.4 ms against 99.1 ms; gzip of a minimal consumer 73.4 kB against 68.1 kB (1.08x larger, the Effect UI runtime included).
