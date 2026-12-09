@@ -1,5 +1,5 @@
 {
-  "run": "2406e99d7b0e",
+  "run": "2aed748a0b22",
   "inputs": "8 source files, 1 oracle files, 0 ordinary test files, 0 authored mutants, seed 1, pool threads",
   "seed": 1,
   "sources": [
@@ -21,19 +21,19 @@
       "skipped": 0
     }
   ],
-  "total": 369,
-  "killed": 202,
+  "total": 373,
+  "killed": 206,
   "outcomes": {
     "setup-error": 10,
     "unreached": 18,
     "survived": 139,
-    "killed": 202
+    "killed": 206
   },
   "gaps": [
     {
       "id": "binding.ts:M1",
       "source": "src/binding.ts",
-      "line": 7,
+      "line": 8,
       "function": "anyOf",
       "operator": "value-undefined",
       "original": "Schema.declare((_input: unknown): _input is A => true)",
@@ -44,7 +44,7 @@
     {
       "id": "binding.ts:M2",
       "source": "src/binding.ts",
-      "line": 7,
+      "line": 8,
       "function": "anyOf",
       "operator": "bool-flip",
       "original": "true",
@@ -55,7 +55,7 @@
     {
       "id": "binding.ts:M3",
       "source": "src/binding.ts",
-      "line": 10,
+      "line": 11,
       "function": "byReference",
       "operator": "if-true",
       "original": "typeof value === \"object\" && value !== null",
@@ -66,7 +66,7 @@
     {
       "id": "binding.ts:M4",
       "source": "src/binding.ts",
-      "line": 10,
+      "line": 11,
       "function": "byReference",
       "operator": "if-false",
       "original": "typeof value === \"object\" && value !== null",
@@ -77,7 +77,7 @@
     {
       "id": "binding.ts:M5",
       "source": "src/binding.ts",
-      "line": 10,
+      "line": 11,
       "function": "byReference",
       "operator": "binary-swap",
       "original": "&&",
@@ -88,7 +88,7 @@
     {
       "id": "binding.ts:M6",
       "source": "src/binding.ts",
-      "line": 10,
+      "line": 11,
       "function": "byReference",
       "operator": "binary-swap",
       "original": "===",
@@ -99,7 +99,7 @@
     {
       "id": "binding.ts:M7",
       "source": "src/binding.ts",
-      "line": 10,
+      "line": 11,
       "function": "byReference",
       "operator": "binary-swap",
       "original": "!==",
@@ -110,7 +110,7 @@
     {
       "id": "binding.ts:M8",
       "source": "src/binding.ts",
-      "line": 10,
+      "line": 11,
       "function": "byReference",
       "operator": "delete-call",
       "original": "Equal.byReferenceUnsafe(value)",
@@ -121,7 +121,7 @@
     {
       "id": "binding.ts:M11",
       "source": "src/binding.ts",
-      "line": 19,
+      "line": 20,
       "function": "identityOf",
       "operator": "if-true",
       "original": "known !== undefined",
@@ -132,7 +132,7 @@
     {
       "id": "binding.ts:M13",
       "source": "src/binding.ts",
-      "line": 19,
+      "line": 20,
       "function": "identityOf",
       "operator": "binary-swap",
       "original": "!==",
@@ -143,7 +143,7 @@
     {
       "id": "binding.ts:M17",
       "source": "src/binding.ts",
-      "line": 26,
+      "line": 27,
       "function": "rethrow",
       "operator": "value-undefined",
       "original": "Cause.squash(failure.cause)",
@@ -154,7 +154,7 @@
     {
       "id": "binding.ts:M21",
       "source": "src/binding.ts",
-      "line": 43,
+      "line": 44,
       "function": "sameDeps",
       "operator": "value-undefined",
       "original": "Object.is(value, b[index])",
@@ -165,7 +165,7 @@
     {
       "id": "binding.ts:M22",
       "source": "src/binding.ts",
-      "line": 45,
+      "line": 46,
       "function": "detached",
       "operator": "value-undefined",
       "original": "Symbol(\"detached\")",
@@ -176,7 +176,7 @@
     {
       "id": "binding.ts:M23",
       "source": "src/binding.ts",
-      "line": 50,
+      "line": 51,
       "function": "<module>",
       "operator": "bool-flip",
       "original": "false",
@@ -187,7 +187,7 @@
     {
       "id": "binding.ts:M24",
       "source": "src/binding.ts",
-      "line": 51,
+      "line": 52,
       "function": "<module>",
       "operator": "bool-flip",
       "original": "false",
@@ -198,7 +198,7 @@
     {
       "id": "binding.ts:M25",
       "source": "src/binding.ts",
-      "line": 62,
+      "line": 63,
       "function": "Cell.check",
       "operator": "value-undefined",
       "original": "watch.store.get()",
@@ -209,7 +209,7 @@
     {
       "id": "binding.ts:M27",
       "source": "src/binding.ts",
-      "line": 63,
+      "line": 64,
       "function": "Cell.check",
       "operator": "if-false",
       "original": "Object.is(state, watch.state)",
@@ -220,7 +220,7 @@
     {
       "id": "binding.ts:M28",
       "source": "src/binding.ts",
-      "line": 63,
+      "line": 64,
       "function": "Cell.check",
       "operator": "value-undefined",
       "original": "Object.is(state, watch.state)",
@@ -231,7 +231,7 @@
     {
       "id": "binding.ts:M29",
       "source": "src/binding.ts",
-      "line": 65,
+      "line": 66,
       "function": "Cell.check",
       "operator": "if-true",
       "original": "!Object.is(watch.select(state), watch.seen)",
@@ -242,7 +242,7 @@
     {
       "id": "binding.ts:M32",
       "source": "src/binding.ts",
-      "line": 65,
+      "line": 66,
       "function": "Cell.check",
       "operator": "value-undefined",
       "original": "Object.is(watch.select(state), watch.seen)",
@@ -253,7 +253,7 @@
     {
       "id": "binding.ts:M33",
       "source": "src/binding.ts",
-      "line": 65,
+      "line": 66,
       "function": "Cell.check",
       "operator": "value-undefined",
       "original": "watch.select(state)",
@@ -264,7 +264,7 @@
     {
       "id": "binding.ts:M35",
       "source": "src/binding.ts",
-      "line": 79,
+      "line": 80,
       "function": "Cell.select",
       "operator": "value-undefined",
       "original": "store.get()",
@@ -275,7 +275,7 @@
     {
       "id": "binding.ts:M40",
       "source": "src/binding.ts",
-      "line": 81,
+      "line": 82,
       "function": "Cell.select",
       "operator": "field-drop",
       "original": "state",
@@ -286,7 +286,7 @@
     {
       "id": "binding.ts:M41",
       "source": "src/binding.ts",
-      "line": 81,
+      "line": 82,
       "function": "Cell.select",
       "operator": "field-drop",
       "original": "seen",
@@ -297,7 +297,7 @@
     {
       "id": "binding.ts:M46",
       "source": "src/binding.ts",
-      "line": 89,
+      "line": 90,
       "function": "Cell.flush",
       "operator": "bool-flip",
       "original": "false",
@@ -308,7 +308,7 @@
     {
       "id": "binding.ts:M48",
       "source": "src/binding.ts",
-      "line": 90,
+      "line": 91,
       "function": "Cell.flush",
       "operator": "if-false",
       "original": "!again && this.flushed === this.rendering",
@@ -319,7 +319,7 @@
     {
       "id": "binding.ts:M49",
       "source": "src/binding.ts",
-      "line": 90,
+      "line": 91,
       "function": "Cell.flush",
       "operator": "binary-swap",
       "original": "&&",
@@ -330,7 +330,7 @@
     {
       "id": "binding.ts:M50",
       "source": "src/binding.ts",
-      "line": 90,
+      "line": 91,
       "function": "Cell.flush",
       "operator": "drop-not",
       "original": "!",
@@ -341,7 +341,7 @@
     {
       "id": "binding.ts:M51",
       "source": "src/binding.ts",
-      "line": 90,
+      "line": 91,
       "function": "Cell.flush",
       "operator": "binary-swap",
       "original": "===",
@@ -352,7 +352,7 @@
     {
       "id": "binding.ts:M53",
       "source": "src/binding.ts",
-      "line": 94,
+      "line": 95,
       "function": "Cell.flush",
       "operator": "if-true",
       "original": "!stores.has(store)",
@@ -363,7 +363,7 @@
     {
       "id": "binding.ts:M54",
       "source": "src/binding.ts",
-      "line": 94,
+      "line": 95,
       "function": "Cell.flush",
       "operator": "if-false",
       "original": "!stores.has(store)",
@@ -374,7 +374,7 @@
     {
       "id": "binding.ts:M55",
       "source": "src/binding.ts",
-      "line": 94,
+      "line": 95,
       "function": "Cell.flush",
       "operator": "drop-not",
       "original": "!",
@@ -385,7 +385,7 @@
     {
       "id": "binding.ts:M56",
       "source": "src/binding.ts",
-      "line": 94,
+      "line": 95,
       "function": "Cell.flush",
       "operator": "value-undefined",
       "original": "stores.has(store)",
@@ -396,7 +396,7 @@
     {
       "id": "binding.ts:M57",
       "source": "src/binding.ts",
-      "line": 95,
+      "line": 96,
       "function": "Cell.flush",
       "operator": "delete-call",
       "original": "off()",
@@ -407,7 +407,7 @@
     {
       "id": "binding.ts:M58",
       "source": "src/binding.ts",
-      "line": 96,
+      "line": 97,
       "function": "Cell.flush",
       "operator": "delete-call",
       "original": "this.subscribed.delete(store)",
@@ -418,7 +418,7 @@
     {
       "id": "binding.ts:M59",
       "source": "src/binding.ts",
-      "line": 100,
+      "line": 101,
       "function": "Cell.flush",
       "operator": "if-true",
       "original": "!this.subscribed.has(store)",
@@ -429,7 +429,7 @@
     {
       "id": "binding.ts:M62",
       "source": "src/binding.ts",
-      "line": 100,
+      "line": 101,
       "function": "Cell.flush",
       "operator": "value-undefined",
       "original": "this.subscribed.has(store)",
@@ -440,7 +440,7 @@
     {
       "id": "binding.ts:M65",
       "source": "src/binding.ts",
-      "line": 103,
+      "line": 104,
       "function": "Cell.flush",
       "operator": "field-drop",
       "original": "ran: false",
@@ -451,7 +451,7 @@
     {
       "id": "binding.ts:M66",
       "source": "src/binding.ts",
-      "line": 103,
+      "line": 104,
       "function": "Cell.flush",
       "operator": "bool-flip",
       "original": "false",
@@ -462,7 +462,7 @@
     {
       "id": "binding.ts:M67",
       "source": "src/binding.ts",
-      "line": 103,
+      "line": 104,
       "function": "Cell.flush",
       "operator": "field-drop",
       "original": "deps: undefined",
@@ -473,7 +473,7 @@
     {
       "id": "binding.ts:M68",
       "source": "src/binding.ts",
-      "line": 103,
+      "line": 104,
       "function": "Cell.flush",
       "operator": "field-drop",
       "original": "cleanup: undefined",
@@ -484,7 +484,7 @@
     {
       "id": "binding.ts:M72",
       "source": "src/binding.ts",
-      "line": 104,
+      "line": 105,
       "function": "Cell.flush",
       "operator": "binary-swap",
       "original": "&&",
@@ -495,7 +495,7 @@
     {
       "id": "binding.ts:M73",
       "source": "src/binding.ts",
-      "line": 104,
+      "line": 105,
       "function": "Cell.flush",
       "operator": "binary-swap",
       "original": "&&",
@@ -506,7 +506,7 @@
     {
       "id": "binding.ts:M83",
       "source": "src/binding.ts",
-      "line": 110,
+      "line": 111,
       "function": "Cell.flush",
       "operator": "delete-call",
       "original": "this.check()",
@@ -517,7 +517,7 @@
     {
       "id": "binding.ts:M85",
       "source": "src/binding.ts",
-      "line": 115,
+      "line": 116,
       "function": "Cell.close",
       "operator": "delete-call",
       "original": "off()",
@@ -528,7 +528,7 @@
     {
       "id": "binding.ts:M86",
       "source": "src/binding.ts",
-      "line": 116,
+      "line": 117,
       "function": "Cell.close",
       "operator": "delete-call",
       "original": "this.subscribed.clear()",
@@ -539,7 +539,7 @@
     {
       "id": "binding.ts:M91",
       "source": "src/binding.ts",
-      "line": 122,
+      "line": 123,
       "function": "Cell.close",
       "operator": "bool-flip",
       "original": "false",
@@ -550,7 +550,7 @@
     {
       "id": "binding.ts:M93",
       "source": "src/binding.ts",
-      "line": 129,
+      "line": 130,
       "function": "startQueued",
       "operator": "bool-flip",
       "original": "false",
@@ -561,7 +561,7 @@
     {
       "id": "binding.ts:M94",
       "source": "src/binding.ts",
-      "line": 130,
+      "line": 131,
       "function": "startQueued",
       "operator": "if-true",
       "original": "!cell.started && cell.emit !== undefined",
@@ -572,7 +572,7 @@
     {
       "id": "binding.ts:M95",
       "source": "src/binding.ts",
-      "line": 130,
+      "line": 131,
       "function": "startQueued",
       "operator": "if-false",
       "original": "!cell.started && cell.emit !== undefined",
@@ -583,7 +583,7 @@
     {
       "id": "binding.ts:M96",
       "source": "src/binding.ts",
-      "line": 130,
+      "line": 131,
       "function": "startQueued",
       "operator": "binary-swap",
       "original": "&&",
@@ -594,7 +594,7 @@
     {
       "id": "binding.ts:M97",
       "source": "src/binding.ts",
-      "line": 130,
+      "line": 131,
       "function": "startQueued",
       "operator": "drop-not",
       "original": "!",
@@ -605,7 +605,7 @@
     {
       "id": "binding.ts:M98",
       "source": "src/binding.ts",
-      "line": 130,
+      "line": 131,
       "function": "startQueued",
       "operator": "binary-swap",
       "original": "!==",
@@ -616,7 +616,7 @@
     {
       "id": "binding.ts:M99",
       "source": "src/binding.ts",
-      "line": 131,
+      "line": 132,
       "function": "startQueued",
       "operator": "bool-flip",
       "original": "true",
@@ -627,7 +627,7 @@
     {
       "id": "binding.ts:M100",
       "source": "src/binding.ts",
-      "line": 132,
+      "line": 133,
       "function": "startQueued",
       "operator": "delete-call",
       "original": "cell.flush()",
@@ -638,7 +638,7 @@
     {
       "id": "binding.ts:M103",
       "source": "src/binding.ts",
-      "line": 140,
+      "line": 141,
       "function": "render",
       "operator": "if-true",
       "original": "cell.started",
@@ -649,7 +649,7 @@
     {
       "id": "binding.ts:M104",
       "source": "src/binding.ts",
-      "line": 140,
+      "line": 141,
       "function": "render",
       "operator": "if-false",
       "original": "cell.started",
@@ -660,7 +660,7 @@
     {
       "id": "binding.ts:M105",
       "source": "src/binding.ts",
-      "line": 140,
+      "line": 141,
       "function": "render",
       "operator": "delete-call",
       "original": "cell.flush()",
@@ -671,7 +671,7 @@
     {
       "id": "binding.ts:M106",
       "source": "src/binding.ts",
-      "line": 141,
+      "line": 142,
       "function": "render",
       "operator": "if-true",
       "original": "!cell.queued",
@@ -682,7 +682,7 @@
     {
       "id": "binding.ts:M107",
       "source": "src/binding.ts",
-      "line": 141,
+      "line": 142,
       "function": "render",
       "operator": "if-false",
       "original": "!cell.queued",
@@ -693,7 +693,7 @@
     {
       "id": "binding.ts:M108",
       "source": "src/binding.ts",
-      "line": 141,
+      "line": 142,
       "function": "render",
       "operator": "drop-not",
       "original": "!",
@@ -704,7 +704,7 @@
     {
       "id": "binding.ts:M109",
       "source": "src/binding.ts",
-      "line": 142,
+      "line": 143,
       "function": "render",
       "operator": "bool-flip",
       "original": "true",
@@ -715,7 +715,7 @@
     {
       "id": "binding.ts:M110",
       "source": "src/binding.ts",
-      "line": 143,
+      "line": 144,
       "function": "render",
       "operator": "delete-call",
       "original": "queue.push(cell)",
@@ -726,7 +726,7 @@
     {
       "id": "binding.ts:M115",
       "source": "src/binding.ts",
-      "line": 152,
+      "line": 153,
       "function": "watching",
       "operator": "value-undefined",
       "original": "identityOf(cell)",
@@ -737,7 +737,7 @@
     {
       "id": "binding.ts:M120",
       "source": "src/binding.ts",
-      "line": 156,
+      "line": 157,
       "function": "start",
       "operator": "delete-call",
       "original": "startQueued()",
@@ -748,7 +748,7 @@
     {
       "id": "binding.ts:M121",
       "source": "src/binding.ts",
-      "line": 157,
+      "line": 158,
       "function": "start",
       "operator": "if-true",
       "original": "!cell.started",
@@ -759,7 +759,7 @@
     {
       "id": "binding.ts:M122",
       "source": "src/binding.ts",
-      "line": 157,
+      "line": 158,
       "function": "start",
       "operator": "if-false",
       "original": "!cell.started",
@@ -770,7 +770,7 @@
     {
       "id": "binding.ts:M123",
       "source": "src/binding.ts",
-      "line": 157,
+      "line": 158,
       "function": "start",
       "operator": "drop-not",
       "original": "!",
@@ -781,7 +781,7 @@
     {
       "id": "binding.ts:M124",
       "source": "src/binding.ts",
-      "line": 158,
+      "line": 159,
       "function": "start",
       "operator": "bool-flip",
       "original": "true",
@@ -792,7 +792,7 @@
     {
       "id": "binding.ts:M125",
       "source": "src/binding.ts",
-      "line": 159,
+      "line": 160,
       "function": "start",
       "operator": "delete-call",
       "original": "cell.flush()",
@@ -803,7 +803,7 @@
     {
       "id": "binding.ts:M128",
       "source": "src/binding.ts",
-      "line": 165,
+      "line": 166,
       "function": "watching",
       "operator": "value-undefined",
       "original": "Subscription.direct<null, never>(\"rendered\", `${tick}:${identityOf(input)}`, null, () => ({\n    start: () => {\n      startQueued()\n      cell.flush(true)\n    },\n    close: () => {}\n  }))",
@@ -814,7 +814,7 @@
     {
       "id": "binding.ts:M129",
       "source": "src/binding.ts",
-      "line": 165,
+      "line": 166,
       "function": "watching",
       "operator": "value-undefined",
       "original": "identityOf(input)",
@@ -825,7 +825,7 @@
     {
       "id": "binding.ts:M131",
       "source": "src/binding.ts",
-      "line": 167,
+      "line": 168,
       "function": "start",
       "operator": "delete-call",
       "original": "startQueued()",
@@ -836,7 +836,7 @@
     {
       "id": "binding.ts:M132",
       "source": "src/binding.ts",
-      "line": 168,
+      "line": 169,
       "function": "start",
       "operator": "delete-call",
       "original": "cell.flush(true)",
@@ -847,7 +847,7 @@
     {
       "id": "binding.ts:M133",
       "source": "src/binding.ts",
-      "line": 168,
+      "line": 169,
       "function": "start",
       "operator": "bool-flip",
       "original": "true",
@@ -858,7 +858,7 @@
     {
       "id": "binding.ts:M137",
       "source": "src/binding.ts",
-      "line": 175,
+      "line": 176,
       "function": "tick",
       "operator": "arithmetic-swap",
       "original": "+",
@@ -867,9 +867,9 @@
       "detail": null
     },
     {
-      "id": "binding.ts:M140",
+      "id": "binding.ts:M142",
       "source": "src/binding.ts",
-      "line": 201,
+      "line": 232,
       "function": "define",
       "operator": "field-drop",
       "original": "props: anyOf<{ readonly input: Props }>()",
@@ -878,9 +878,9 @@
       "detail": null
     },
     {
-      "id": "binding.ts:M141",
+      "id": "binding.ts:M143",
       "source": "src/binding.ts",
-      "line": 201,
+      "line": 232,
       "function": "define",
       "operator": "value-undefined",
       "original": "anyOf<{ readonly input: Props }>()",
@@ -889,9 +889,9 @@
       "detail": null
     },
     {
-      "id": "binding.ts:M142",
+      "id": "binding.ts:M144",
       "source": "src/binding.ts",
-      "line": 202,
+      "line": 233,
       "function": "define",
       "operator": "field-drop",
       "original": "model: Schema.Struct({ cell: anyOf<Cell>(), tick: Schema.Number })",
@@ -900,9 +900,9 @@
       "detail": null
     },
     {
-      "id": "binding.ts:M143",
+      "id": "binding.ts:M145",
       "source": "src/binding.ts",
-      "line": 202,
+      "line": 233,
       "function": "define",
       "operator": "value-undefined",
       "original": "Schema.Struct({ cell: anyOf<Cell>(), tick: Schema.Number })",
@@ -911,9 +911,9 @@
       "detail": null
     },
     {
-      "id": "binding.ts:M144",
+      "id": "binding.ts:M146",
       "source": "src/binding.ts",
-      "line": 202,
+      "line": 233,
       "function": "define",
       "operator": "field-drop",
       "original": "cell: anyOf<Cell>()",
@@ -922,9 +922,9 @@
       "detail": null
     },
     {
-      "id": "binding.ts:M145",
+      "id": "binding.ts:M147",
       "source": "src/binding.ts",
-      "line": 202,
+      "line": 233,
       "function": "define",
       "operator": "value-undefined",
       "original": "anyOf<Cell>()",
@@ -933,9 +933,9 @@
       "detail": "Cannot read properties of undefined (reading 'ast')"
     },
     {
-      "id": "binding.ts:M146",
+      "id": "binding.ts:M148",
       "source": "src/binding.ts",
-      "line": 202,
+      "line": 233,
       "function": "define",
       "operator": "field-drop",
       "original": "tick: Schema.Number",
@@ -944,9 +944,9 @@
       "detail": null
     },
     {
-      "id": "binding.ts:M147",
+      "id": "binding.ts:M149",
       "source": "src/binding.ts",
-      "line": 203,
+      "line": 234,
       "function": "define",
       "operator": "field-drop",
       "original": "message: Message",
@@ -955,9 +955,9 @@
       "detail": null
     },
     {
-      "id": "binding.ts:M151",
+      "id": "binding.ts:M153",
       "source": "src/binding.ts",
-      "line": 204,
+      "line": 235,
       "function": "define",
       "operator": "field-drop",
       "original": "optional: true",
@@ -966,9 +966,9 @@
       "detail": null
     },
     {
-      "id": "binding.ts:M152",
+      "id": "binding.ts:M154",
       "source": "src/binding.ts",
-      "line": 204,
+      "line": 235,
       "function": "define",
       "operator": "bool-flip",
       "original": "true",
@@ -977,9 +977,9 @@
       "detail": null
     },
     {
-      "id": "binding.ts:M168",
+      "id": "binding.ts:M171",
       "source": "src/binding.ts",
-      "line": 215,
+      "line": 246,
       "function": "define",
       "operator": "field-drop",
       "original": "fallback: options.fallback ?? rethrow",
@@ -988,9 +988,9 @@
       "detail": null
     },
     {
-      "id": "binding.ts:M169",
+      "id": "binding.ts:M172",
       "source": "src/binding.ts",
-      "line": 215,
+      "line": 246,
       "function": "define",
       "operator": "binary-swap",
       "original": "??",
@@ -1002,7 +1002,7 @@
       "id": "HotkeysProvider.ts:M1",
       "source": "src/HotkeysProvider.ts",
       "line": 45,
-      "function": "HotkeysProvider",
+      "function": "HotkeysShare",
       "operator": "value-undefined",
       "original": "Component.define({\n  name: \"HotkeysProvider\",\n  props: anyOf<HotkeysProviderProps>(),\n  model: Schema.Struct({ cell: anyOf<Cell>(), store: anyOf<AppHotkeysStore | null>(), tick: Schema.Number }),\n  message: Message,\n  reads: { outer: { provider: \"self\", optional: true } },\n  shares: {\n    value: ({ model, props, reads }): HotkeysContext => {\n      const outer = reads.outer as HotkeysContext | undefined\n      return {\n        appHotkeysStore: (model.store as AppHotkeysStore | null) ?? outer?.appHotkeysStore ?? null,\n        defaultOptions: mergeHotkeysProviderDefaults(\n          outer?.defaultOptions ?? NO_OPTIONS,\n          props.defaultOptions ?? NO_OPTIONS,\n          props.scope\n        ),\n        enabled: (outer?.enabled ?? true) && (props.enabled ?? true)\n      }\n    }\n  }\n}).make({\n  init: ($) => {\n    const { appHotkeys, customHotkeys, onCustomHotkeysChange } = $.props\n    return $.set({\n      cell: byReference(new Cell()),\n      tick: 0,\n      store: appHotkeys\n        ? byReference(createAppHotkeysStore(appHotkeys, { ...(customHotkeys !== undefined && { customHotkeys }), ...(onCustomHotkeysChange && { onCustomHotkeysChange }) }))\n        : null\n    })\n  },\n  update: { Notified: ($) => bump($) },\n  subscriptions: ({ model, props }) =>\n    watching(model.cell, props, model.tick),\n  parts: (p, model) => {\n    const cell: Cell = model.cell\n    const store: AppHotkeysStore | null = model.store\n    const outer = p.reads.outer\n    const { appHotkeys, customHotkeys, onCustomHotkeysChange, scope, exclusive = false, enabled = true } = p.props\n    return render(cell, outer, () => {\n      const scopeKey = getHotkeysProviderScopeKey({\n        scope,\n        exclusive,\n        active: (outer?.enabled ?? true) && enabled,\n        parent: outer?.defaultOptions.hotkey?.scope\n      })\n      cell.effect(() => (scopeKey ? activateHotkeysProviderScope(scopeKey) : undefined), [scopeKey])\n      cell.effect(() => {\n        store?.setOptions({ ...(customHotkeys !== undefined && { customHotkeys }), ...(onCustomHotkeysChange && { onCustomHotkeysChange }) })\n      }, [store, customHotkeys, onCustomHotkeysChange])\n      cell.effect(() => {\n        if (appHotkeys) store?.setAppHotkeys(appHotkeys)\n      }, [store, appHotkeys])\n      cell.effect(() => (store ? publishAppHotkeysStore(store) : undefined), [store])\n    })\n  }\n})",
       "replacement": "undefined",
@@ -1013,7 +1013,7 @@
       "id": "HotkeysProvider.ts:M3",
       "source": "src/HotkeysProvider.ts",
       "line": 47,
-      "function": "HotkeysProvider",
+      "function": "HotkeysShare",
       "operator": "field-drop",
       "original": "props: anyOf<HotkeysProviderProps>()",
       "replacement": "",
@@ -1024,7 +1024,7 @@
       "id": "HotkeysProvider.ts:M4",
       "source": "src/HotkeysProvider.ts",
       "line": 47,
-      "function": "HotkeysProvider",
+      "function": "HotkeysShare",
       "operator": "value-undefined",
       "original": "anyOf<HotkeysProviderProps>()",
       "replacement": "undefined",
@@ -1035,7 +1035,7 @@
       "id": "HotkeysProvider.ts:M5",
       "source": "src/HotkeysProvider.ts",
       "line": 48,
-      "function": "HotkeysProvider",
+      "function": "HotkeysShare",
       "operator": "field-drop",
       "original": "model: Schema.Struct({ cell: anyOf<Cell>(), store: anyOf<AppHotkeysStore | null>(), tick: Schema.Number })",
       "replacement": "",
@@ -1046,7 +1046,7 @@
       "id": "HotkeysProvider.ts:M6",
       "source": "src/HotkeysProvider.ts",
       "line": 48,
-      "function": "HotkeysProvider",
+      "function": "HotkeysShare",
       "operator": "value-undefined",
       "original": "Schema.Struct({ cell: anyOf<Cell>(), store: anyOf<AppHotkeysStore | null>(), tick: Schema.Number })",
       "replacement": "undefined",
@@ -1057,7 +1057,7 @@
       "id": "HotkeysProvider.ts:M7",
       "source": "src/HotkeysProvider.ts",
       "line": 48,
-      "function": "HotkeysProvider",
+      "function": "HotkeysShare",
       "operator": "field-drop",
       "original": "cell: anyOf<Cell>()",
       "replacement": "",
@@ -1068,7 +1068,7 @@
       "id": "HotkeysProvider.ts:M8",
       "source": "src/HotkeysProvider.ts",
       "line": 48,
-      "function": "HotkeysProvider",
+      "function": "HotkeysShare",
       "operator": "value-undefined",
       "original": "anyOf<Cell>()",
       "replacement": "undefined",
@@ -1079,7 +1079,7 @@
       "id": "HotkeysProvider.ts:M9",
       "source": "src/HotkeysProvider.ts",
       "line": 48,
-      "function": "HotkeysProvider",
+      "function": "HotkeysShare",
       "operator": "field-drop",
       "original": "store: anyOf<AppHotkeysStore | null>()",
       "replacement": "",
@@ -1090,7 +1090,7 @@
       "id": "HotkeysProvider.ts:M10",
       "source": "src/HotkeysProvider.ts",
       "line": 48,
-      "function": "HotkeysProvider",
+      "function": "HotkeysShare",
       "operator": "value-undefined",
       "original": "anyOf<AppHotkeysStore | null>()",
       "replacement": "undefined",
@@ -1101,7 +1101,7 @@
       "id": "HotkeysProvider.ts:M11",
       "source": "src/HotkeysProvider.ts",
       "line": 48,
-      "function": "HotkeysProvider",
+      "function": "HotkeysShare",
       "operator": "field-drop",
       "original": "tick: Schema.Number",
       "replacement": "",
@@ -1112,7 +1112,7 @@
       "id": "HotkeysProvider.ts:M12",
       "source": "src/HotkeysProvider.ts",
       "line": 49,
-      "function": "HotkeysProvider",
+      "function": "HotkeysShare",
       "operator": "field-drop",
       "original": "message: Message",
       "replacement": "",
@@ -1123,7 +1123,7 @@
       "id": "HotkeysProvider.ts:M16",
       "source": "src/HotkeysProvider.ts",
       "line": 50,
-      "function": "HotkeysProvider",
+      "function": "HotkeysShare",
       "operator": "field-drop",
       "original": "optional: true",
       "replacement": "",
@@ -1134,7 +1134,7 @@
       "id": "HotkeysProvider.ts:M17",
       "source": "src/HotkeysProvider.ts",
       "line": 50,
-      "function": "HotkeysProvider",
+      "function": "HotkeysShare",
       "operator": "bool-flip",
       "original": "true",
       "replacement": "false",
@@ -1145,7 +1145,7 @@
       "id": "HotkeysProvider.ts:M18",
       "source": "src/HotkeysProvider.ts",
       "line": 51,
-      "function": "HotkeysProvider",
+      "function": "HotkeysShare",
       "operator": "field-drop",
       "original": "shares: {\n    value: ({ model, props, reads }): HotkeysContext => {\n      const outer = reads.outer as HotkeysContext | undefined\n      return {\n        appHotkeysStore: (model.store as AppHotkeysStore | null) ?? outer?.appHotkeysStore ?? null,\n        defaultOptions: mergeHotkeysProviderDefaults(\n          outer?.defaultOptions ?? NO_OPTIONS,\n          props.defaultOptions ?? NO_OPTIONS,\n          props.scope\n        ),\n        enabled: (outer?.enabled ?? true) && (props.enabled ?? true)\n      }\n    }\n  }",
       "replacement": "",
@@ -1288,7 +1288,7 @@
       "id": "HotkeysProvider.ts:M51",
       "source": "src/HotkeysProvider.ts",
       "line": 76,
-      "function": "HotkeysProvider",
+      "function": "HotkeysShare",
       "operator": "field-drop",
       "original": "update: { Notified: ($) => bump($) }",
       "replacement": "",
@@ -1686,7 +1686,7 @@
       "line": 22,
       "function": "UseAppHotkeys",
       "operator": "value-undefined",
-      "original": "define(\n  \"UseAppHotkeys\",\n  (cell, _props, context) => requiredStore(cell, context, \"useAppHotkeys\").appHotkeys,\n  HotkeysProvider\n)",
+      "original": "define(\n  \"UseAppHotkeys\",\n  (cell, _props, context) => requiredStore(cell, context, \"useAppHotkeys\").appHotkeys,\n  HotkeysShare\n)",
       "replacement": "undefined",
       "outcome": "survived",
       "detail": null

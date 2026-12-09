@@ -56,7 +56,7 @@ A `target` option takes an element, `document`, `window` or a `{ current }` obje
 ## What is missing
 
 - Not exposed, because the client does not use them: `useHotkeyRegistrations`, `useHotkeyScopesState`, `useHeldKeys`, `useHeldKeyCodes`, `useKeyHold`. Their upstream tests (`stores`, `useKeyHold`, `useHotkeyRegistrations`, and one test of the skill graders that builds a cheat sheet from registrations) are `not-exposed` in [PARITY.md](PARITY.md). Each is a few lines over the same binding.
-- Server rendering and hydration of `useFormatForDisplay` (3 tests, listed below).
+- Hydration of `useFormatForDisplay` (1 test, listed below).
 - The proofs of Gate 3 to 5 are in the reports named under "Proof".
 
 ## Upstream tests that fail
@@ -75,6 +75,18 @@ A `target` option takes an element, `document`, `window` or a `{ current }` obje
 - The server tests of `useFormatForDisplay` run through a `renderToString` shim that renders into a detached DOM node, because `HtmlServer.renderToHtml` is asynchronous and the test calls `renderToString` synchronously.
 - `UseHotkey`, `UseHotkeys` and the others take their arguments as `props`, and a callback in `props` is compared by reference like any prop.
 - `view` is the third argument of every call, `HotkeysProvider` included, not a property of the options as in Effect UI's own component call `(h, { props, view })`. The adapters of this family share that call shape, chosen because TypeScript types a later argument after the options. A call with `view` inside the options does not compile. `test/native/view-inference.test-d.ts` (23 type tests, compiled against the source and against the built declarations) pins what `view` receives from each call, also when the props or the view come from a generic helper.
+
+### The core is a dependency, not a copy inside the package
+
+`@tanstack/hotkeys` 0.24.0 is this package's one dependency: a consumer installs 3 packages, this one, `effect` and `@tanstack/hotkeys` (`bun add <tarball> effect@4.2.1` in an empty folder, then the list of `node_modules`). Sibling adapters hold their core's source inside the package. This one does not, because of what a second copy of this core does. It was measured in a project outside the repository with this package built both ways, as it is and with the core bundled into `dist/index.js`, each beside `effect` 4.2.1 and `@tanstack/hotkeys-devtools` 1.8.1, the devtools release whose peer is `@tanstack/hotkeys` 0.24.0 (measured once, by hand, under jsdom; not part of `bun run check`):
+
+1. **Run time.** The core keeps its registry in singletons: `HotkeyManager.getInstance()`, `KeyStateTracker.getInstance()`, and module state for recording and for the published app hotkeys. The devtools call `HotkeyManager.getInstance()` and `KeyStateTracker.getInstance()` of the `@tanstack/hotkeys` they peer on, and npm installs that peer by itself. With the core as a dependency there is one copy: after `UseHotkey` registered `Control+S`, that manager held 1 registration, `findHotkeyConflicts("Control+S")` found 1, and registering `Control+S` again with `conflictBehavior: "error"` threw. With the core inside the package there were two copies: the manager the devtools read held 0 registrations while this package's held 1, `findHotkeyConflicts` found 0, the second registration was accepted without an error, and one keydown ran both callbacks. Nothing warned. A `HotkeyRecorder` of the other copy still kept the hotkey from running while it recorded, in both builds.
+2. **Types.** `HotkeyManager`, `KeyStateTracker`, `HotkeyRecorder` and `AppHotkeysStore` have private members, so two copies of their declarations are different types (TS2322 for each of the four, compiled with two copies of the published declarations). `Hotkey`, `AppHotkey`, `HotkeyCallback` and `HotkeyRegistrationView` are accepted across copies.
+3. **Exports.** This package re-exports all 56 values of the core's main entry, and its types, so a consumer needs no second import of the core. The 10 values that only `@tanstack/hotkeys/adapter` exports (`activateHotkeysProviderScope`, `createHotkeyBindings`, `createStore`, `definedOptions`, `getHotkeysProviderScopeKey`, `getServerPlatformSnapshot`, `mergeHotkeysProviderDefaults`, `prepareHotkeyDefinitions`, `subscribePublishedAppHotkeys`, `withDefaults`) are for bindings like this one and are not re-exported.
+
+Two more facts about a copy inside: the core's source imports a type from `@tanstack/store`, a package of another repository that upstream's build inlines, and the npm package of the core holds built files only, so carried source could be compared with the upstream repository but not with what npm serves.
+
+Not proven: the devtools panel itself was not run. Its files import `HotkeyManager` and `KeyStateTracker` from `@tanstack/hotkeys` and call `getInstance()`; the measurement made the same calls from the same installed copy.
 
 ## How the tests run
 
@@ -106,10 +118,11 @@ bun run check
 
 MIT, as upstream. [LICENSE](LICENSE) keeps the upstream text and copyright line and adds the port's.
 
-## Measured (this run, `effect` 4.2.1, Chromium 156.0.8078.4)
+## Measured (`effect` 4.2.1, Chromium 156.0.8078.4)
 
-- Gate 1: 108 upstream tests: 96 ported, 12 `not-exposed`, 0 adapted, 0 not-applicable; 1 failing and listed (hydration of `useFormatForDisplay`). 99.7 % of lines unchanged from upstream.
+- Gate 1: 108 upstream tests: 97 ported, 11 `not-exposed`, 0 adapted, 0 not-applicable; 1 failing and listed (hydration of `useFormatForDisplay`). 98.5 % of lines unchanged from upstream. `bun run check` runs 461 tests: 458 pass, 1 is the listed failure, 2 are skipped by upstream's own tests. 23 type tests of what `view` receives compile against the source and against the built declarations.
 - Gate 2: 10 hand-written scenarios and 25 generated sequences, 228 steps compared, 0 mismatches. A deliberately broken port gave 10 mismatches.
-- Gate 3: 8 laws, 8 models (12 of 12 runs pass), 202 of 369 mutants killed (54.7 %) over all 8 source files. Survivors are mostly Schema declarations that Effect UI never reads and setup-error paths in `binding.ts` and the provider.
+- Gate 3: 8 laws, 8 models (70 of 70 tests pass), 206 of 373 mutants killed (55.2 %) over all 8 source files, 167 let through. Survivors are mostly Schema declarations that Effect UI never reads and setup-error paths in `binding.ts` and the provider.
 - Gate 4: 4 screenshot pairs, worst difference 0.00 %.
-- Gate 5: first mount (provider and 100 registered hotkeys) 12.4 ms for the port against 10.9 ms for React (1.13x slower); 1,000 key events against 100 hotkeys, mount included, 98.4 ms against 99.1 ms; gzip of a minimal consumer 73.4 kB against 68.1 kB (1.08x larger, the Effect UI runtime included).
+- Gate 5: first mount (provider and 100 registered hotkeys) 15.1 ms for the port against 13.5 ms for React (1.12x slower); 1,000 key events against 100 hotkeys, mount included, 104.1 ms against 108.5 ms (0.96x); gzip of a minimal consumer 73,404 bytes against 68,116 (1.08x larger, the Effect UI runtime included). The times move with the machine: the run before measured 12.4 ms against 10.9 ms (1.13x) and 98.4 ms against 99.1 ms, and a run while the machine was busy 23.2 ms against 19.4 ms (1.20x) and 219.0 ms against 203.0 ms (1.08x).
+- A consumer's install: 3 packages, this one, `effect` and `@tanstack/hotkeys` 0.24.0 (see "The core is a dependency, not a copy inside the package").
