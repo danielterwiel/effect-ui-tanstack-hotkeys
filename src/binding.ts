@@ -172,7 +172,7 @@ export const watching = (cell: Cell, input: object, tick: number) => [
   }))
 ] as const
 
-export const bump = ($: { readonly evolve: (fields: { readonly tick: (tick: number) => number }) => any }) =>
+export const bump = <A>($: { readonly evolve: (fields: { readonly tick: (tick: number) => number }) => A }): A =>
   $.evolve({ tick: (tick) => tick + 1 })
 
 export type Failure = { readonly cause: Cause.Cause<unknown> }

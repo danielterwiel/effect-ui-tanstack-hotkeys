@@ -12,7 +12,7 @@ import {
   UseHotkeyHint,
   UseHotkeyRecorder,
   UseHotkeys
-} from "effect-ui-tanstack-hotkeys"
+} from "@danielterwiel/effect-ui-tanstack-hotkeys"
 import type {
   AppHotkeyListItem,
   AppHotkeys,
@@ -31,7 +31,7 @@ import type {
   TypedHotkeyProps,
   UseCustomHotkeysResult,
   UseHotkeyDefinition
-} from "effect-ui-tanstack-hotkeys"
+} from "@danielterwiel/effect-ui-tanstack-hotkeys"
 
 declare const h: View.HelperBase<never, unknown>
 declare const memo: <A, B>(f: (a: A) => B) => (a: A) => B
@@ -64,7 +64,7 @@ describe("what view receives from HotkeysProvider", () => {
       expectTypeOf(parts).toEqualTypeOf<[parts?: void]>()
       return nothing
     })
-    expectTypeOf(child).toEqualTypeOf<View.Child<never, unknown>>()
+    expectTypeOf(child).toEqualTypeOf<View.Child<never, never>>()
     exactly<HotkeysProviderProps | undefined>()(null as unknown as Parameters<typeof HotkeysProvider>[1]["props"])
   })
 

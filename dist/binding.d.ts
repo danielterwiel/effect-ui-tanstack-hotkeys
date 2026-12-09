@@ -36,11 +36,11 @@ export declare const Message: UiSchema.TaggedEnum<{
 export declare const watching: (cell: Cell, input: object, tick: number) => readonly [Subscription.Subscription<{
     readonly _tag: "Notified";
 }, never>, Subscription.Subscription<never, never>];
-export declare const bump: ($: {
+export declare const bump: <A>($: {
     readonly evolve: (fields: {
         readonly tick: (tick: number) => number;
-    }) => any;
-}) => any;
+    }) => A;
+}) => A;
 export type Failure = {
     readonly cause: Cause.Cause<unknown>;
 };

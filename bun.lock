@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "effect-ui-template",
+      "name": "@danielterwiel/effect-ui-tanstack-hotkeys",
       "dependencies": {
         "@tanstack/hotkeys": "0.24.0",
       },

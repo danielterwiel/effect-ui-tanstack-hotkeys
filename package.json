@@ -1,8 +1,25 @@
 {
-  "name": "effect-ui-tanstack-hotkeys",
-  "version": "0.0.0",
-  "private": true,
-  "description": "Effect UI counterpart of @tanstack/react-hotkeys 0.22.0, over @tanstack/hotkeys 0.24.0",
+  "name": "@danielterwiel/effect-ui-tanstack-hotkeys",
+  "version": "0.1.0",
+  "description": "A minimal Effect UI adapter over @tanstack/hotkeys 0.24.0, the counterpart of @tanstack/react-hotkeys 0.22.0: keyboard shortcuts, sequences, scopes, app hotkeys and a shortcut recorder",
+  "keywords": [
+    "effect",
+    "effect-ui",
+    "tanstack",
+    "tanstack-hotkeys",
+    "hotkeys",
+    "keyboard",
+    "shortcuts",
+    "keybindings"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danielterwiel/effect-ui-tanstack-hotkeys.git"
+  },
+  "homepage": "https://github.com/danielterwiel/effect-ui-tanstack-hotkeys#readme",
+  "bugs": {
+    "url": "https://github.com/danielterwiel/effect-ui-tanstack-hotkeys/issues"
+  },
   "license": "MIT",
   "type": "module",
   "packageManager": "bun@1.4.5",
@@ -10,15 +27,19 @@
   "files": [
     "dist",
     "LICENSE",
-    "README.md",
-    "UPSTREAM.md"
+    "README.md"
   ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
     "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "typecheck": "node node_modules/typescript/bin/tsc -p tsconfig.json && node node_modules/typescript/bin/tsc -p tsconfig.build.json --noEmit && node node_modules/typescript/bin/tsc -p tsconfig.test.json && node node_modules/typescript/bin/tsc -p tsconfig.upstream.json && node node_modules/typescript/bin/tsc -p tsconfig.dist.json",
@@ -29,7 +50,7 @@
     "parity": "node scripts/parity.ts --pair upstream/react-hotkeys:test/react-hotkeys",
     "build": "node scripts/build.ts",
     "loc": "node scripts/loc.ts",
-    "check": "bun run typecheck && bun run test && bun run parity && bun run build",
+    "check": "bun run typecheck && bun run build && bun run test && bun run parity",
     "oracle": "node scripts/oracle.ts",
     "oracle:selftest": "node scripts/oracle-selftest.ts",
     "screens": "node scripts/screens.ts",
