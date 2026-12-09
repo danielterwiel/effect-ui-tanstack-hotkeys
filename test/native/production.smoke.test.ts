@@ -10,16 +10,9 @@ const Smoke = Html.component({ name: "Smoke", model: Schema.Null, message: Schem
   init: () => null,
   update: ($) => $.model,
   view: (h) =>
-    HotkeysProvider(h, {
-      key: "provider",
-      props: { defaultOptions: { platform: "mac" } },
-      view: () =>
-        UseHotkey(h, {
-          key: "hotkey",
-          props: { hotkey: "Mod+S", callback: () => void calls.push("save") },
-          view: () => h.div.attr("data-smoke", "")
-        })
-    })
+    HotkeysProvider(h, { key: "provider", props: { defaultOptions: { platform: "mac" } } }, () =>
+      UseHotkey(h, { key: "hotkey", props: { hotkey: "Mod+S", callback: () => void calls.push("save") } }, () =>
+        h.div.attr("data-smoke", "")))
 })
 
 describe("production scheduling", () => {

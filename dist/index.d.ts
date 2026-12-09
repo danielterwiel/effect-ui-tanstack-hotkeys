@@ -12,4 +12,4 @@ export { UseHotkeyHint } from "./useHotkeyHint.js";
 export type { HotkeyHintProps } from "./useHotkeyHint.js";
 export { UseHotkeyRecorder } from "./useHotkeyRecorder.js";
 export type { HotkeyRecorderState } from "./useHotkeyRecorder.js";
-export type { Call, CallOptions } from "./binding.js";
+export type { Call, CallOptions, Shown } from "./binding.js";

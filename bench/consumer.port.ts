@@ -7,11 +7,8 @@ const Registered = Html.component({ name: "Registered", model: Schema.Null, mess
   init: () => null,
   update: ($) => $.model,
   view: (h) =>
-    HotkeysProvider(h, {
-      key: "provider",
-      props: {},
-      view: () => UseHotkey(h, { key: "hotkey", props: { hotkey: "Mod+S", callback: () => {} }, view: () => h.div })
-    })
+    HotkeysProvider(h, { key: "provider", props: {} }, () =>
+      UseHotkey(h, { key: "hotkey", props: { hotkey: "Mod+S", callback: () => {} } }, () => h.div))
 })
 
 const root = document.getElementById("root")

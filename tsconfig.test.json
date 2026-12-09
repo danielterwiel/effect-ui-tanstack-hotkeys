@@ -18,6 +18,9 @@
       ],
       "effect-ui-harness/*": [
         "./harness/src/*"
+      ],
+      "effect-ui-tanstack-hotkeys": [
+        "./src/index.ts"
       ]
     }
   },

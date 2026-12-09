@@ -1,8 +1,9 @@
 import { Cause, Equal, Schema } from "effect"
+import type { AsyncResult } from "effect/reactivity"
 import { Component, Subscription, UiSchema } from "effect/ui"
 import type { View } from "effect/ui"
 import type { Store } from "@tanstack/hotkeys/adapter"
-import type { HotkeysContext, HotkeysProvider } from "./HotkeysProvider.ts"
+import type { HotkeysContext, HotkeysShare } from "./HotkeysProvider.ts"
 
 export const anyOf = <A>() => Schema.declare((_input: unknown): _input is A => true)
 
@@ -176,25 +177,55 @@ export const bump = ($: { readonly evolve: (fields: { readonly tick: (tick: numb
 
 export type Failure = { readonly cause: Cause.Cause<unknown> }
 
-export interface CallOptions<Props, Parts, Msg, RV, RF> {
+export interface CallOptions<Props, Msg, RF> {
   readonly key?: string | undefined
   readonly props: Props
-  readonly view: (parts: Parts) => View.Content<Msg, RV>
   readonly fallback?: ((failure: any) => View.Content<Msg, RF>) | undefined
   readonly onFailure?: ((failure: any) => Msg | undefined) | undefined
 }
 
+export type Shown<Parts, Msg, RV> = (parts: Parts) => View.Content<Msg, RV>
+
 export type Call<Props, Parts> = <Msg, RV = never, RF = never>(
   h: View.HelperBase<Msg, unknown>,
-  options: CallOptions<Props, Parts, Msg, RV, RF>
+  options: CallOptions<Props, Msg, RF>,
+  view: Shown<Parts, Msg, RV>
 ) => View.Child<Msg, RV | RF>
 
 type Untyped = (h: unknown, options: unknown) => View.Child<any, any>
 
+type Placed = (h: any, options: any) => any
+
+export type Placing<C> = C extends Component.Headless<
+  infer Props,
+  infer Events,
+  infer Parts,
+  infer R,
+  infer _Rcv,
+  infer Sh,
+  infer _SV,
+  infer _Rp,
+  infer _K,
+  infer _Model,
+  infer _Msg,
+  infer _L
+>
+  ? <Msg, RV = never, RF = never>(
+      h: View.HelperBase<Msg, unknown>,
+      options: View.Child.Options<Props, Events, NoInfer<Msg>> & {
+        readonly fallback?: ((failure: AsyncResult.Failure<never, unknown>) => View.Content<NoInfer<Msg>, RF>) | undefined
+      },
+      view: (parts: Parts) => View.Content<NoInfer<Msg>, RV>
+    ) => View.Child<Msg, R | Exclude<RV, Sh> | NoInfer<RF>>
+  : never
+
+export const viewLast = <C extends Placed>(component: C): Placing<C> =>
+  ((h: unknown, options: object, view: unknown) => component(h, { ...options, view })) as Placing<C>
+
 export const define = <Props, Parts>(
   name: string,
   parts: (cell: Cell, props: Props, context: HotkeysContext | undefined) => Parts,
-  provider: typeof HotkeysProvider
+  provider: typeof HotkeysShare
 ): Call<Props, Parts> => {
   const component = Component.define({
     name,
@@ -211,6 +242,6 @@ export const define = <Props, Parts>(
       return render(model.cell, context, () => parts(model.cell, p.props.input, context))
     }
   }) as unknown as Untyped
-  return (h, options) =>
-    component(h, { ...options, fallback: options.fallback ?? rethrow, props: { input: byReference({ ...options.props }) } })
+  return (h, options, view) =>
+    component(h, { ...options, view, fallback: options.fallback ?? rethrow, props: { input: byReference({ ...options.props }) } })
 }

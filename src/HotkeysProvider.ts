@@ -16,7 +16,7 @@ import {
   mergeHotkeysProviderDefaults
 } from "@tanstack/hotkeys/adapter"
 import type { HotkeysProviderScopeProps } from "@tanstack/hotkeys/adapter"
-import { anyOf, bump, byReference, Cell, Message, render, watching } from "./binding.ts"
+import { anyOf, bump, byReference, Cell, Message, render, viewLast, watching } from "./binding.ts"
 import type { UseHotkeyCommonOptions } from "./useHotkey.ts"
 
 export interface HotkeysProviderOptions {
@@ -42,7 +42,7 @@ export interface HotkeysProviderProps<T extends AppHotkeys = AppHotkeys> extends
 
 const NO_OPTIONS: HotkeysProviderOptions = {}
 
-export const HotkeysProvider = Component.define({
+export const HotkeysShare = Component.define({
   name: "HotkeysProvider",
   props: anyOf<HotkeysProviderProps>(),
   model: Schema.Struct({ cell: anyOf<Cell>(), store: anyOf<AppHotkeysStore | null>(), tick: Schema.Number }),
@@ -99,3 +99,5 @@ export const HotkeysProvider = Component.define({
     })
   }
 })
+
+export const HotkeysProvider = viewLast(HotkeysShare)

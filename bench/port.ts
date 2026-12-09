@@ -17,16 +17,9 @@ const Registered = Html.component({ name: "Registered", model: Schema.Null, mess
   init: () => null,
   update: ($) => $.model,
   view: (h) =>
-    HotkeysProvider(h, {
-      key: "provider",
-      props: {},
-      view: () =>
-        UseHotkeys(h, {
-          key: "hotkeys",
-          props: { hotkeys: definitions, commonOptions: { platform: "windows" } },
-          view: () => h.div.attr("data-registered", "")
-        })
-    })
+    HotkeysProvider(h, { key: "provider", props: {} }, () =>
+      UseHotkeys(h, { key: "hotkeys", props: { hotkeys: definitions, commonOptions: { platform: "windows" } } }, () =>
+        h.div.attr("data-registered", "")))
 })
 
 const mount = async (root: HTMLElement): Promise<void> => {

@@ -28,20 +28,12 @@ const Editor = Html.component({ name: "Editor", model: Schema.Null, message: Sch
   init: () => null,
   update: ($) => $.model,
   view: (h) =>
-    HotkeysProvider(h, {
-      key: "hotkeys",
-      props: { scope: "editor" },
-      view: () =>
-        UseHotkey(h, {
-          key: "save",
-          props: { hotkey: "Mod+S", callback: () => save() },
-          view: () => h.div.children("editor")
-        })
-    })
+    HotkeysProvider(h, { key: "hotkeys", props: { scope: "editor" } }, () =>
+      UseHotkey(h, { key: "save", props: { hotkey: "Mod+S", callback: () => save() } }, () => h.div.children("editor")))
 })
 ```
 
-A React hook becomes a call in a view: `useX(args)` is `UseX(h, { key, props: args, view: (value) => ... })`, where `view` gets what the hook returned (nothing for `useHotkey` and `useHotkeys`). A call needs its own `key` when one view makes several. The callback of a hotkey runs outside any event of Effect UI, so it reaches the app the way any outside source does (send to the root, a store).
+A React hook becomes a call in a view: `useX(args)` is `UseX(h, { key, props: args }, (value) => ...)`, where the third argument, `view`, gets what the hook returned (nothing for `useHotkey` and `useHotkeys`). `HotkeysProvider(h, { key, props }, () => ...)` takes its children the same way. A call needs its own `key` when one view makes several. The callback of a hotkey runs outside any event of Effect UI, so it reaches the app the way any outside source does (send to the root, a store).
 
 ## Exposed surface
 
@@ -82,6 +74,7 @@ A `target` option takes an element, `document`, `window` or a `{ current }` obje
 - No server snapshot of the platform: React's `useFormatForDisplay` warns once when it formats during server rendering and shows `linux` on the server; this adapter shows the detected platform and never warns. Effect UI also sends no state for a `HotkeysProvider` (it does not encode as JSON), so the client builds the tree under it fresh instead of hydrating it. The output is the same. The upstream test `hydrates without a mismatch` is listed above for this.
 - The server tests of `useFormatForDisplay` run through a `renderToString` shim that renders into a detached DOM node, because `HtmlServer.renderToHtml` is asynchronous and the test calls `renderToString` synchronously.
 - `UseHotkey`, `UseHotkeys` and the others take their arguments as `props`, and a callback in `props` is compared by reference like any prop.
+- `view` is the third argument of every call, `HotkeysProvider` included, not a property of the options as in Effect UI's own component call `(h, { props, view })`. The adapters of this family share that call shape, chosen because TypeScript types a later argument after the options. A call with `view` inside the options does not compile. `test/native/view-inference.test-d.ts` (23 type tests, compiled against the source and against the built declarations) pins what `view` receives from each call, also when the props or the view come from a generic helper.
 
 ## How the tests run
 

@@ -11,28 +11,16 @@ const Rebind = Html.component({ name: "Rebind", model: Schema.Null, message: Sch
   init: () => null,
   update: ($) => $.model,
   view: (h) =>
-    HotkeysProvider(h, {
-      key: "provider",
-      props: { appHotkeys: app, defaultOptions: { platform: "mac" } },
-      view: () =>
-        UseCustomHotkeys(h, {
-          key: "custom",
-          props: {},
-          view: (custom) =>
-            UseHotkey(h, {
-              key: "open",
-              props: { hotkey: app["doc.open"], callback: () => void calls.push("open") },
-              view: () =>
-                h.button
-                  .attr("data-testid", "rebind")
-                  .on("click", () => {
-                    custom.setCustomHotkey("doc.open", "Mod+E")
-                    return undefined
-                  })
-                  .children("rebind")
+    HotkeysProvider(h, { key: "provider", props: { appHotkeys: app, defaultOptions: { platform: "mac" } } }, () =>
+      UseCustomHotkeys(h, { key: "custom", props: {} }, (custom) =>
+        UseHotkey(h, { key: "open", props: { hotkey: app["doc.open"], callback: () => void calls.push("open") } }, () =>
+          h.button
+            .attr("data-testid", "rebind")
+            .on("click", () => {
+              custom.setCustomHotkey("doc.open", "Mod+E")
+              return undefined
             })
-        })
-    })
+            .children("rebind"))))
 })
 
 const press = (key: string) =>

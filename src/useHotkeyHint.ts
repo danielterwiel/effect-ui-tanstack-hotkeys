@@ -8,7 +8,7 @@ import {
 import type { AppHotkey, HeldModifierOptions, RegisterableHotkey } from "@tanstack/hotkeys"
 import { define } from "./binding.ts"
 import type { Call } from "./binding.ts"
-import { HotkeysProvider } from "./HotkeysProvider.ts"
+import { HotkeysShare } from "./HotkeysProvider.ts"
 import { appStoreOf } from "./useHotkeys.ts"
 
 export interface HotkeyHintProps {
@@ -29,5 +29,5 @@ export const UseHotkeyHint: Call<HotkeyHintProps, boolean> = define(
     )
     return active && held
   },
-  HotkeysProvider
+  HotkeysShare
 )

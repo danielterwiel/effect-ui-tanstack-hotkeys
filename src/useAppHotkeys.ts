@@ -9,7 +9,7 @@ import type {
 } from "@tanstack/hotkeys"
 import { define } from "./binding.ts"
 import type { Call, Cell } from "./binding.ts"
-import { HotkeysProvider } from "./HotkeysProvider.ts"
+import { HotkeysShare } from "./HotkeysProvider.ts"
 import type { HotkeysContext } from "./HotkeysProvider.ts"
 import { appStoreOf } from "./useHotkeys.ts"
 
@@ -22,7 +22,7 @@ const requiredStore = (cell: Cell, context: HotkeysContext | undefined, hook: st
 export const UseAppHotkeys: Call<{}, RegisteredAppHotkeys> = define(
   "UseAppHotkeys",
   (cell, _props, context) => requiredStore(cell, context, "useAppHotkeys").appHotkeys,
-  HotkeysProvider
+  HotkeysShare
 )
 
 export const UseAppHotkeyList: Call<{}, Array<AppHotkeyListItem<RegisteredAppHotkeys[keyof RegisteredAppHotkeys]>>> = define(
@@ -33,7 +33,7 @@ export const UseAppHotkeyList: Call<{}, Array<AppHotkeyListItem<RegisteredAppHot
       Array.from(state.values()).map(toHotkeyRegistrationView))
     return store.getList(registrations)
   },
-  HotkeysProvider
+  HotkeysShare
 )
 
 export interface UseCustomHotkeysResult {
@@ -56,5 +56,5 @@ export const UseCustomHotkeys: Call<{}, UseCustomHotkeysResult> = define(
       findConflicts: (id, hotkey) => store.findConflicts(id, hotkey)
     }
   },
-  HotkeysProvider
+  HotkeysShare
 )

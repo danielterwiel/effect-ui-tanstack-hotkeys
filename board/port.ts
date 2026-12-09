@@ -61,83 +61,61 @@ const Board = Html.component({
   view: (h, model) => {
     const count = (name: string) => String(model.counts[name] ?? 0)
     const hooks: Array<Hook> = [
-      (h, next, key) => UseAppHotkeys(h, { key, props: {}, view: next }),
-      (h, next, key) => UseHotkey(h, { key, props: { hotkey: ["G", "G"], callback: bumper("gg"), options: { timeout: 500 } }, view: () => next(undefined) }),
+      (h, next, key) => UseAppHotkeys(h, { key, props: {} }, next),
+      (h, next, key) => UseHotkey(h, { key, props: { hotkey: ["G", "G"], callback: bumper("gg"), options: { timeout: 500 } } }, () => next(undefined)),
       (h, next, key) =>
-        UseHotkey(h, { key, props: { hotkey: "Escape", callback: bumper("escape"), options: { enabled: model.escapeOn } }, view: () => next(undefined) }),
+        UseHotkey(h, { key, props: { hotkey: "Escape", callback: bumper("escape"), options: { enabled: model.escapeOn } } }, () => next(undefined)),
       (h, next, key) =>
         UseHotkeys(h, {
           key,
-          props: { hotkeys: [{ hotkey: "Mod+1", callback: setter("one") }, { hotkey: "Mod+2", callback: setter("two") }] },
-          view: () => next(undefined)
-        }),
-      (h, next, key) => UseAppHotkeyList(h, { key, props: {}, view: next }),
-      (h, next, key) => UseCustomHotkeys(h, { key, props: {}, view: next }),
-      (h, next, key) => UseFormatForDisplay(h, { key, props: {}, view: next })
+          props: { hotkeys: [{ hotkey: "Mod+1", callback: setter("one") }, { hotkey: "Mod+2", callback: setter("two") }] }
+        }, () => next(undefined)),
+      (h, next, key) => UseAppHotkeyList(h, { key, props: {} }, next),
+      (h, next, key) => UseCustomHotkeys(h, { key, props: {} }, next),
+      (h, next, key) => UseFormatForDisplay(h, { key, props: {} }, next)
     ]
     return HotkeysProvider(h, {
       key: "provider",
-      props: { appHotkeys: app, defaultOptions: { platform: "mac" } },
-      view: () =>
-        nest(h, hooks, ([apps, , , , list, custom, format]) =>
-          UseHotkey(h, {
-            key: "save",
-            props: { hotkey: apps["doc.save"], callback: bumper("save") },
-            view: () =>
-              UseHotkey(h, {
-                key: "open",
-                props: { hotkey: apps["doc.open"], callback: bumper("open") },
-                view: () =>
-                  UseHotkeyRecorder(h, {
-                    key: "recorder",
-                    props: { onRecord: (hotkey: any) => custom.setCustomHotkey("doc.open", hotkey) },
-                    view: (recorder) =>
-                      UseHotkeyHint(h, {
-                        key: "hint",
-                        props: { hotkey: "Mod+S" },
-                        view: (hint) => {
-                          return h.div.attr("data-board", "").children(
-                            h.output.attr("data-testid", "save").children(count("save")),
-                            h.output.attr("data-testid", "open").children(count("open")),
-                            h.output.attr("data-testid", "gg").children(count("gg")),
-                            h.output.attr("data-testid", "escape").children(count("escape")),
-                            h.output.attr("data-testid", "dialog-saves").children(count("dialog")),
-                            h.output.attr("data-testid", "last").children(model.last),
-                            h.output.attr("data-testid", "hint").children(String(hint)),
-                            h.kbd.attr("data-testid", "label").children(format("Mod+S")),
-                            h.output.attr("data-testid", "recording").children(`${recorder.isRecording}:${recorder.recordedHotkey ?? ""}`),
-                            h.button.attr("data-testid", "toggle-escape").attr("type", "button").on("click", Message.ToggledEscape()).children(`escape ${model.escapeOn}`),
-                            h.button.attr("data-testid", "toggle-dialog").attr("type", "button").on("click", Message.ToggledDialog()).children("dialog"),
-                            h.button.attr("data-testid", "record").attr("type", "button").on("click", () => { recorder.startRecording(); return undefined }).children("record"),
-                            h.button.attr("data-testid", "cancel").attr("type", "button").on("click", () => { recorder.cancelRecording(); return undefined }).children("cancel"),
-                            h.button.attr("data-testid", "rebind").attr("type", "button").on("click", () => { custom.setCustomHotkey("doc.open", "Mod+E"); return undefined }).children("rebind"),
-                            h.button.attr("data-testid", "reset").attr("type", "button").on("click", () => { custom.resetCustomHotkeys(); return undefined }).children("reset"),
-                            h.ul.attr("data-testid", "list").children(
-                              list.map((item: any) =>
-                                h.li.key(item.appHotkey.id).children(
-                                  `${item.appHotkey.meta?.name}:${item.appHotkey.hotkey ? format(item.appHotkey.hotkey) : "unassigned"}:${item.status}`
-                                )
-                              )
-                            ),
-                            model.dialog &&
-                              HotkeysProvider(h, {
-                                key: "dialog-provider",
-                                props: { scope: "dialog", exclusive: true },
-                                view: () =>
-                                  UseHotkey(h, {
-                                    key: "dialog-save",
-                                    props: { hotkey: "Mod+S", callback: bumper("dialog") },
-                                    view: () => h.section.attr("data-testid", "dialog").children("dialog")
-                                  })
-                              })
-                          )
-                        }
-                      })
-                  })
-              })
-          })
-        )
-    })
+      props: { appHotkeys: app, defaultOptions: { platform: "mac" } }
+    }, () =>
+      nest(h, hooks, ([apps, , , , list, custom, format]) =>
+        UseHotkey(h, { key: "save", props: { hotkey: apps["doc.save"], callback: bumper("save") } }, () =>
+          UseHotkey(h, { key: "open", props: { hotkey: apps["doc.open"], callback: bumper("open") } }, () =>
+            UseHotkeyRecorder(h, {
+              key: "recorder",
+              props: { onRecord: (hotkey: any) => custom.setCustomHotkey("doc.open", hotkey) }
+            }, (recorder) =>
+              UseHotkeyHint(h, { key: "hint", props: { hotkey: "Mod+S" } }, (hint) => {
+                return h.div.attr("data-board", "").children(
+                  h.output.attr("data-testid", "save").children(count("save")),
+                  h.output.attr("data-testid", "open").children(count("open")),
+                  h.output.attr("data-testid", "gg").children(count("gg")),
+                  h.output.attr("data-testid", "escape").children(count("escape")),
+                  h.output.attr("data-testid", "dialog-saves").children(count("dialog")),
+                  h.output.attr("data-testid", "last").children(model.last),
+                  h.output.attr("data-testid", "hint").children(String(hint)),
+                  h.kbd.attr("data-testid", "label").children(format("Mod+S")),
+                  h.output.attr("data-testid", "recording").children(`${recorder.isRecording}:${recorder.recordedHotkey ?? ""}`),
+                  h.button.attr("data-testid", "toggle-escape").attr("type", "button").on("click", Message.ToggledEscape()).children(`escape ${model.escapeOn}`),
+                  h.button.attr("data-testid", "toggle-dialog").attr("type", "button").on("click", Message.ToggledDialog()).children("dialog"),
+                  h.button.attr("data-testid", "record").attr("type", "button").on("click", () => { recorder.startRecording(); return undefined }).children("record"),
+                  h.button.attr("data-testid", "cancel").attr("type", "button").on("click", () => { recorder.cancelRecording(); return undefined }).children("cancel"),
+                  h.button.attr("data-testid", "rebind").attr("type", "button").on("click", () => { custom.setCustomHotkey("doc.open", "Mod+E"); return undefined }).children("rebind"),
+                  h.button.attr("data-testid", "reset").attr("type", "button").on("click", () => { custom.resetCustomHotkeys(); return undefined }).children("reset"),
+                  h.ul.attr("data-testid", "list").children(
+                    list.map((item: any) =>
+                      h.li.key(item.appHotkey.id).children(
+                        `${item.appHotkey.meta?.name}:${item.appHotkey.hotkey ? format(item.appHotkey.hotkey) : "unassigned"}:${item.status}`
+                      )
+                    )
+                  ),
+                  model.dialog &&
+                    HotkeysProvider(h, { key: "dialog-provider", props: { scope: "dialog", exclusive: true } }, () =>
+                      UseHotkey(h, { key: "dialog-save", props: { hotkey: "Mod+S", callback: bumper("dialog") } }, () =>
+                        h.section.attr("data-testid", "dialog").children("dialog")))
+                )
+              }))))
+      ))
   }
 })
 

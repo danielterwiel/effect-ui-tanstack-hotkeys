@@ -9,8 +9,8 @@ import type {
 } from "@tanstack/hotkeys/adapter"
 import type { View } from "effect/ui"
 import { define } from "./binding.ts"
-import type { CallOptions } from "./binding.ts"
-import { HotkeysProvider } from "./HotkeysProvider.ts"
+import type { CallOptions, Shown } from "./binding.ts"
+import { HotkeysShare } from "./HotkeysProvider.ts"
 import { hotkeysParts } from "./useHotkeys.ts"
 
 export type UseHotkeyTarget = { readonly current: HTMLElement | null } | HTMLElement | Document | Window | null
@@ -42,17 +42,23 @@ export interface AppHotkeyProps<T extends AppHotkey> {
 const Hotkey = define<HotkeyProps, undefined>(
   "UseHotkey",
   (cell, props, context) => hotkeysParts(cell, { hotkeys: [props as never] }, context),
-  HotkeysProvider
+  HotkeysShare
 )
 
 export function UseHotkey<T extends AppHotkey, Msg = never, RV = never, RF = never>(
   h: View.HelperBase<Msg, unknown>,
-  options: CallOptions<AppHotkeyProps<T>, undefined, Msg, RV, RF>
+  options: CallOptions<AppHotkeyProps<T>, Msg, RF>,
+  view: Shown<undefined, Msg, RV>
 ): View.Child<Msg, RV | RF>
 export function UseHotkey<const T extends RegisterableHotkey, Msg = never, RV = never, RF = never>(
   h: View.HelperBase<Msg, unknown>,
-  options: CallOptions<TypedHotkeyProps<T>, undefined, Msg, RV, RF>
+  options: CallOptions<TypedHotkeyProps<T>, Msg, RF>,
+  view: Shown<undefined, Msg, RV>
 ): View.Child<Msg, RV | RF>
-export function UseHotkey(h: View.HelperBase<any, unknown>, options: CallOptions<any, undefined, any, any, any>) {
-  return Hotkey(h, options)
+export function UseHotkey(
+  h: View.HelperBase<any, unknown>,
+  options: CallOptions<any, any, any>,
+  view: Shown<undefined, any, any>
+) {
+  return Hotkey(h, options, view)
 }

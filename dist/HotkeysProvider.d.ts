@@ -19,10 +19,19 @@ export interface HotkeysProviderProps<T extends AppHotkeys = AppHotkeys> extends
     readonly onCustomHotkeysChange?: (customHotkeys: CustomHotkeys<T>) => void;
     readonly defaultOptions?: HotkeysProviderOptions;
 }
-export declare const HotkeysProvider: Component.Headless<HotkeysProviderProps<Readonly<Record<string, import("@tanstack/hotkeys").AppHotkey<string, import("@tanstack/hotkeys").HotkeySequence | import("@tanstack/hotkeys").HotkeyChord | null>>>>, never, void, unknown, never, Component.Shared<"HotkeysProvider">, HotkeysContext, never, never, {
+export declare const HotkeysShare: Component.Headless<HotkeysProviderProps<Readonly<Record<string, import("@tanstack/hotkeys").AppHotkey<string, import("@tanstack/hotkeys").HotkeySequence | import("@tanstack/hotkeys").HotkeyChord | null>>>>, never, void, unknown, never, Component.Shared<"HotkeysProvider">, HotkeysContext, never, never, {
     readonly cell: Cell;
     readonly store: AppHotkeysStore<Readonly<Record<string, import("@tanstack/hotkeys").AppHotkey<string, import("@tanstack/hotkeys").HotkeySequence | import("@tanstack/hotkeys").HotkeyChord | null>>>> | null;
     readonly tick: number;
 }, {
     readonly _tag: "Notified";
 }, {}>;
+export declare const HotkeysProvider: <Msg, RV = never, RF = never>(h: import("effect/ui/View").HelperBase<Msg, unknown>, options: {
+    readonly key?: string | undefined;
+    readonly onEmit?: ((events: never) => NoInfer<Msg> | undefined) | undefined;
+    readonly onFailure?: ((failure: import("effect/reactivity/AsyncResult").Failure<never, unknown>) => NoInfer<Msg> | undefined) | undefined;
+} & {
+    readonly props?: HotkeysProviderProps<Readonly<Record<string, import("@tanstack/hotkeys").AppHotkey<string, import("@tanstack/hotkeys").HotkeySequence | import("@tanstack/hotkeys").HotkeyChord | null>>>> | undefined;
+} & {
+    readonly fallback?: ((failure: import("effect/reactivity/AsyncResult").Failure<never, unknown>) => import("effect/ui/View").Content<NoInfer<Msg>, RF>) | undefined;
+}, view: (parts: void) => import("effect/ui/View").Content<NoInfer<Msg>, RV>) => import("effect/ui/View").Child<Msg, unknown>;

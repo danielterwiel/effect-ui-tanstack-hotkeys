@@ -2,7 +2,7 @@ import { detectPlatform, formatForDisplay } from "@tanstack/hotkeys"
 import type { DisplayHotkey, FormatDisplayOptions } from "@tanstack/hotkeys"
 import { define } from "./binding.ts"
 import type { Call } from "./binding.ts"
-import { HotkeysProvider } from "./HotkeysProvider.ts"
+import { HotkeysShare } from "./HotkeysProvider.ts"
 
 export const UseFormatForDisplay: Call<{}, typeof formatForDisplay> = define(
   "UseFormatForDisplay",
@@ -15,5 +15,5 @@ export const UseFormatForDisplay: Call<{}, typeof formatForDisplay> = define(
     }
     return cell.data.format
   },
-  HotkeysProvider
+  HotkeysShare
 )

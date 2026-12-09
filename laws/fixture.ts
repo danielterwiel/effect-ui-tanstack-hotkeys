@@ -55,36 +55,24 @@ export const Scopes = Html.component({
     Exclusive: ($, { mode }) => $.evolve({ mode })
   },
   view: (h, model) =>
-    HotkeysProvider(h, {
-      key: "root",
-      props: {},
-      view: () =>
-        UseHotkey(h, {
-          key: "a",
-          props: { hotkey: "A", callback: count("a") },
-          view: () =>
-            h.div.children(
-              h.button.attr("data-testid", "pageOn").on("click", Toggle.Toggled({ field: "pageOn" })).children("page"),
-              h.button.attr("data-testid", "dialogOn").on("click", Toggle.Toggled({ field: "dialogOn" })).children("dialog"),
-              h.button.attr("data-testid", "dialogEnabled").on("click", Toggle.Toggled({ field: "dialogEnabled" })).children("enabled"),
-              h.button.attr("data-testid", "mode0").on("click", Toggle.Exclusive({ mode: 0 })).children("none"),
-              h.button.attr("data-testid", "mode1").on("click", Toggle.Exclusive({ mode: 1 })).children("exclusive"),
-              h.button.attr("data-testid", "mode2").on("click", Toggle.Exclusive({ mode: 2 })).children("allow global"),
-              model.pageOn &&
-                HotkeysProvider(h, {
-                  key: "page",
-                  props: { scope: "page" },
-                  view: () => UseHotkey(h, { key: "b", props: { hotkey: "B", callback: count("b") }, view: () => h.span })
-                }),
-              model.dialogOn &&
-                HotkeysProvider(h, {
-                  key: "dialog",
-                  props: { scope: "dialog", exclusive: exclusives[model.mode] as never, enabled: model.dialogEnabled },
-                  view: () => UseHotkey(h, { key: "c", props: { hotkey: "C", callback: count("c") }, view: () => h.span })
-                })
-            )
-        })
-    })
+    HotkeysProvider(h, { key: "root", props: {} }, () =>
+      UseHotkey(h, { key: "a", props: { hotkey: "A", callback: count("a") } }, () =>
+        h.div.children(
+          h.button.attr("data-testid", "pageOn").on("click", Toggle.Toggled({ field: "pageOn" })).children("page"),
+          h.button.attr("data-testid", "dialogOn").on("click", Toggle.Toggled({ field: "dialogOn" })).children("dialog"),
+          h.button.attr("data-testid", "dialogEnabled").on("click", Toggle.Toggled({ field: "dialogEnabled" })).children("enabled"),
+          h.button.attr("data-testid", "mode0").on("click", Toggle.Exclusive({ mode: 0 })).children("none"),
+          h.button.attr("data-testid", "mode1").on("click", Toggle.Exclusive({ mode: 1 })).children("exclusive"),
+          h.button.attr("data-testid", "mode2").on("click", Toggle.Exclusive({ mode: 2 })).children("allow global"),
+          model.pageOn &&
+            HotkeysProvider(h, { key: "page", props: { scope: "page" } }, () =>
+              UseHotkey(h, { key: "b", props: { hotkey: "B", callback: count("b") } }, () => h.span)),
+          model.dialogOn &&
+            HotkeysProvider(h, {
+              key: "dialog",
+              props: { scope: "dialog", exclusive: exclusives[model.mode] as never, enabled: model.dialogEnabled }
+            }, () => UseHotkey(h, { key: "c", props: { hotkey: "C", callback: count("c") } }, () => h.span))
+        )))
 })
 
 const RackMessage = UiSchema.TaggedEnum({
@@ -105,44 +93,34 @@ export const Rack = Html.component({
     Enabled: ($, { index }) => $.evolve({ enabled: (list) => list.map((value, at) => (at === index ? !value : value)) })
   },
   view: (h, model) =>
-    HotkeysProvider(h, {
-      key: "root",
-      props: {},
-      view: () =>
-        UseHotkeys(h, {
-          key: "rack",
-          props: {
-            hotkeys: rackKeys.flatMap((key, index) =>
-              model.present[index] === true
-                ? [{ hotkey: key, callback: count(key.toLowerCase() as "j" | "k" | "l"), options: { enabled: model.enabled[index] === true } }]
-                : []
-            )
-          },
-          view: () =>
-            h.div.children(
-              ...rackKeys.flatMap((_, index) => [
-                h.button.attr("data-testid", `present${index}`).on("click", RackMessage.Present({ index })).children("present"),
-                h.button.attr("data-testid", `enabled${index}`).on("click", RackMessage.Enabled({ index })).children("enabled")
-              ])
-            )
-        })
-    })
+    HotkeysProvider(h, { key: "root", props: {} }, () =>
+      UseHotkeys(h, {
+        key: "rack",
+        props: {
+          hotkeys: rackKeys.flatMap((key, index) =>
+            model.present[index] === true
+              ? [{ hotkey: key, callback: count(key.toLowerCase() as "j" | "k" | "l"), options: { enabled: model.enabled[index] === true } }]
+              : []
+          )
+        }
+      }, () =>
+        h.div.children(
+          ...rackKeys.flatMap((_, index) => [
+            h.button.attr("data-testid", `present${index}`).on("click", RackMessage.Present({ index })).children("present"),
+            h.button.attr("data-testid", `enabled${index}`).on("click", RackMessage.Enabled({ index })).children("enabled")
+          ])
+        )))
 })
 
 export const Sequence = Html.component({ name: "Sequence", model: Schema.Null, message: Schema.Never }).make({
   init: () => null,
   update: ($) => $.model,
   view: (h) =>
-    HotkeysProvider(h, {
-      key: "root",
-      props: {},
-      view: () =>
-        UseHotkey(h, {
-          key: "seq",
-          props: { hotkey: ["G", "H"], callback: count("seq"), options: { timeout: 300 } },
-          view: () => h.div
-        })
-    })
+    HotkeysProvider(h, { key: "root", props: {} }, () =>
+      UseHotkey(h, {
+        key: "seq",
+        props: { hotkey: ["G", "H"], callback: count("seq"), options: { timeout: 300 } }
+      }, () => h.div))
 })
 
 const app = defineAppHotkeys({
@@ -156,24 +134,12 @@ export const Custom = Html.component({ name: "Custom", model: Schema.Null, messa
   init: () => null,
   update: ($) => $.model,
   view: (h) =>
-    HotkeysProvider(h, {
-      key: "root",
-      props: { appHotkeys: app, defaultOptions: { platform: "mac" } },
-      view: () =>
-        UseCustomHotkeys(h, {
-          key: "custom",
-          props: {},
-          view: (custom) => {
-            customApi.current = custom
-            return UseHotkey(h, {
-              key: "save",
-              props: { hotkey: app["doc.save"], callback: count("save") },
-              view: () =>
-                UseHotkey(h, { key: "open", props: { hotkey: app["doc.open"], callback: count("open") }, view: () => h.div })
-            })
-          }
-        })
-    })
+    HotkeysProvider(h, { key: "root", props: { appHotkeys: app, defaultOptions: { platform: "mac" } } }, () =>
+      UseCustomHotkeys(h, { key: "custom", props: {} }, (custom) => {
+        customApi.current = custom
+        return UseHotkey(h, { key: "save", props: { hotkey: app["doc.save"], callback: count("save") } }, () =>
+          UseHotkey(h, { key: "open", props: { hotkey: app["doc.open"], callback: count("open") } }, () => h.div))
+      }))
 })
 
 const Flags = UiSchema.TaggedEnum({ Present: {}, Enabled: {} })
@@ -189,26 +155,17 @@ export const Hint = Html.component({
     Enabled: ($) => $.evolve({ enabled: (value) => !value })
   },
   view: (h, model) =>
-    HotkeysProvider(h, {
-      key: "root",
-      props: { defaultOptions: { platform: "mac" } },
-      view: () =>
-        UseHotkey(h, {
-          key: "registered",
-          props: { hotkey: model.present ? "Alt+K" : undefined, callback: () => {}, options: { enabled: model.enabled } },
-          view: () =>
-            UseHotkeyHint(h, {
-              key: "hint",
-              props: { hotkey: "Alt+K" },
-              view: (hint) =>
-                h.div.children(
-                  h.output.attr("data-testid", "hint").children(String(hint)),
-                  h.button.attr("data-testid", "present").on("click", Flags.Present()).children("present"),
-                  h.button.attr("data-testid", "enabled").on("click", Flags.Enabled()).children("enabled")
-                )
-            })
-        })
-    })
+    HotkeysProvider(h, { key: "root", props: { defaultOptions: { platform: "mac" } } }, () =>
+      UseHotkey(h, {
+        key: "registered",
+        props: { hotkey: model.present ? "Alt+K" : undefined, callback: () => {}, options: { enabled: model.enabled } }
+      }, () =>
+        UseHotkeyHint(h, { key: "hint", props: { hotkey: "Alt+K" } }, (hint) =>
+          h.div.children(
+            h.output.attr("data-testid", "hint").children(String(hint)),
+            h.button.attr("data-testid", "present").on("click", Flags.Present()).children("present"),
+            h.button.attr("data-testid", "enabled").on("click", Flags.Enabled()).children("enabled")
+          ))))
 })
 
 export const List = Html.component({
@@ -222,33 +179,20 @@ export const List = Html.component({
     Enabled: ($) => $.evolve({ enabled: (value) => !value })
   },
   view: (h, model) =>
-    HotkeysProvider(h, {
-      key: "root",
-      props: { appHotkeys: app, defaultOptions: { platform: "mac" } },
-      view: () =>
-        UseCustomHotkeys(h, {
-          key: "custom",
-          props: {},
-          view: (custom) =>
-            UseAppHotkeyList(h, {
-              key: "list",
-              props: {},
-              view: (list) => {
-                customApi.current = custom
-                return UseHotkey(h, {
-                  key: "save",
-                  props: { hotkey: model.present ? app["doc.save"] : undefined, callback: () => {}, options: { enabled: model.enabled } },
-                  view: () =>
-                    h.div.children(
-                      h.output.attr("data-testid", "statuses").children(list.map((item: any) => `${item.appHotkey.id}=${item.status}`).join(",")),
-                      h.button.attr("data-testid", "present").on("click", Flags.Present()).children("present"),
-                      h.button.attr("data-testid", "enabled").on("click", Flags.Enabled()).children("enabled")
-                    )
-                })
-              }
-            })
-        })
-    })
+    HotkeysProvider(h, { key: "root", props: { appHotkeys: app, defaultOptions: { platform: "mac" } } }, () =>
+      UseCustomHotkeys(h, { key: "custom", props: {} }, (custom) =>
+        UseAppHotkeyList(h, { key: "list", props: {} }, (list) => {
+          customApi.current = custom
+          return UseHotkey(h, {
+            key: "save",
+            props: { hotkey: model.present ? app["doc.save"] : undefined, callback: () => {}, options: { enabled: model.enabled } }
+          }, () =>
+            h.div.children(
+              h.output.attr("data-testid", "statuses").children(list.map((item: any) => `${item.appHotkey.id}=${item.status}`).join(",")),
+              h.button.attr("data-testid", "present").on("click", Flags.Present()).children("present"),
+              h.button.attr("data-testid", "enabled").on("click", Flags.Enabled()).children("enabled")
+            ))
+        })))
 })
 
 export const recorderApi: { current: { readonly [name: string]: any } | undefined } = { current: undefined }
@@ -257,19 +201,11 @@ export const Recorder = Html.component({ name: "Recorder", model: Schema.Null, m
   init: () => null,
   update: ($) => $.model,
   view: (h) =>
-    HotkeysProvider(h, {
-      key: "root",
-      props: { defaultOptions: { platform: "mac" } },
-      view: () =>
-        UseHotkeyRecorder(h, {
-          key: "recorder",
-          props: { onRecord: () => {} },
-          view: (recorder) => {
-            recorderApi.current = recorder
-            return h.output.attr("data-testid", "recording").children(`${recorder.isRecording}:${recorder.recordedHotkey ? "set" : ""}`)
-          }
-        })
-    })
+    HotkeysProvider(h, { key: "root", props: { defaultOptions: { platform: "mac" } } }, () =>
+      UseHotkeyRecorder(h, { key: "recorder", props: { onRecord: () => {} } }, (recorder) => {
+        recorderApi.current = recorder
+        return h.output.attr("data-testid", "recording").children(`${recorder.isRecording}:${recorder.recordedHotkey ? "set" : ""}`)
+      }))
 })
 
 export const Format = Html.component({
@@ -283,14 +219,12 @@ export const Format = Html.component({
   view: (h) =>
     HotkeysProvider(h, {
       key: "root",
-      props: h.props.platform === undefined ? {} : { defaultOptions: { platform: h.props.platform } },
-      view: () =>
-        UseFormatForDisplay(h, {
-          key: "format",
-          props: {},
-          view: (format) => h.output.attr("data-testid", "label").children(format("Mod+S", h.props.platform === undefined ? { platform: "mac" } : {}))
-        })
-    })
+      props: h.props.platform === undefined ? {} : { defaultOptions: { platform: h.props.platform } }
+    }, () =>
+      UseFormatForDisplay(h, {
+        key: "format",
+        props: {}
+      }, (format) => h.output.attr("data-testid", "label").children(format("Mod+S", h.props.platform === undefined ? { platform: "mac" } : {}))))
 })
 
 export { fireEvent }

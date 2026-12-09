@@ -10,8 +10,8 @@ import type {
 import { withDefaults } from "@tanstack/hotkeys/adapter"
 import type { View } from "effect/ui"
 import { define } from "./binding.ts"
-import type { CallOptions } from "./binding.ts"
-import { HotkeysProvider } from "./HotkeysProvider.ts"
+import type { CallOptions, Shown } from "./binding.ts"
+import { HotkeysShare } from "./HotkeysProvider.ts"
 
 export interface HotkeyRecorderState<THotkey extends Hotkey = Hotkey> {
   readonly isRecording: boolean
@@ -41,17 +41,23 @@ const Recorder = define<HotkeyRecorderOptions, HotkeyRecorderState>(
     cell.effect(() => () => recorder.destroy(), [])
     return { isRecording, steps, recordedHotkey, ...cell.data.actions }
   },
-  HotkeysProvider
+  HotkeysShare
 )
 
 export function UseHotkeyRecorder<Msg = never, RV = never, RF = never>(
   h: View.HelperBase<Msg, unknown>,
-  options: CallOptions<HotkeyChordRecorderOptions, HotkeyRecorderState<HotkeyChord>, Msg, RV, RF>
+  options: CallOptions<HotkeyChordRecorderOptions, Msg, RF>,
+  view: Shown<HotkeyRecorderState<HotkeyChord>, Msg, RV>
 ): View.Child<Msg, RV | RF>
 export function UseHotkeyRecorder<Msg = never, RV = never, RF = never>(
   h: View.HelperBase<Msg, unknown>,
-  options: CallOptions<HotkeySequenceRecorderOptions, HotkeyRecorderState, Msg, RV, RF>
+  options: CallOptions<HotkeySequenceRecorderOptions, Msg, RF>,
+  view: Shown<HotkeyRecorderState, Msg, RV>
 ): View.Child<Msg, RV | RF>
-export function UseHotkeyRecorder(h: View.HelperBase<any, unknown>, options: CallOptions<any, any, any, any, any>) {
-  return Recorder(h, options)
+export function UseHotkeyRecorder(
+  h: View.HelperBase<any, unknown>,
+  options: CallOptions<any, any, any>,
+  view: Shown<any, any, any>
+) {
+  return Recorder(h, options, view)
 }

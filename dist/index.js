@@ -146,6 +146,10 @@ var watching = (cell, input, tick) => [Subscription.direct("binding", identityOf
 	close: () => {}
 }))];
 var bump = ($) => $.evolve({ tick: (tick) => tick + 1 });
+var viewLast = (component) => ((h, options, view) => component(h, {
+	...options,
+	view
+}));
 var define = (name, parts, provider) => {
 	const component = Component.define({
 		name,
@@ -171,15 +175,16 @@ var define = (name, parts, provider) => {
 			return render(model.cell, context, () => parts(model.cell, p.props.input, context));
 		}
 	});
-	return (h, options) => component(h, {
+	return (h, options, view) => component(h, {
 		...options,
+		view,
 		fallback: options.fallback ?? rethrow,
 		props: { input: byReference({ ...options.props }) }
 	});
 };
 // src/HotkeysProvider.ts
 var NO_OPTIONS = {};
-var HotkeysProvider = Component.define({
+var HotkeysShare = Component.define({
 	name: "HotkeysProvider",
 	props: anyOf(),
 	model: Schema.Struct({
@@ -244,6 +249,7 @@ var HotkeysProvider = Component.define({
 		});
 	}
 });
+var HotkeysProvider = viewLast(HotkeysShare);
 // src/useHotkeys.ts
 var NO_APP_HOTKEYS = createStore(null);
 var appStoreOf = (cell, context) => {
@@ -273,11 +279,11 @@ var hotkeysParts = (cell, props, context) => {
 		cell.data.bindings = null;
 	}, []);
 };
-var UseHotkeys = define("UseHotkeys", hotkeysParts, HotkeysProvider);
+var UseHotkeys = define("UseHotkeys", hotkeysParts, HotkeysShare);
 // src/useHotkey.ts
-var Hotkey = define("UseHotkey", (cell, props, context) => hotkeysParts(cell, { hotkeys: [props] }, context), HotkeysProvider);
-function UseHotkey(h, options) {
-	return Hotkey(h, options);
+var Hotkey = define("UseHotkey", (cell, props, context) => hotkeysParts(cell, { hotkeys: [props] }, context), HotkeysShare);
+function UseHotkey(h, options, view) {
+	return Hotkey(h, options, view);
 }
 // src/useAppHotkeys.ts
 var requiredStore = (cell, context, hook) => {
@@ -285,12 +291,12 @@ var requiredStore = (cell, context, hook) => {
 	if (!store) throw new Error(`${hook} requires a HotkeysProvider with an appHotkeys prop`);
 	return store;
 };
-var UseAppHotkeys = define("UseAppHotkeys", (cell, _props, context) => requiredStore(cell, context, "useAppHotkeys").appHotkeys, HotkeysProvider);
+var UseAppHotkeys = define("UseAppHotkeys", (cell, _props, context) => requiredStore(cell, context, "useAppHotkeys").appHotkeys, HotkeysShare);
 var UseAppHotkeyList = define("UseAppHotkeyList", (cell, _props, context) => {
 	const store = requiredStore(cell, context, "useAppHotkeyList");
 	const registrations = cell.select(getHotkeyManager().registrations, (state) => Array.from(state.values()).map(toHotkeyRegistrationView));
 	return store.getList(registrations);
-}, HotkeysProvider);
+}, HotkeysShare);
 var UseCustomHotkeys = define("UseCustomHotkeys", (cell, _props, context) => {
 	const store = requiredStore(cell, context, "useCustomHotkeys");
 	return {
@@ -300,7 +306,7 @@ var UseCustomHotkeys = define("UseCustomHotkeys", (cell, _props, context) => {
 		resetCustomHotkeys: () => store.resetCustomHotkeys(),
 		findConflicts: (id, hotkey) => store.findConflicts(id, hotkey)
 	};
-}, HotkeysProvider);
+}, HotkeysShare);
 // src/useFormatForDisplay.ts
 var UseFormatForDisplay = define("UseFormatForDisplay", (cell, _props, context) => {
 	const platform = context?.defaultOptions.platform ?? detectPlatform();
@@ -312,7 +318,7 @@ var UseFormatForDisplay = define("UseFormatForDisplay", (cell, _props, context) 
 		});
 	}
 	return cell.data.format;
-}, HotkeysProvider);
+}, HotkeysShare);
 // src/useHotkeyHint.ts
 var UseHotkeyHint = define("UseHotkeyHint", (cell, { hotkey, options = {} }, context) => {
 	const store = appStoreOf(cell, context);
@@ -321,7 +327,7 @@ var UseHotkeyHint = define("UseHotkeyHint", (cell, { hotkey, options = {} }, con
 	const active = cell.select(manager.registrations, () => resolved !== null && manager.hasActiveRegistration(hotkey));
 	const held = cell.select(getKeyStateTracker().store, (state) => resolved !== null && matchesHeldModifiers(resolved, state.heldKeys, options));
 	return active && held;
-}, HotkeysProvider);
+}, HotkeysShare);
 // src/useHotkeyRecorder.ts
 var Recorder = define("UseHotkeyRecorder", (cell, options, context) => {
 	const merged = withDefaults(context?.defaultOptions.hotkeyRecorder, options);
@@ -343,8 +349,8 @@ var Recorder = define("UseHotkeyRecorder", (cell, options, context) => {
 		recordedHotkey,
 		...cell.data.actions
 	};
-}, HotkeysProvider);
-function UseHotkeyRecorder(h, options) {
-	return Recorder(h, options);
+}, HotkeysShare);
+function UseHotkeyRecorder(h, options, view) {
+	return Recorder(h, options, view);
 }
 export { HotkeysProvider, UseAppHotkeyList, UseAppHotkeys, UseCustomHotkeys, UseFormatForDisplay, UseHotkey, UseHotkeyHint, UseHotkeyRecorder, UseHotkeys };

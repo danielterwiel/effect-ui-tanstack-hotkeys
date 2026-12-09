@@ -25,8 +25,8 @@ export * from "../src/index.ts"
 export { HotkeysProvider } from "./provider.ts"
 export type { UseHotkeyDefinition }
 
-const call = (component: (h: any, options: any) => unknown, props: unknown): any =>
-  portHook((h: any, at: PortCall) => component(h, { key: at.key, props, view: at.view, fallback: at.fallback }))
+const call = (component: (h: any, options: any, view: any) => unknown, props: unknown): any =>
+  portHook((h: any, at: PortCall) => component(h, { key: at.key, props, fallback: at.fallback }, at.view))
 
 export function useHotkey<T extends AppHotkey>(
   hotkey: T | null | undefined,

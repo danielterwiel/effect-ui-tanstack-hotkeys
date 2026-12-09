@@ -1,7 +1,7 @@
 import type { AppHotkey, HotkeyCallback, HotkeyCallbackContextFor, RegisterableHotkey } from "@tanstack/hotkeys";
 import type { AdapterAppHotkeyOptions, AdapterChordOptions, AdapterCommonOptions, AdapterHotkeyOptions, AdapterOptionsFor, AdapterSequenceOptions } from "@tanstack/hotkeys/adapter";
 import type { View } from "effect/ui";
-import type { CallOptions } from "./binding.js";
+import type { CallOptions, Shown } from "./binding.js";
 export type UseHotkeyTarget = {
     readonly current: HTMLElement | null;
 } | HTMLElement | Document | Window | null;
@@ -26,5 +26,5 @@ export interface AppHotkeyProps<T extends AppHotkey> {
     readonly callback: HotkeyCallback;
     readonly options?: UseAppHotkeyOptions<T> | undefined;
 }
-export declare function UseHotkey<T extends AppHotkey, Msg = never, RV = never, RF = never>(h: View.HelperBase<Msg, unknown>, options: CallOptions<AppHotkeyProps<T>, undefined, Msg, RV, RF>): View.Child<Msg, RV | RF>;
-export declare function UseHotkey<const T extends RegisterableHotkey, Msg = never, RV = never, RF = never>(h: View.HelperBase<Msg, unknown>, options: CallOptions<TypedHotkeyProps<T>, undefined, Msg, RV, RF>): View.Child<Msg, RV | RF>;
+export declare function UseHotkey<T extends AppHotkey, Msg = never, RV = never, RF = never>(h: View.HelperBase<Msg, unknown>, options: CallOptions<AppHotkeyProps<T>, Msg, RF>, view: Shown<undefined, Msg, RV>): View.Child<Msg, RV | RF>;
+export declare function UseHotkey<const T extends RegisterableHotkey, Msg = never, RV = never, RF = never>(h: View.HelperBase<Msg, unknown>, options: CallOptions<TypedHotkeyProps<T>, Msg, RF>, view: Shown<undefined, Msg, RV>): View.Child<Msg, RV | RF>;

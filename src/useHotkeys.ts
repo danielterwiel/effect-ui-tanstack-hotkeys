@@ -4,7 +4,7 @@ import type { AdapterHotkeyDefinition } from "@tanstack/hotkeys/adapter"
 import type { AppHotkeysState, AppHotkeysStore } from "@tanstack/hotkeys"
 import { define } from "./binding.ts"
 import type { Call, Cell } from "./binding.ts"
-import { HotkeysProvider } from "./HotkeysProvider.ts"
+import { HotkeysShare } from "./HotkeysProvider.ts"
 import type { HotkeysContext } from "./HotkeysProvider.ts"
 import type { UseHotkeyCommonOptions, UseHotkeyTarget } from "./useHotkey.ts"
 
@@ -43,4 +43,4 @@ export const hotkeysParts = (cell: Cell, props: HotkeysProps, context: HotkeysCo
   return undefined
 }
 
-export const UseHotkeys: Call<HotkeysProps, undefined> = define("UseHotkeys", hotkeysParts, HotkeysProvider)
+export const UseHotkeys: Call<HotkeysProps, undefined> = define("UseHotkeys", hotkeysParts, HotkeysShare)
