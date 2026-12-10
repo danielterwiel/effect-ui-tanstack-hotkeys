@@ -2,17 +2,17 @@
 
 Written by `bun run gap` with @tanstack/oracles 0.0.1 (`oracle-gaps`), seed 1. A mutant is one small change to an owned source file; it is killed when a law rejects it and is a gap when no law does.
 
-GATE 3: laws 8, models 8, mutants 206/373 = 55.2%; @tanstack/oracles 0.0.1; bun run gap
+GATE 3: laws 8, models 8, mutants 206/377 = 54.6%; @tanstack/oracles 0.0.1; bun run gap
 
 | Measure | Value |
 | --- | --- |
 | Source files mutated | `src/binding.ts`, `src/HotkeysProvider.ts`, `src/useHotkeys.ts`, `src/useHotkey.ts`, `src/useAppHotkeys.ts`, `src/useFormatForDisplay.ts`, `src/useHotkeyHint.ts`, `src/useHotkeyRecorder.ts` |
-| Mutants | 373 |
+| Mutants | 377 |
 | Killed by a law | 206 |
-| Gaps | 167 |
-| Score | 55.2% |
+| Gaps | 171 |
+| Score | 54.6% |
 | Gaps: setup-error | 10 |
-| Gaps: survived | 139 |
+| Gaps: survived | 143 |
 | Gaps: unreached | 18 |
 
 ## Baseline
@@ -89,30 +89,34 @@ GATE 3: laws 8, models 8, mutants 206/373 = 55.2%; @tanstack/oracles 0.0.1; bun 
 | `binding.ts:M109` | `src/binding.ts:143` in `render` | survived | `true` to `false` (bool-flip) |  |
 | `binding.ts:M110` | `src/binding.ts:144` in `render` | survived | `queue.push(cell)` to `;` (delete-call) |  |
 | `binding.ts:M115` | `src/binding.ts:153` in `watching` | survived | `identityOf(cell)` to `undefined` (value-undefined) |  |
-| `binding.ts:M120` | `src/binding.ts:157` in `start` | survived | `startQueued()` to `;` (delete-call) |  |
-| `binding.ts:M121` | `src/binding.ts:158` in `start` | survived | `!cell.started` to `true` (if-true) |  |
-| `binding.ts:M122` | `src/binding.ts:158` in `start` | survived | `!cell.started` to `false` (if-false) |  |
-| `binding.ts:M123` | `src/binding.ts:158` in `start` | survived | `!` to `(nothing)` (drop-not) |  |
-| `binding.ts:M124` | `src/binding.ts:159` in `start` | unreached | `true` to `false` (bool-flip) |  |
-| `binding.ts:M125` | `src/binding.ts:160` in `start` | unreached | `cell.flush()` to `;` (delete-call) |  |
-| `binding.ts:M128` | `src/binding.ts:166` in `watching` | survived | `Subscription.direct<null, never>("rendered", '${tick}:${identityOf(input)}', ...` to `undefined` (value-undefined) |  |
-| `binding.ts:M129` | `src/binding.ts:166` in `watching` | survived | `identityOf(input)` to `undefined` (value-undefined) |  |
-| `binding.ts:M131` | `src/binding.ts:168` in `start` | survived | `startQueued()` to `;` (delete-call) |  |
-| `binding.ts:M132` | `src/binding.ts:169` in `start` | survived | `cell.flush(true)` to `;` (delete-call) |  |
-| `binding.ts:M133` | `src/binding.ts:169` in `start` | survived | `true` to `false` (bool-flip) |  |
-| `binding.ts:M137` | `src/binding.ts:176` in `tick` | survived | `+` to `-` (arithmetic-swap) |  |
-| `binding.ts:M142` | `src/binding.ts:232` in `define` | survived | `props: anyOf<{ readonly input: Props }>()` to `(nothing)` (field-drop) |  |
-| `binding.ts:M143` | `src/binding.ts:232` in `define` | survived | `anyOf<{ readonly input: Props }>()` to `undefined` (value-undefined) |  |
-| `binding.ts:M144` | `src/binding.ts:233` in `define` | survived | `model: Schema.Struct({ cell: anyOf<Cell>(), tick: Schema.Number })` to `(nothing)` (field-drop) |  |
-| `binding.ts:M145` | `src/binding.ts:233` in `define` | survived | `Schema.Struct({ cell: anyOf<Cell>(), tick: Schema.Number })` to `undefined` (value-undefined) |  |
-| `binding.ts:M146` | `src/binding.ts:233` in `define` | survived | `cell: anyOf<Cell>()` to `(nothing)` (field-drop) |  |
-| `binding.ts:M147` | `src/binding.ts:233` in `define` | setup-error | `anyOf<Cell>()` to `undefined` (value-undefined) | Cannot read properties of undefined (reading 'ast') |
-| `binding.ts:M148` | `src/binding.ts:233` in `define` | survived | `tick: Schema.Number` to `(nothing)` (field-drop) |  |
-| `binding.ts:M149` | `src/binding.ts:234` in `define` | survived | `message: Message` to `(nothing)` (field-drop) |  |
-| `binding.ts:M153` | `src/binding.ts:235` in `define` | survived | `optional: true` to `(nothing)` (field-drop) |  |
-| `binding.ts:M154` | `src/binding.ts:235` in `define` | survived | `true` to `false` (bool-flip) |  |
-| `binding.ts:M171` | `src/binding.ts:246` in `define` | survived | `fallback: options.fallback ?? rethrow` to `(nothing)` (field-drop) |  |
-| `binding.ts:M172` | `src/binding.ts:246` in `define` | survived | `??` to `&&` (binary-swap) |  |
+| `binding.ts:M118` | `src/binding.ts:155` in `watching` | survived | `queue[0] === cell` to `true` (if-true) |  |
+| `binding.ts:M119` | `src/binding.ts:155` in `watching` | survived | `queue[0] === cell` to `false` (if-false) |  |
+| `binding.ts:M120` | `src/binding.ts:155` in `watching` | survived | `===` to `!==` (binary-swap) |  |
+| `binding.ts:M121` | `src/binding.ts:155` in `watching` | survived | `startQueued()` to `;` (delete-call) |  |
+| `binding.ts:M124` | `src/binding.ts:158` in `start` | survived | `startQueued()` to `;` (delete-call) |  |
+| `binding.ts:M125` | `src/binding.ts:159` in `start` | survived | `!cell.started` to `true` (if-true) |  |
+| `binding.ts:M126` | `src/binding.ts:159` in `start` | survived | `!cell.started` to `false` (if-false) |  |
+| `binding.ts:M127` | `src/binding.ts:159` in `start` | survived | `!` to `(nothing)` (drop-not) |  |
+| `binding.ts:M128` | `src/binding.ts:160` in `start` | unreached | `true` to `false` (bool-flip) |  |
+| `binding.ts:M129` | `src/binding.ts:161` in `start` | unreached | `cell.flush()` to `;` (delete-call) |  |
+| `binding.ts:M132` | `src/binding.ts:167` in `watching` | survived | `Subscription.direct<null, never>("rendered", '${tick}:${identityOf(input)}', ...` to `undefined` (value-undefined) |  |
+| `binding.ts:M133` | `src/binding.ts:167` in `watching` | survived | `identityOf(input)` to `undefined` (value-undefined) |  |
+| `binding.ts:M135` | `src/binding.ts:169` in `start` | survived | `startQueued()` to `;` (delete-call) |  |
+| `binding.ts:M136` | `src/binding.ts:170` in `start` | survived | `cell.flush(true)` to `;` (delete-call) |  |
+| `binding.ts:M137` | `src/binding.ts:170` in `start` | survived | `true` to `false` (bool-flip) |  |
+| `binding.ts:M141` | `src/binding.ts:177` in `tick` | survived | `+` to `-` (arithmetic-swap) |  |
+| `binding.ts:M146` | `src/binding.ts:233` in `define` | survived | `props: anyOf<{ readonly input: Props }>()` to `(nothing)` (field-drop) |  |
+| `binding.ts:M147` | `src/binding.ts:233` in `define` | survived | `anyOf<{ readonly input: Props }>()` to `undefined` (value-undefined) |  |
+| `binding.ts:M148` | `src/binding.ts:234` in `define` | survived | `model: Schema.Struct({ cell: anyOf<Cell>(), tick: Schema.Number })` to `(nothing)` (field-drop) |  |
+| `binding.ts:M149` | `src/binding.ts:234` in `define` | survived | `Schema.Struct({ cell: anyOf<Cell>(), tick: Schema.Number })` to `undefined` (value-undefined) |  |
+| `binding.ts:M150` | `src/binding.ts:234` in `define` | survived | `cell: anyOf<Cell>()` to `(nothing)` (field-drop) |  |
+| `binding.ts:M151` | `src/binding.ts:234` in `define` | setup-error | `anyOf<Cell>()` to `undefined` (value-undefined) | Cannot read properties of undefined (reading 'ast') |
+| `binding.ts:M152` | `src/binding.ts:234` in `define` | survived | `tick: Schema.Number` to `(nothing)` (field-drop) |  |
+| `binding.ts:M153` | `src/binding.ts:235` in `define` | survived | `message: Message` to `(nothing)` (field-drop) |  |
+| `binding.ts:M157` | `src/binding.ts:236` in `define` | survived | `optional: true` to `(nothing)` (field-drop) |  |
+| `binding.ts:M158` | `src/binding.ts:236` in `define` | survived | `true` to `false` (bool-flip) |  |
+| `binding.ts:M175` | `src/binding.ts:247` in `define` | survived | `fallback: options.fallback ?? (options.onFailure ? undefined : rethrow)` to `(nothing)` (field-drop) |  |
+| `binding.ts:M176` | `src/binding.ts:247` in `define` | survived | `??` to `&&` (binary-swap) |  |
 | `HotkeysProvider.ts:M1` | `src/HotkeysProvider.ts:45` in `HotkeysShare` | setup-error | `Component.define({ name: "HotkeysProvider", props: anyOf<HotkeysProviderProps...` to `undefined` (value-undefined) | Cannot read properties of undefined (reading 'sharedKey') |
 | `HotkeysProvider.ts:M3` | `src/HotkeysProvider.ts:47` in `HotkeysShare` | survived | `props: anyOf<HotkeysProviderProps>()` to `(nothing)` (field-drop) |  |
 | `HotkeysProvider.ts:M4` | `src/HotkeysProvider.ts:47` in `HotkeysShare` | survived | `anyOf<HotkeysProviderProps>()` to `undefined` (value-undefined) |  |

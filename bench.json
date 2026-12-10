@@ -9,8 +9,8 @@
     },
     "port": {
       "files": 1,
-      "bytes": 212987,
-      "gzipBytes": 73404
+      "bytes": 213024,
+      "gzipBytes": 73426
     }
   },
   "cases": [
@@ -20,52 +20,52 @@
       "original": {
         "samples": [
           {
-            "ms": 10.900000035762787,
+            "ms": 11.399999976158142,
             "longTasks": 0,
             "longTaskMs": 0
           },
           {
-            "ms": 15.5,
+            "ms": 10.699999988079071,
             "longTasks": 0,
             "longTaskMs": 0
           },
           {
-            "ms": 12.199999988079071,
+            "ms": 16,
             "longTasks": 0,
             "longTaskMs": 0
           },
           {
-            "ms": 20.100000023841858,
+            "ms": 11.100000023841858,
             "longTasks": 0,
             "longTaskMs": 0
           },
           {
-            "ms": 12,
+            "ms": 10.599999964237213,
             "longTasks": 0,
             "longTaskMs": 0
           },
           {
-            "ms": 11.299999952316284,
+            "ms": 11.099999964237213,
             "longTasks": 0,
             "longTaskMs": 0
           },
           {
-            "ms": 21.700000047683716,
+            "ms": 11.5,
             "longTasks": 0,
             "longTaskMs": 0
           },
           {
-            "ms": 19.5,
+            "ms": 11.399999976158142,
             "longTasks": 0,
             "longTaskMs": 0
           },
           {
-            "ms": 14.800000011920929,
+            "ms": 11.899999976158142,
             "longTasks": 0,
             "longTaskMs": 0
           },
           {
-            "ms": 16.19999998807907,
+            "ms": 11,
             "longTasks": 0,
             "longTaskMs": 0
           },
@@ -75,18 +75,18 @@
             "longTaskMs": 0
           },
           {
-            "ms": 10.600000023841858,
+            "ms": 10.800000011920929,
             "longTasks": 0,
             "longTaskMs": 0
           }
         ],
         "time": {
           "runs": 12,
-          "median": 13.5,
-          "min": 10.600000023841858,
-          "max": 21.700000047683716,
-          "q1": 11.19999997317791,
-          "q3": 17.024999991059303
+          "median": 11.099999994039536,
+          "min": 10.599999964237213,
+          "max": 16,
+          "q1": 10.799999997019768,
+          "q3": 11.424999982118607
         },
         "longTasks": 0,
         "runsWithLongTasks": 0,
@@ -95,73 +95,73 @@
       "port": {
         "samples": [
           {
-            "ms": 18.399999976158142,
+            "ms": 14,
             "longTasks": 0,
             "longTaskMs": 0
           },
           {
-            "ms": 18.399999976158142,
+            "ms": 13.399999976158142,
             "longTasks": 0,
             "longTaskMs": 0
           },
           {
-            "ms": 13.300000011920929,
+            "ms": 13.399999976158142,
             "longTasks": 0,
             "longTaskMs": 0
           },
           {
-            "ms": 15.199999988079071,
+            "ms": 13.600000023841858,
             "longTasks": 0,
             "longTaskMs": 0
           },
           {
-            "ms": 12.699999988079071,
+            "ms": 13.5,
             "longTasks": 0,
             "longTaskMs": 0
           },
           {
-            "ms": 17.400000035762787,
+            "ms": 13.199999988079071,
             "longTasks": 0,
             "longTaskMs": 0
           },
           {
-            "ms": 15,
+            "ms": 13.5,
             "longTasks": 0,
             "longTaskMs": 0
           },
           {
-            "ms": 22.5,
+            "ms": 14.300000011920929,
             "longTasks": 0,
             "longTaskMs": 0
           },
           {
-            "ms": 12.400000035762787,
+            "ms": 13.200000047683716,
             "longTasks": 0,
             "longTaskMs": 0
           },
           {
-            "ms": 19.19999998807907,
+            "ms": 13.099999964237213,
             "longTasks": 0,
             "longTaskMs": 0
           },
           {
-            "ms": 12.300000011920929,
+            "ms": 13.099999964237213,
             "longTasks": 0,
             "longTaskMs": 0
           },
           {
-            "ms": 14.699999988079071,
+            "ms": 13.199999988079071,
             "longTasks": 0,
             "longTaskMs": 0
           }
         ],
         "time": {
           "runs": 12,
-          "median": 15.099999994039536,
-          "min": 12.300000011920929,
-          "max": 22.5,
-          "q1": 13.150000005960464,
-          "q3": 18.399999976158142
+          "median": 13.399999976158142,
+          "min": 13.099999964237213,
+          "max": 14.300000011920929,
+          "q1": 13.199999988079071,
+          "q3": 13.525000005960464
         },
         "longTasks": 0,
         "runsWithLongTasks": 0,
@@ -174,49 +174,44 @@
       "original": {
         "samples": [
           {
-            "ms": 113.69999998807907,
+            "ms": 103,
             "longTasks": 1,
-            "longTaskMs": 102
+            "longTaskMs": 92
           },
           {
-            "ms": 119.69999998807907,
+            "ms": 98.39999997615814,
             "longTasks": 1,
-            "longTaskMs": 107
+            "longTaskMs": 87
           },
           {
-            "ms": 101.5,
+            "ms": 98.60000002384186,
             "longTasks": 1,
-            "longTaskMs": 90
+            "longTaskMs": 87
           },
           {
-            "ms": 108.19999998807907,
+            "ms": 98.5,
+            "longTasks": 1,
+            "longTaskMs": 87
+          },
+          {
+            "ms": 108.89999997615814,
+            "longTasks": 1,
+            "longTaskMs": 98
+          },
+          {
+            "ms": 108.69999998807907,
             "longTasks": 1,
             "longTaskMs": 97
           },
           {
-            "ms": 110.5,
+            "ms": 106.90000003576279,
             "longTasks": 1,
-            "longTaskMs": 99
+            "longTaskMs": 96
           },
           {
-            "ms": 99.40000003576279,
+            "ms": 102.59999996423721,
             "longTasks": 1,
-            "longTaskMs": 88
-          },
-          {
-            "ms": 99.10000002384186,
-            "longTasks": 1,
-            "longTaskMs": 88
-          },
-          {
-            "ms": 115.60000002384186,
-            "longTasks": 1,
-            "longTaskMs": 104
-          },
-          {
-            "ms": 105.60000002384186,
-            "longTasks": 1,
-            "longTaskMs": 94
+            "longTaskMs": 91
           },
           {
             "ms": 101.19999998807907,
@@ -224,102 +219,107 @@
             "longTaskMs": 90
           },
           {
-            "ms": 108.80000001192093,
+            "ms": 105.70000004768372,
             "longTasks": 1,
-            "longTaskMs": 98
+            "longTaskMs": 94
           },
           {
-            "ms": 111.30000001192093,
+            "ms": 112.19999998807907,
             "longTasks": 1,
-            "longTaskMs": 89
+            "longTaskMs": 101
+          },
+          {
+            "ms": 98.60000002384186,
+            "longTasks": 1,
+            "longTaskMs": 87
           }
         ],
         "time": {
           "runs": 12,
-          "median": 108.5,
-          "min": 99.10000002384186,
-          "max": 119.69999998807907,
-          "q1": 101.42499999701977,
-          "q3": 111.90000000596046
+          "median": 102.7999999821186,
+          "min": 98.39999997615814,
+          "max": 112.19999998807907,
+          "q1": 98.60000002384186,
+          "q3": 107.35000002384186
         },
         "longTasks": 12,
         "runsWithLongTasks": 12,
-        "longestTaskMs": 107
+        "longestTaskMs": 101
       },
       "port": {
         "samples": [
           {
-            "ms": 102.80000001192093,
-            "longTasks": 1,
-            "longTaskMs": 90
-          },
-          {
-            "ms": 117.69999998807907,
-            "longTasks": 1,
-            "longTaskMs": 105
-          },
-          {
-            "ms": 120,
-            "longTasks": 1,
-            "longTaskMs": 106
-          },
-          {
-            "ms": 110.19999998807907,
-            "longTasks": 1,
-            "longTaskMs": 97
-          },
-          {
-            "ms": 103,
-            "longTasks": 1,
-            "longTaskMs": 90
-          },
-          {
-            "ms": 130.4000000357628,
-            "longTasks": 1,
-            "longTaskMs": 116
-          },
-          {
-            "ms": 105.10000002384186,
-            "longTasks": 1,
-            "longTaskMs": 92
-          },
-          {
-            "ms": 108.69999998807907,
-            "longTasks": 1,
-            "longTaskMs": 96
-          },
-          {
-            "ms": 100.80000001192093,
-            "longTasks": 1,
-            "longTaskMs": 88
-          },
-          {
-            "ms": 100.89999997615814,
-            "longTasks": 1,
-            "longTaskMs": 88
-          },
-          {
-            "ms": 98.80000001192093,
+            "ms": 99.09999996423721,
             "longTasks": 1,
             "longTaskMs": 86
           },
           {
-            "ms": 102.59999996423721,
+            "ms": 108.70000004768372,
+            "longTasks": 1,
+            "longTaskMs": 94
+          },
+          {
+            "ms": 120.60000002384186,
+            "longTasks": 1,
+            "longTaskMs": 107
+          },
+          {
+            "ms": 104,
             "longTasks": 1,
             "longTaskMs": 90
+          },
+          {
+            "ms": 100.5,
+            "longTasks": 1,
+            "longTaskMs": 87
+          },
+          {
+            "ms": 105.80000001192093,
+            "longTasks": 1,
+            "longTaskMs": 92
+          },
+          {
+            "ms": 102.10000002384186,
+            "longTasks": 1,
+            "longTaskMs": 88
+          },
+          {
+            "ms": 112.30000001192093,
+            "longTasks": 1,
+            "longTaskMs": 98
+          },
+          {
+            "ms": 100.80000001192093,
+            "longTasks": 1,
+            "longTaskMs": 87
+          },
+          {
+            "ms": 112,
+            "longTasks": 1,
+            "longTaskMs": 98
+          },
+          {
+            "ms": 111.59999996423721,
+            "longTasks": 1,
+            "longTaskMs": 97
+          },
+          {
+            "ms": 107.69999998807907,
+            "longTasks": 1,
+            "longTaskMs": 94
           }
         ],
         "time": {
           "runs": 12,
-          "median": 104.05000001192093,
-          "min": 98.80000001192093,
-          "max": 130.4000000357628,
-          "q1": 102.17499996721745,
-          "q3": 112.07499998807907
+          "median": 106.75,
+          "min": 99.09999996423721,
+          "max": 120.60000002384186,
+          "q1": 101.77500002086163,
+          "q3": 111.69999997317791
         },
         "longTasks": 12,
         "runsWithLongTasks": 12,
-        "longestTaskMs": 116
+        "longestTaskMs": 107
       }
     }
   ],

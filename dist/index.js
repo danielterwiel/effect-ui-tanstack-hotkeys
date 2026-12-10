@@ -128,6 +128,7 @@ var render = (cell, context, run) => {
 var Message = UiSchema.TaggedEnum({ Notified: {} });
 var watching = (cell, input, tick) => [Subscription.direct("binding", identityOf(cell), null, (_context, controls) => {
 	cell.emit = () => controls.emit(Message.Notified());
+	if (queue[0] === cell) startQueued();
 	return {
 		start: () => {
 			startQueued();
@@ -178,7 +179,7 @@ var define = (name, parts, provider) => {
 	return (h, options, view) => component(h, {
 		...options,
 		view,
-		fallback: options.fallback ?? rethrow,
+		fallback: options.fallback ?? (options.onFailure ? void 0 : rethrow),
 		props: { input: byReference({ ...options.props }) }
 	});
 };

@@ -152,6 +152,7 @@ export const Message = UiSchema.TaggedEnum({ Notified: {} })
 export const watching = (cell: Cell, input: object, tick: number) => [
   Subscription.direct<null, typeof Message.Type>("binding", identityOf(cell), null, (_context, controls) => {
     cell.emit = () => controls.emit(Message.Notified())
+    if (queue[0] === cell) startQueued()
     return {
       start: () => {
         startQueued()
@@ -243,5 +244,5 @@ export const define = <Props, Parts>(
     }
   }) as unknown as Untyped
   return (h, options, view) =>
-    component(h, { ...options, view, fallback: options.fallback ?? rethrow, props: { input: byReference({ ...options.props }) } })
+    component(h, { ...options, view, fallback: options.fallback ?? (options.onFailure ? undefined : rethrow), props: { input: byReference({ ...options.props }) } })
 }

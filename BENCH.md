@@ -4,7 +4,8 @@ Written by `bun run bench`. Chromium 156.0.8078.4, headless, 12 runs for each si
 
 ## Where the port is slower or larger
 
-- SLOWER: first mount: port median 15.1 ms against 13.5 ms for the original (1.12x).
+- SLOWER: first mount: port median 13.4 ms against 11.1 ms for the original (1.21x).
+- SLOWER: 1,000 key events: port median 106.8 ms against 102.8 ms for the original (1.04x).
 - LARGER: the minimal consumer bundle of the port is 73.4 kB gzip against 68.1 kB for the original (1.08x).
 
 ## Bundle size of a minimal consumer
@@ -14,11 +15,11 @@ Each side is one entry file that imports the package and mounts it once, bundled
 | Side | Files | Bytes | Gzip bytes |
 | --- | --- | --- | --- |
 | original | 1 | 216708 (216.7 kB) | 68116 (68.1 kB) |
-| port | 1 | 212987 (213.0 kB) | 73404 (73.4 kB) |
+| port | 1 | 213024 (213.0 kB) | 73426 (73.4 kB) |
 
 ## Cases
 
 | Case | Original median | Original spread | Port median | Port spread | Port against original | Long tasks, original | Long tasks, port |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| first mount (a provider and a component that registers 100 hotkeys) | 13.5 | 10.6 to 21.7, middle half 11.2 to 17.0 | 15.1 | 12.3 to 22.5, middle half 13.2 to 18.4 | 1.12x | 0 | 0 |
-| 1,000 key events (1,000 keydown and keyup pairs on the document, spread over 100 registered hotkeys, every callback counted) | 108.5 | 99.1 to 119.7, middle half 101.4 to 111.9 | 104.1 | 98.8 to 130.4, middle half 102.2 to 112.1 | 0.96x | 12 in 12 of 12 runs, longest 107.0 ms | 12 in 12 of 12 runs, longest 116.0 ms |
+| first mount (a provider and a component that registers 100 hotkeys) | 11.1 | 10.6 to 16.0, middle half 10.8 to 11.4 | 13.4 | 13.1 to 14.3, middle half 13.2 to 13.5 | 1.21x | 0 | 0 |
+| 1,000 key events (1,000 keydown and keyup pairs on the document, spread over 100 registered hotkeys, every callback counted) | 102.8 | 98.4 to 112.2, middle half 98.6 to 107.4 | 106.8 | 99.1 to 120.6, middle half 101.8 to 111.7 | 1.04x | 12 in 12 of 12 runs, longest 101.0 ms | 12 in 12 of 12 runs, longest 107.0 ms |
