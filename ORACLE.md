@@ -6,9 +6,9 @@ Result: **PASS**
 
 | Measure | Count |
 | --- | --- |
-| Scenarios hand-written | 28 |
+| Scenarios hand-written | 30 |
 | Scenarios generated (sequences run, shrinking included) | 25 |
-| Steps compared | 339 |
+| Steps compared | 352 |
 | Mismatches | 0 |
 
 ## What is compared
@@ -57,6 +57,8 @@ Tags, every attribute (`role`, `aria-*`, `data-*` and the rest), text, the value
 | nested calls, replace | `cases` | real | 5 | 5 | equal |
 | broken first sibling | `cases` | real | 3 | 3 | equal |
 | stays and leaves, error | `cases` | real | 6 | 6 | equal |
+| recorder in two slots | `cases` | real | 10 | 10 | equal |
+| app hotkey under two providers | `cases` | real | 3 | 3 | equal |
 
 ## Generated scenarios
 

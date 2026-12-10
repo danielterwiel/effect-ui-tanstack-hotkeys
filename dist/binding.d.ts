@@ -24,6 +24,10 @@ export declare class Cell {
         readonly causes: ReadonlyArray<unknown>;
         readonly parts: unknown;
     } | undefined;
+    shown: {
+        readonly by: unknown;
+        readonly content: unknown;
+    } | undefined;
     data: any;
     private watches;
     private subscribed;

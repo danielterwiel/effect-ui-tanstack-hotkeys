@@ -2,17 +2,17 @@
 
 Written by `bun run gap` with @tanstack/oracles 0.0.1 (`oracle-gaps`), seed 1. A mutant is one small change to an owned source file; it is killed when a law rejects it and is a gap when no law does.
 
-GATE 3: laws 8, models 8, mutants 255/426 = 59.9%; @tanstack/oracles 0.0.1; bun run gap
+GATE 3: laws 8, models 8, mutants 254/428 = 59.3%; @tanstack/oracles 0.0.1; bun run gap
 
 | Measure | Value |
 | --- | --- |
 | Source files mutated | `src/binding.ts`, `src/HotkeysProvider.ts`, `src/useHotkeys.ts`, `src/useHotkey.ts`, `src/useAppHotkeys.ts`, `src/useFormatForDisplay.ts`, `src/useHotkeyHint.ts`, `src/useHotkeyRecorder.ts` |
-| Mutants | 426 |
-| Killed by a law | 255 |
-| Gaps | 171 |
-| Score | 59.9% |
+| Mutants | 428 |
+| Killed by a law | 254 |
+| Gaps | 174 |
+| Score | 59.3% |
 | Gaps: setup-error | 11 |
-| Gaps: survived | 133 |
+| Gaps: survived | 136 |
 | Gaps: unreached | 27 |
 
 ## Baseline
@@ -39,82 +39,85 @@ GATE 3: laws 8, models 8, mutants 255/426 = 59.9%; @tanstack/oracles 0.0.1; bun 
 | `binding.ts:M14` | `src/binding.ts:37` in `sameAll` | survived | `Object.is(value, b[index])` to `undefined` (value-undefined) |  |
 | `binding.ts:M19` | `src/binding.ts:40` in `isDue` | survived | `===` to `!==` (binary-swap) |  |
 | `binding.ts:M21` | `src/binding.ts:40` in `isDue` | survived | `sameAll(slot.deps, deps)` to `undefined` (value-undefined) |  |
-| `binding.ts:M26` | `src/binding.ts:68` in `Cell.check` | survived | `Object.is(state, watch.state)` to `false` (if-false) |  |
-| `binding.ts:M27` | `src/binding.ts:68` in `Cell.check` | survived | `Object.is(state, watch.state)` to `undefined` (value-undefined) |  |
-| `binding.ts:M28` | `src/binding.ts:70` in `Cell.check` | survived | `!Object.is(watch.select(state), watch.seen)` to `true` (if-true) |  |
-| `binding.ts:M31` | `src/binding.ts:70` in `Cell.check` | survived | `Object.is(watch.select(state), watch.seen)` to `undefined` (value-undefined) |  |
-| `binding.ts:M32` | `src/binding.ts:70` in `Cell.check` | survived | `watch.select(state)` to `undefined` (value-undefined) |  |
-| `binding.ts:M34` | `src/binding.ts:71` in `Cell.check` | survived | `?.` to `.` (optional-chain) |  |
-| `binding.ts:M40` | `src/binding.ts:85` in `Cell.select` | survived | `state` to `(nothing)` (field-drop) |  |
-| `binding.ts:M41` | `src/binding.ts:85` in `Cell.select` | survived | `seen` to `(nothing)` (field-drop) |  |
-| `binding.ts:M45` | `src/binding.ts:90` in `Cell.effect` | survived | `deps` to `(nothing)` (field-drop) |  |
-| `binding.ts:M46` | `src/binding.ts:94` in `Cell.release` | survived | `this.watches.map((watch) => watch.store)` to `undefined` (value-undefined) |  |
-| `binding.ts:M47` | `src/binding.ts:96` in `Cell.release` | survived | `!stores.has(store)` to `true` (if-true) |  |
-| `binding.ts:M48` | `src/binding.ts:96` in `Cell.release` | survived | `!stores.has(store)` to `false` (if-false) |  |
-| `binding.ts:M49` | `src/binding.ts:96` in `Cell.release` | survived | `!` to `(nothing)` (drop-not) |  |
-| `binding.ts:M50` | `src/binding.ts:96` in `Cell.release` | survived | `stores.has(store)` to `undefined` (value-undefined) |  |
-| `binding.ts:M51` | `src/binding.ts:97` in `Cell.release` | unreached | `off()` to `;` (delete-call) |  |
-| `binding.ts:M52` | `src/binding.ts:98` in `Cell.release` | unreached | `this.subscribed.delete(store)` to `;` (delete-call) |  |
-| `binding.ts:M58` | `src/binding.ts:108` in `Cell.register` | survived | `!this.subscribed.has(store)` to `true` (if-true) |  |
-| `binding.ts:M61` | `src/binding.ts:108` in `Cell.register` | survived | `this.subscribed.has(store)` to `undefined` (value-undefined) |  |
-| `binding.ts:M64` | `src/binding.ts:111` in `Cell.register` | survived | `isDue(this.slots[index], work)` to `true` (if-true) |  |
-| `binding.ts:M67` | `src/binding.ts:111` in `Cell.register` | survived | `deps: work.deps` to `(nothing)` (field-drop) |  |
-| `binding.ts:M70` | `src/binding.ts:113` in `Cell.register` | survived | `this.check()` to `;` (delete-call) |  |
-| `binding.ts:M76` | `src/binding.ts:126` in `Cell.close` | survived | `asking?.cell === this` to `true` (if-true) |  |
-| `binding.ts:M77` | `src/binding.ts:126` in `Cell.close` | survived | `asking?.cell === this` to `false` (if-false) |  |
-| `binding.ts:M78` | `src/binding.ts:126` in `Cell.close` | survived | `===` to `!==` (binary-swap) |  |
-| `binding.ts:M79` | `src/binding.ts:126` in `Cell.close` | survived | `?.` to `.` (optional-chain) |  |
-| `binding.ts:M80` | `src/binding.ts:126` in `Cell.close` | unreached | `stopAsking()` to `;` (delete-call) |  |
-| `binding.ts:M82` | `src/binding.ts:127` in `Cell.close` | survived | `off()` to `;` (delete-call) |  |
-| `binding.ts:M83` | `src/binding.ts:128` in `Cell.close` | survived | `this.subscribed.clear()` to `;` (delete-call) |  |
-| `binding.ts:M87` | `src/binding.ts:135` in `guarded` | survived | `cell.place === undefined` to `false` (if-false) |  |
-| `binding.ts:M90` | `src/binding.ts:139` in `guarded` | unreached | `cell.place?.fail(Cause.die(error))` to `;` (delete-call) |  |
-| `binding.ts:M91` | `src/binding.ts:139` in `guarded` | unreached | `?.` to `.` (optional-chain) |  |
-| `binding.ts:M92` | `src/binding.ts:139` in `guarded` | unreached | `Cause.die(error)` to `undefined` (value-undefined) |  |
-| `binding.ts:M96` | `src/binding.ts:145` in `commit` | survived | `===` to `!==` (binary-swap) |  |
-| `binding.ts:M100` | `src/binding.ts:154` in `stopAsking` | survived | `asked?.stop()` to `;` (delete-call) |  |
-| `binding.ts:M101` | `src/binding.ts:154` in `stopAsking` | setup-error | `?.` to `.` (optional-chain) | Cannot read properties of undefined |
-| `binding.ts:M102` | `src/binding.ts:158` in `commitAsked` | survived | `stopAsking()` to `;` (delete-call) |  |
-| `binding.ts:M104` | `src/binding.ts:163` in `settle` | survived | `enqueued !== enqueues` to `true` (if-true) |  |
-| `binding.ts:M105` | `src/binding.ts:163` in `settle` | survived | `enqueued !== enqueues` to `false` (if-false) |  |
-| `binding.ts:M106` | `src/binding.ts:163` in `settle` | survived | `!==` to `===` (binary-swap) |  |
-| `binding.ts:M107` | `src/binding.ts:164` in `settle` | survived | `commitAsked()` to `;` (delete-call) |  |
-| `binding.ts:M108` | `src/binding.ts:166` in `settle` | unreached | `false` to `true` (bool-flip) |  |
-| `binding.ts:M109` | `src/binding.ts:167` in `settle` | unreached | `true` to `false` (bool-flip) |  |
-| `binding.ts:M110` | `src/binding.ts:173` in `enqueue` | survived | `!cell.queued` to `true` (if-true) |  |
-| `binding.ts:M113` | `src/binding.ts:174` in `enqueue` | survived | `true` to `false` (bool-flip) |  |
-| `binding.ts:M115` | `src/binding.ts:178` in `enqueue` | survived | `queueMicrotask(() => settle(enqueued))` to `;` (delete-call) |  |
-| `binding.ts:M116` | `src/binding.ts:178` in `enqueue` | survived | `settle(enqueued)` to `undefined` (value-undefined) |  |
-| `binding.ts:M122` | `src/binding.ts:183` in `askForCommit` | survived | `cell` to `(nothing)` (field-drop) |  |
-| `binding.ts:M126` | `src/binding.ts:187` in `repeated` | survived | `false` to `true` (bool-flip) |  |
-| `binding.ts:M129` | `src/binding.ts:190` in `render` | survived | `sameAll(cell.drawn.causes, causes)` to `undefined` (value-undefined) |  |
-| `binding.ts:M131` | `src/binding.ts:191` in `render` | survived | `repeated` to `false` (if-false) |  |
-| `binding.ts:M132` | `src/binding.ts:191` in `render` | survived | `cell.drawn!.parts as A` to `undefined` (return-undefined) |  |
-| `binding.ts:M136` | `src/binding.ts:194` in `render` | survived | `parts` to `(nothing)` (field-drop) |  |
-| `binding.ts:M137` | `src/binding.ts:195` in `render` | survived | `!cell.queued` to `true` (if-true) |  |
-| `binding.ts:M138` | `src/binding.ts:195` in `render` | survived | `!cell.queued` to `false` (if-false) |  |
-| `binding.ts:M139` | `src/binding.ts:195` in `render` | survived | `!` to `(nothing)` (drop-not) |  |
-| `binding.ts:M144` | `src/binding.ts:204` in `keeping` | survived | `!repeated \|\| last === undefined` to `true` (if-true) |  |
-| `binding.ts:M147` | `src/binding.ts:204` in `keeping` | survived | `!` to `(nothing)` (drop-not) |  |
-| `binding.ts:M158` | `src/binding.ts:212` in `afterFlush` | survived | `Effect.runSync(Scope.close(scope, Exit.void))` to `undefined` (value-undefined) |  |
-| `binding.ts:M172` | `src/binding.ts:223` in `watching` | survived | `fail: controls.fail` to `(nothing)` (field-drop) |  |
-| `binding.ts:M174` | `src/binding.ts:225` in `watching` | survived | `cell.missed` to `false` (if-false) |  |
-| `binding.ts:M175` | `src/binding.ts:226` in `watching` | unreached | `false` to `true` (bool-flip) |  |
-| `binding.ts:M176` | `src/binding.ts:227` in `watching` | unreached | `enqueue(cell)` to `;` (delete-call) |  |
-| `binding.ts:M180` | `src/binding.ts:233` in `Ticks` | survived | `tick: Schema.Number` to `(nothing)` (field-drop) |  |
-| `binding.ts:M181` | `src/binding.ts:233` in `Ticks` | survived | `drawn: Schema.Number` to `(nothing)` (field-drop) |  |
-| `binding.ts:M184` | `src/binding.ts:237` in `increment` | survived | `+` to `-` (arithmetic-swap) |  |
-| `binding.ts:M190` | `src/binding.ts:293` in `define` | survived | `props: anyOf<{ readonly input: Props }>()` to `(nothing)` (field-drop) |  |
-| `binding.ts:M191` | `src/binding.ts:293` in `define` | survived | `anyOf<{ readonly input: Props }>()` to `undefined` (value-undefined) |  |
-| `binding.ts:M192` | `src/binding.ts:294` in `define` | survived | `model: Schema.Struct({ cell: anyOf<Cell>(), ...Ticks })` to `(nothing)` (field-drop) |  |
-| `binding.ts:M193` | `src/binding.ts:294` in `define` | survived | `Schema.Struct({ cell: anyOf<Cell>(), ...Ticks })` to `undefined` (value-undefined) |  |
-| `binding.ts:M194` | `src/binding.ts:294` in `define` | survived | `cell: anyOf<Cell>()` to `(nothing)` (field-drop) |  |
-| `binding.ts:M195` | `src/binding.ts:294` in `define` | setup-error | `anyOf<Cell>()` to `undefined` (value-undefined) | Cannot read properties of undefined (reading 'ast') |
-| `binding.ts:M196` | `src/binding.ts:295` in `define` | survived | `message: Message` to `(nothing)` (field-drop) |  |
-| `binding.ts:M200` | `src/binding.ts:296` in `define` | survived | `optional: true` to `(nothing)` (field-drop) |  |
-| `binding.ts:M201` | `src/binding.ts:296` in `define` | survived | `true` to `false` (bool-flip) |  |
-| `binding.ts:M222` | `src/binding.ts:307` in `define` | survived | `fallback: options.fallback ?? (options.onFailure ? undefined : rethrow)` to `(nothing)` (field-drop) |  |
-| `binding.ts:M223` | `src/binding.ts:307` in `define` | survived | `??` to `&&` (binary-swap) |  |
+| `binding.ts:M26` | `src/binding.ts:69` in `Cell.check` | survived | `Object.is(state, watch.state)` to `false` (if-false) |  |
+| `binding.ts:M27` | `src/binding.ts:69` in `Cell.check` | survived | `Object.is(state, watch.state)` to `undefined` (value-undefined) |  |
+| `binding.ts:M28` | `src/binding.ts:71` in `Cell.check` | survived | `!Object.is(watch.select(state), watch.seen)` to `true` (if-true) |  |
+| `binding.ts:M31` | `src/binding.ts:71` in `Cell.check` | survived | `Object.is(watch.select(state), watch.seen)` to `undefined` (value-undefined) |  |
+| `binding.ts:M32` | `src/binding.ts:71` in `Cell.check` | survived | `watch.select(state)` to `undefined` (value-undefined) |  |
+| `binding.ts:M34` | `src/binding.ts:72` in `Cell.check` | survived | `?.` to `.` (optional-chain) |  |
+| `binding.ts:M40` | `src/binding.ts:86` in `Cell.select` | survived | `state` to `(nothing)` (field-drop) |  |
+| `binding.ts:M41` | `src/binding.ts:86` in `Cell.select` | survived | `seen` to `(nothing)` (field-drop) |  |
+| `binding.ts:M45` | `src/binding.ts:91` in `Cell.effect` | survived | `deps` to `(nothing)` (field-drop) |  |
+| `binding.ts:M46` | `src/binding.ts:95` in `Cell.release` | survived | `this.watches.map((watch) => watch.store)` to `undefined` (value-undefined) |  |
+| `binding.ts:M47` | `src/binding.ts:97` in `Cell.release` | survived | `!stores.has(store)` to `true` (if-true) |  |
+| `binding.ts:M48` | `src/binding.ts:97` in `Cell.release` | survived | `!stores.has(store)` to `false` (if-false) |  |
+| `binding.ts:M49` | `src/binding.ts:97` in `Cell.release` | survived | `!` to `(nothing)` (drop-not) |  |
+| `binding.ts:M50` | `src/binding.ts:97` in `Cell.release` | survived | `stores.has(store)` to `undefined` (value-undefined) |  |
+| `binding.ts:M51` | `src/binding.ts:98` in `Cell.release` | unreached | `off()` to `;` (delete-call) |  |
+| `binding.ts:M52` | `src/binding.ts:99` in `Cell.release` | unreached | `this.subscribed.delete(store)` to `;` (delete-call) |  |
+| `binding.ts:M58` | `src/binding.ts:109` in `Cell.register` | survived | `!this.subscribed.has(store)` to `true` (if-true) |  |
+| `binding.ts:M61` | `src/binding.ts:109` in `Cell.register` | survived | `this.subscribed.has(store)` to `undefined` (value-undefined) |  |
+| `binding.ts:M64` | `src/binding.ts:112` in `Cell.register` | survived | `isDue(this.slots[index], work)` to `true` (if-true) |  |
+| `binding.ts:M67` | `src/binding.ts:112` in `Cell.register` | survived | `deps: work.deps` to `(nothing)` (field-drop) |  |
+| `binding.ts:M70` | `src/binding.ts:114` in `Cell.register` | survived | `this.check()` to `;` (delete-call) |  |
+| `binding.ts:M76` | `src/binding.ts:127` in `Cell.close` | survived | `asking?.cell === this` to `true` (if-true) |  |
+| `binding.ts:M77` | `src/binding.ts:127` in `Cell.close` | survived | `asking?.cell === this` to `false` (if-false) |  |
+| `binding.ts:M78` | `src/binding.ts:127` in `Cell.close` | survived | `===` to `!==` (binary-swap) |  |
+| `binding.ts:M79` | `src/binding.ts:127` in `Cell.close` | survived | `?.` to `.` (optional-chain) |  |
+| `binding.ts:M80` | `src/binding.ts:127` in `Cell.close` | unreached | `stopAsking()` to `;` (delete-call) |  |
+| `binding.ts:M82` | `src/binding.ts:128` in `Cell.close` | survived | `off()` to `;` (delete-call) |  |
+| `binding.ts:M83` | `src/binding.ts:129` in `Cell.close` | survived | `this.subscribed.clear()` to `;` (delete-call) |  |
+| `binding.ts:M87` | `src/binding.ts:136` in `guarded` | survived | `cell.place === undefined` to `false` (if-false) |  |
+| `binding.ts:M90` | `src/binding.ts:140` in `guarded` | unreached | `cell.place?.fail(Cause.die(error))` to `;` (delete-call) |  |
+| `binding.ts:M91` | `src/binding.ts:140` in `guarded` | unreached | `?.` to `.` (optional-chain) |  |
+| `binding.ts:M92` | `src/binding.ts:140` in `guarded` | unreached | `Cause.die(error)` to `undefined` (value-undefined) |  |
+| `binding.ts:M96` | `src/binding.ts:146` in `commit` | survived | `===` to `!==` (binary-swap) |  |
+| `binding.ts:M100` | `src/binding.ts:155` in `stopAsking` | survived | `asked?.stop()` to `;` (delete-call) |  |
+| `binding.ts:M101` | `src/binding.ts:155` in `stopAsking` | setup-error | `?.` to `.` (optional-chain) | Cannot read properties of undefined |
+| `binding.ts:M102` | `src/binding.ts:159` in `commitAsked` | survived | `stopAsking()` to `;` (delete-call) |  |
+| `binding.ts:M104` | `src/binding.ts:164` in `settle` | survived | `enqueued !== enqueues` to `true` (if-true) |  |
+| `binding.ts:M105` | `src/binding.ts:164` in `settle` | survived | `enqueued !== enqueues` to `false` (if-false) |  |
+| `binding.ts:M106` | `src/binding.ts:164` in `settle` | survived | `!==` to `===` (binary-swap) |  |
+| `binding.ts:M107` | `src/binding.ts:165` in `settle` | survived | `commitAsked()` to `;` (delete-call) |  |
+| `binding.ts:M108` | `src/binding.ts:167` in `settle` | unreached | `false` to `true` (bool-flip) |  |
+| `binding.ts:M109` | `src/binding.ts:168` in `settle` | unreached | `true` to `false` (bool-flip) |  |
+| `binding.ts:M110` | `src/binding.ts:174` in `enqueue` | survived | `!cell.queued` to `true` (if-true) |  |
+| `binding.ts:M113` | `src/binding.ts:175` in `enqueue` | survived | `true` to `false` (bool-flip) |  |
+| `binding.ts:M115` | `src/binding.ts:179` in `enqueue` | survived | `queueMicrotask(() => settle(enqueued))` to `;` (delete-call) |  |
+| `binding.ts:M116` | `src/binding.ts:179` in `enqueue` | survived | `settle(enqueued)` to `undefined` (value-undefined) |  |
+| `binding.ts:M122` | `src/binding.ts:184` in `askForCommit` | survived | `cell` to `(nothing)` (field-drop) |  |
+| `binding.ts:M126` | `src/binding.ts:189` in `repeated` | survived | `false` to `true` (bool-flip) |  |
+| `binding.ts:M129` | `src/binding.ts:193` in `render` | survived | `sameAll(cell.drawn.causes, causes)` to `undefined` (value-undefined) |  |
+| `binding.ts:M131` | `src/binding.ts:194` in `render` | survived | `repeated` to `false` (if-false) |  |
+| `binding.ts:M132` | `src/binding.ts:194` in `render` | survived | `cell.drawn!.parts as A` to `undefined` (return-undefined) |  |
+| `binding.ts:M136` | `src/binding.ts:197` in `render` | survived | `parts` to `(nothing)` (field-drop) |  |
+| `binding.ts:M137` | `src/binding.ts:198` in `render` | survived | `!cell.queued` to `true` (if-true) |  |
+| `binding.ts:M138` | `src/binding.ts:198` in `render` | survived | `!cell.queued` to `false` (if-false) |  |
+| `binding.ts:M139` | `src/binding.ts:198` in `render` | survived | `!` to `(nothing)` (drop-not) |  |
+| `binding.ts:M144` | `src/binding.ts:207` in `keep` | survived | `repeated && cell.shown?.by === keep` to `false` (if-false) |  |
+| `binding.ts:M147` | `src/binding.ts:207` in `keep` | survived | `?.` to `.` (optional-chain) |  |
+| `binding.ts:M148` | `src/binding.ts:207` in `keep` | survived | `cell.shown.content as Content` to `undefined` (return-undefined) |  |
+| `binding.ts:M150` | `src/binding.ts:209` in `keep` | survived | `by: keep` to `(nothing)` (field-drop) |  |
+| `binding.ts:M151` | `src/binding.ts:209` in `keep` | survived | `content` to `(nothing)` (field-drop) |  |
+| `binding.ts:M160` | `src/binding.ts:218` in `afterFlush` | survived | `Effect.runSync(Scope.close(scope, Exit.void))` to `undefined` (value-undefined) |  |
+| `binding.ts:M174` | `src/binding.ts:229` in `watching` | survived | `fail: controls.fail` to `(nothing)` (field-drop) |  |
+| `binding.ts:M176` | `src/binding.ts:231` in `watching` | survived | `cell.missed` to `false` (if-false) |  |
+| `binding.ts:M177` | `src/binding.ts:232` in `watching` | unreached | `false` to `true` (bool-flip) |  |
+| `binding.ts:M178` | `src/binding.ts:233` in `watching` | unreached | `enqueue(cell)` to `;` (delete-call) |  |
+| `binding.ts:M182` | `src/binding.ts:239` in `Ticks` | survived | `tick: Schema.Number` to `(nothing)` (field-drop) |  |
+| `binding.ts:M183` | `src/binding.ts:239` in `Ticks` | survived | `drawn: Schema.Number` to `(nothing)` (field-drop) |  |
+| `binding.ts:M186` | `src/binding.ts:243` in `increment` | survived | `+` to `-` (arithmetic-swap) |  |
+| `binding.ts:M192` | `src/binding.ts:299` in `define` | survived | `props: anyOf<{ readonly input: Props }>()` to `(nothing)` (field-drop) |  |
+| `binding.ts:M193` | `src/binding.ts:299` in `define` | survived | `anyOf<{ readonly input: Props }>()` to `undefined` (value-undefined) |  |
+| `binding.ts:M194` | `src/binding.ts:300` in `define` | survived | `model: Schema.Struct({ cell: anyOf<Cell>(), ...Ticks })` to `(nothing)` (field-drop) |  |
+| `binding.ts:M195` | `src/binding.ts:300` in `define` | survived | `Schema.Struct({ cell: anyOf<Cell>(), ...Ticks })` to `undefined` (value-undefined) |  |
+| `binding.ts:M196` | `src/binding.ts:300` in `define` | survived | `cell: anyOf<Cell>()` to `(nothing)` (field-drop) |  |
+| `binding.ts:M197` | `src/binding.ts:300` in `define` | setup-error | `anyOf<Cell>()` to `undefined` (value-undefined) | Cannot read properties of undefined (reading 'ast') |
+| `binding.ts:M198` | `src/binding.ts:301` in `define` | survived | `message: Message` to `(nothing)` (field-drop) |  |
+| `binding.ts:M202` | `src/binding.ts:302` in `define` | survived | `optional: true` to `(nothing)` (field-drop) |  |
+| `binding.ts:M203` | `src/binding.ts:302` in `define` | survived | `true` to `false` (bool-flip) |  |
+| `binding.ts:M224` | `src/binding.ts:313` in `define` | survived | `fallback: options.fallback ?? (options.onFailure ? undefined : rethrow)` to `(nothing)` (field-drop) |  |
+| `binding.ts:M225` | `src/binding.ts:313` in `define` | survived | `??` to `&&` (binary-swap) |  |
 | `HotkeysProvider.ts:M1` | `src/HotkeysProvider.ts:45` in `HotkeysShare` | setup-error | `Component.define({ name: "HotkeysProvider", props: anyOf<HotkeysProviderProps...` to `undefined` (value-undefined) | Cannot read properties of undefined (reading 'sharedKey') |
 | `HotkeysProvider.ts:M3` | `src/HotkeysProvider.ts:47` in `HotkeysShare` | survived | `props: anyOf<HotkeysProviderProps>()` to `(nothing)` (field-drop) |  |
 | `HotkeysProvider.ts:M4` | `src/HotkeysProvider.ts:47` in `HotkeysShare` | survived | `anyOf<HotkeysProviderProps>()` to `undefined` (value-undefined) |  |

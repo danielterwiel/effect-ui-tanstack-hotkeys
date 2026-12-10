@@ -57,6 +57,7 @@ export class Cell {
   missed = false
   drawing = 0
   drawn: { readonly causes: ReadonlyArray<unknown>; readonly parts: unknown } | undefined
+  shown: { readonly by: unknown; readonly content: unknown } | undefined
   data: any = {}
   private watches: Array<Watch> = []
   private subscribed = new Map<Store<any>, () => void>()
@@ -184,9 +185,11 @@ const askForCommit = (cell: Cell): void => {
   cell.place.drawAgain()
 }
 
+let rendered: Cell | undefined
 let repeated = false
 
 export const render = <A>(cell: Cell, causes: ReadonlyArray<unknown>, run: () => A): A => {
+  rendered = cell
   repeated = cell.drawn !== undefined && sameAll(cell.drawn.causes, causes)
   if (repeated) return cell.drawn!.parts as A
   cell.begin()
@@ -199,11 +202,14 @@ export const render = <A>(cell: Cell, causes: ReadonlyArray<unknown>, run: () =>
 }
 
 export const keeping = <Parts, Content>(view: (parts: Parts) => Content): ((parts: Parts) => Content) => {
-  let last: { readonly content: Content } | undefined
-  return (parts) => {
-    if (!repeated || last === undefined) last = { content: view(parts) }
-    return last.content
+  const keep = (parts: Parts): Content => {
+    const cell = rendered!
+    if (repeated && cell.shown?.by === keep) return cell.shown.content as Content
+    const content = view(parts)
+    cell.shown = { by: keep, content }
+    return content
   }
+  return keep
 }
 
 const afterFlush = (context: Context.Context<never>, run: () => void): (() => void) => {

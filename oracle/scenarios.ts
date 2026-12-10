@@ -15,6 +15,8 @@ const of = (params: CaseParams, steps: ReadonlyArray<Step>): Scenario => ({
 })
 
 const s = key("Control+s")
+const clickIn = (place: string): Step => ({ type: "click", target: `${place} button` })
+const recordInEach = [clickIn("header"), key("Control+b"), clickIn("main"), key("Control+e")]
 const toTheNextAndBack = [s, show(1), s, registered, show(0), s, registered]
 
 const cases: ReadonlyArray<Scenario> = [
@@ -35,7 +37,9 @@ const cases: ReadonlyArray<Scenario> = [
   of({ of: "three siblings" }, [key("Control+a"), s, key("Control+e"), registered]),
   of({ of: "nested calls", conflict: "replace" }, [s, show(1), s, registered]),
   of({ of: "broken first sibling" }, [s, registered]),
-  of({ of: "stays and leaves", conflict: "error" }, [...toTheNextAndBack.slice(0, 4), key("Control+e")])
+  of({ of: "stays and leaves", conflict: "error" }, [...toTheNextAndBack.slice(0, 4), key("Control+e")]),
+  of({ of: "recorder in two slots" }, [...recordInEach, show(1), ...recordInEach]),
+  of({ of: "app hotkey under two providers" }, [show(1), registered])
 ]
 
 export const suite: OracleSuite = {

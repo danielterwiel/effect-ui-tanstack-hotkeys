@@ -241,6 +241,22 @@
       "steps": 6,
       "stepsCompared": 6,
       "mismatch": null
+    },
+    {
+      "name": "recorder in two slots",
+      "subject": "cases",
+      "clock": "real",
+      "steps": 10,
+      "stepsCompared": 10,
+      "mismatch": null
+    },
+    {
+      "name": "app hotkey under two providers",
+      "subject": "cases",
+      "clock": "real",
+      "steps": 3,
+      "stepsCompared": 3,
+      "mismatch": null
     }
   ],
   "generated": [
@@ -261,9 +277,9 @@
   ],
   "problems": [],
   "totals": {
-    "handWritten": 28,
+    "handWritten": 30,
     "generatedSequences": 25,
-    "stepsCompared": 339,
+    "stepsCompared": 352,
     "mismatches": 0
   }
 }

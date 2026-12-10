@@ -2,7 +2,7 @@ import { Effect, Exit, Schema, Scope } from "effect"
 import { UiSchema } from "effect/ui"
 import type { View } from "effect/ui"
 import { BrowserHost, Html } from "effect/ui/html"
-import { HotkeyManager, HotkeysProvider, UseAppHotkeys, UseHotkey, defineAppHotkeys } from "../src/index.ts"
+import { HotkeyManager, HotkeysProvider, UseAppHotkeys, UseHotkey, UseHotkeyRecorder, defineAppHotkeys } from "../src/index.ts"
 import type { Subject } from "./kit/types.ts"
 import { needsTheHotkeyTaken, passingOnWarnings, press } from "./cases.ts"
 import type { CaseParams } from "./cases.ts"
@@ -10,6 +10,18 @@ import type { CaseParams } from "./cases.ts"
 const Message = UiSchema.TaggedEnum({ Showed: { screen: Schema.Number } })
 
 const apps = defineAppHotkeys({ "doc.open": { hotkey: "Control+O" } })
+
+const Card = Html.component({ name: "Card", model: Schema.Null, message: Schema.Never, slots: ["head", "body"] }).make({
+  init: () => null,
+  view: (h: any) => h.section.children(h.header.children(h.slots.head), h.main.children(h.slots.body))
+} as never) as unknown as (h: any, options: any) => any
+
+const recorder = (h: any) =>
+  UseHotkeyRecorder(h, { key: "recorder", props: { onRecord: () => {} } }, (state) =>
+    h.button.on("click", () => {
+      state.startRecording()
+      return undefined
+    }).children(state.isRecording ? "recording" : `${state.recordedHotkey}`))
 
 interface Wanted {
   readonly hotkey?: string
@@ -85,6 +97,16 @@ export const cases: Subject = ({ root, params, callback }) => {
           hotkey(h, "stays", text(h, "stays"), { hotkey: screen === 0 ? "Control+E" : "Control+S", ...c }),
           screen === 0 ? hotkey(h, "leaves", text(h, "leaves"), c) : h.i.children("none")
         )
+      case "recorder in two slots": {
+        const node = recorder(h)
+        return hotkey(h, "around", () => Card(h, { slots: { head: node, body: node } }))
+      }
+      case "app hotkey under two providers": {
+        const node = UseAppHotkeys(h, { key: "apps", props: {} }, (all) => h.i.children((all["doc.open"] as any).hotkey))
+        const provided = (custom: string) =>
+          HotkeysProvider(h, { key: custom, props: { appHotkeys: apps, customHotkeys: { "doc.open": custom } as never } }, () => node)
+        return h.div.children(provided("Control+B"), provided("Control+E"))
+      }
     }
   }
   const App = Html.component({ name: "Cases", model: Schema.Struct({ screen: Schema.Number }), message: Message }).make({

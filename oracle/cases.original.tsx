@@ -2,7 +2,7 @@ import { Component, useState } from "react"
 import type { ReactNode } from "react"
 import { flushSync } from "react-dom"
 import { createRoot } from "react-dom/client"
-import { HotkeyManager, HotkeysProvider, defineAppHotkeys, useAppHotkeys, useHotkey } from "@tanstack/react-hotkeys"
+import { HotkeyManager, HotkeysProvider, defineAppHotkeys, useAppHotkeys, useHotkey, useHotkeyRecorder } from "@tanstack/react-hotkeys"
 import type { Subject } from "./kit/types.ts"
 import { needsTheHotkeyTaken, passingOnWarnings, press } from "./cases.ts"
 import type { CaseParams } from "./cases.ts"
@@ -43,6 +43,17 @@ const Open = ({ call }: { readonly call: () => void }) => {
   useHotkey(useAppHotkeys()["doc.open" as never], call)
   return <i>open</i>
 }
+
+const Shown = () => <i>{(useAppHotkeys() as Record<string, { readonly hotkey: string }>)["doc.open"]!.hotkey}</i>
+
+const Recorder = () => {
+  const { isRecording, recordedHotkey, startRecording } = useHotkeyRecorder({ onRecord: () => {} })
+  return <button onClick={startRecording}>{isRecording ? "recording" : `${recordedHotkey}`}</button>
+}
+
+const Card = ({ head, body }: { readonly head: ReactNode; readonly body: ReactNode }) => (
+  <section><header>{head}</header><main>{body}</main></section>
+)
 
 const exclusiveError = { hotkey: { conflictBehavior: "error" } } as const
 
@@ -122,6 +133,19 @@ export const cases: Subject = ({ root, params, callback }) => {
             {screen === 0 ? <Hotkey {...c} call={calls("leaves")}><i>leaves</i></Hotkey> : <i>none</i>}
           </div>
         )
+      case "recorder in two slots": {
+        const node = <Recorder />
+        return <Hotkey call={calls("around")}><Card head={node} body={node} /></Hotkey>
+      }
+      case "app hotkey under two providers": {
+        const node = <Shown />
+        return (
+          <div>
+            <HotkeysProvider appHotkeys={apps as never} customHotkeys={{ "doc.open": "Control+B" } as never}>{node}</HotkeysProvider>
+            <HotkeysProvider appHotkeys={apps as never} customHotkeys={{ "doc.open": "Control+E" } as never}>{node}</HotkeysProvider>
+          </div>
+        )
+      }
     }
   }
   let show: (screen: number) => void = () => {}

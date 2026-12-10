@@ -24,6 +24,7 @@ var Cell = class {
 	missed = false;
 	drawing = 0;
 	drawn;
+	shown;
 	data = {};
 	watches = [];
 	subscribed = /* @__PURE__ */ new Map();
@@ -146,8 +147,10 @@ var askForCommit = (cell) => {
 	};
 	cell.place.drawAgain();
 };
+var rendered;
 var repeated = false;
 var render = (cell, causes, run) => {
+	rendered = cell;
 	repeated = cell.drawn !== void 0 && sameAll(cell.drawn.causes, causes);
 	if (repeated) return cell.drawn.parts;
 	cell.begin();
@@ -162,11 +165,17 @@ var render = (cell, causes, run) => {
 	return parts;
 };
 var keeping = (view) => {
-	let last;
-	return (parts) => {
-		if (!repeated || last === void 0) last = { content: view(parts) };
-		return last.content;
+	const keep = (parts) => {
+		const cell = rendered;
+		if (repeated && cell.shown?.by === keep) return cell.shown.content;
+		const content = view(parts);
+		cell.shown = {
+			by: keep,
+			content
+		};
+		return content;
 	};
+	return keep;
 };
 var afterFlush = (context, run) => {
 	const scope = Scope.makeUnsafe();

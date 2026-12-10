@@ -12,6 +12,8 @@ export type Case =
   | "nested calls"
   | "broken first sibling"
   | "stays and leaves"
+  | "recorder in two slots"
+  | "app hotkey under two providers"
 
 export type Conflict = "warn" | "error" | "replace" | "allow"
 
