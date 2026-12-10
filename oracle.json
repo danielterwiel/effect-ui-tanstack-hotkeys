@@ -97,6 +97,150 @@
       "steps": 4,
       "stepsCompared": 4,
       "mismatch": null
+    },
+    {
+      "name": "swap",
+      "subject": "cases",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "swap, error",
+      "subject": "cases",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "swap, replace",
+      "subject": "cases",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "swap with a fallback, error",
+      "subject": "cases",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "places, error",
+      "subject": "cases",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "places, replace",
+      "subject": "cases",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "screens under a provider",
+      "subject": "cases",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "nested place",
+      "subject": "cases",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "nested place, error",
+      "subject": "cases",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "provider key",
+      "subject": "cases",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "registration fails",
+      "subject": "cases",
+      "clock": "real",
+      "steps": 3,
+      "stepsCompared": 3,
+      "mismatch": null
+    },
+    {
+      "name": "siblings",
+      "subject": "cases",
+      "clock": "real",
+      "steps": 3,
+      "stepsCompared": 3,
+      "mismatch": null
+    },
+    {
+      "name": "siblings, replace",
+      "subject": "cases",
+      "clock": "real",
+      "steps": 3,
+      "stepsCompared": 3,
+      "mismatch": null
+    },
+    {
+      "name": "siblings with a fallback, error",
+      "subject": "cases",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "three siblings",
+      "subject": "cases",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "nested calls, replace",
+      "subject": "cases",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "broken first sibling",
+      "subject": "cases",
+      "clock": "real",
+      "steps": 3,
+      "stepsCompared": 3,
+      "mismatch": null
+    },
+    {
+      "name": "stays and leaves, error",
+      "subject": "cases",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
     }
   ],
   "generated": [
@@ -117,9 +261,9 @@
   ],
   "problems": [],
   "totals": {
-    "handWritten": 10,
+    "handWritten": 28,
     "generatedSequences": 25,
-    "stepsCompared": 228,
+    "stepsCompared": 339,
     "mismatches": 0
   }
 }

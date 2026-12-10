@@ -6,41 +6,58 @@ import type { Store } from "@tanstack/hotkeys/adapter";
 import type { HotkeysContext, HotkeysShare } from "./HotkeysProvider.js";
 export declare const anyOf: <A>() => Schema.declare<A, A>;
 export declare const byReference: <A>(value: A) => A;
-export declare const identityOf: (value: object) => number;
 export declare const rethrow: (failure: {
     readonly cause: Cause.Cause<unknown>;
 }) => never;
+interface Place {
+    readonly notify: () => void;
+    readonly drawAgain: () => void;
+    readonly afterFlush: (run: () => void) => () => void;
+    readonly fail: (cause: Cause.Cause<unknown>) => void;
+}
 export declare class Cell {
-    emit: (() => void) | undefined;
-    started: boolean;
+    place: Place | undefined;
     queued: boolean;
-    context: unknown;
+    missed: boolean;
+    drawing: number;
+    drawn: {
+        readonly causes: ReadonlyArray<unknown>;
+        readonly parts: unknown;
+    } | undefined;
     data: any;
     private watches;
     private subscribed;
     private slots;
-    private pending;
-    private rendering;
-    private flushed;
+    private works;
     readonly check: () => void;
     begin(): void;
     select<S, R>(store: Store<S>, select: (state: S) => R): R;
     effect(run: () => (() => void) | void, deps?: ReadonlyArray<unknown>): void;
-    flush(again?: boolean): void;
+    release(): void;
+    register(): void;
+    private clean;
     close(): void;
 }
-export declare const render: <A>(cell: Cell, context: unknown, run: () => A) => A;
+export declare const render: <A>(cell: Cell, causes: ReadonlyArray<unknown>, run: () => A) => A;
+export declare const keeping: <Parts, Content>(view: (parts: Parts) => Content) => ((parts: Parts) => Content);
 export declare const Message: UiSchema.TaggedEnum<{
+    readonly Drawn: Schema.TaggedStruct<"Drawn", {}>;
     readonly Notified: Schema.TaggedStruct<"Notified", {}>;
 }>;
-export declare const watching: (cell: Cell, input: object, tick: number) => readonly [Subscription.Subscription<{
+export declare const watching: (cell: Cell) => readonly [Subscription.Subscription<{
+    readonly _tag: "Drawn";
+} | {
     readonly _tag: "Notified";
-}, never>, Subscription.Subscription<never, never>];
-export declare const bump: <A>($: {
-    readonly evolve: (fields: {
-        readonly tick: (tick: number) => number;
-    }) => A;
-}) => A;
+}, never>];
+export declare const Ticks: {
+    tick: Schema.Number;
+    drawn: Schema.Number;
+};
+export declare const noTicks: {
+    tick: number;
+    drawn: number;
+};
+export declare const increment: (count: number) => number;
 export type Failure = {
     readonly cause: Cause.Cause<unknown>;
 };

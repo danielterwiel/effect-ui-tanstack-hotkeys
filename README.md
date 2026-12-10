@@ -99,14 +99,14 @@ Not exposed, on purpose: `useHotkeyRegistrations`, `useHotkeyScopesState`, `useH
 
 - A hook is a call in a view (see "Usage"), not a function call: `useHotkey` in a function body has no equivalent in Effect UI.
 - `view` is the third argument of every call, `HotkeysProvider` included, not a property of the options as in Effect UI's own component call `(h, { props, view })`. The adapters of this family share that call shape, chosen because TypeScript types a later argument after the options. A call with `view` inside the options does not compile.
-- Effects of a call run in the render pass that mounts it, in render order of the calls (parent first), where React runs effects after the commit and children before parents. So a hotkey answers as soon as the mount has returned: in Chromium, Control+S pressed at once after the mount, in a microtask, in the next task and later ran the callback each time, as in the original when it is mounted inside `flushSync`; after a plain `root.render` the original missed the first three of those presses. A sequence whose first key comes that early completes (`test/native/early-window.test.ts`).
-- A `target` given as a `{ current }` object that the view itself fills is empty in that pass: the hotkey is registered on the element one task later, where React has filled the ref before it registers. The first call mounted after another call's view threw in its first render can wait for that task too.
+- The calls of an update register together once its flush is done: the view is in the document, its mounts have run and the calls that leave have let go of their hotkeys, as with React's effects. So a hotkey answers as soon as the mount has returned, and two screens that share a hotkey swap without a conflict. The order among the calls is that of the render (parent first), where React runs children before parents. After a plain `root.render`, without `flushSync`, the original registers later than this adapter: it missed keys pressed at once after the mount. One case is a microtask later than the flush: a page that has its own `Renderer.onFlush` callbacks and gets a hotkey in an update. The browser still gets no event in between (`test/native/early-window.test.ts`, `test/native/update-order.test.ts`).
+- When one hotkey of a `UseHotkeys` list cannot be registered, the ones before it in the list are released too. In the original they stay registered and keep running their callbacks after the fallback is drawn (seen in Chromium).
 - No server snapshot of the platform: React's `useFormatForDisplay` warns once when it formats during server rendering and shows `linux` on the server; this adapter shows the detected platform and never warns. Effect UI also sends no state for a `HotkeysProvider` (it does not encode as JSON), so the client builds the tree under it fresh instead of hydrating it. The output is the same. The upstream test `hydrates without a mismatch` fails for this and is listed under "Upstream tests that fail".
 - `UseHotkey`, `UseHotkeys` and the others take their arguments as `props`, and a callback in `props` is compared by reference like any prop.
 
-### When a view throws
+### When a view throws or a hotkey cannot be registered
 
-What the options `fallback` and `onFailure` do when the view of a call throws (`test/native/failure.test.ts`):
+What the options `fallback` and `onFailure` do when the view of a call throws (`test/native/failure.test.ts`), and when its registration does, for instance with `conflictBehavior: "error"` and a hotkey that is taken (`test/native/update-order.test.ts`):
 
 | Options | One of the eight calls | `HotkeysProvider` |
 | --- | --- | --- |
@@ -115,7 +115,7 @@ What the options `fallback` and `onFailure` do when the view of a call throws (`
 | `onFailure: (failure) => message` | the owner gets the message once, the call's place is left empty, the rest of the page stays | the same |
 | both | the fallback is drawn and the owner gets the message once | the same |
 
-In every case Effect UI logs the failure, and a hotkey of the failed call is off.
+In every case Effect UI logs the failure, and a hotkey of the failed call is off. The failure stays with the call that caused it: of two siblings with one hotkey and `"error"` the first one works and the second one draws its fallback, and a call whose view throws in its first render does not hold up the hotkeys of the others. Where nothing catches the failure, the root is emptied a microtask later, where React throws out of `flushSync`.
 
 ### One copy of the core
 
@@ -134,37 +134,45 @@ The adapter was checked against `@tanstack/react-hotkeys` 0.22.0 on React 19.2.8
 | Check | Result | Report | Command | Clock |
 | --- | --- | --- | --- | --- |
 | Upstream's own tests of the React package: 108 tests in 16 files | 97 run from upstream's files, with only what the files import changed: 1 of them fails and is listed below, 2 are skipped by upstream's own condition, the others pass. 11 need an API that is not exposed. 0 adapted, 0 not applicable, 0 missing. 98.5% of the original lines are unchanged (2,571 of 2,611) | [PARITY.md][parity] | `bun run check` | Real; happy-dom where upstream's `@vitest-environment` line asks for it (10 of the 14 test files), jsdom otherwise |
-| Tests written for this package: a hotkey set inside a click, a production mount, keys pressed at every moment between the mount and the first tasks after it (19), views that throw (10), a target that the view fills, and 23 type tests of what `view` and the callbacks receive | 32 and 23: all pass, the type tests against the source and against the built declarations | none | `bun run check` | Real, in jsdom |
-| The React original and the adapter side by side in Chromium, each in its own page, compared after the mount and after every step | 10 hand-written scenarios and 25 generated sequences, 228 steps compared, 0 mismatches. An adapter broken on purpose gave 10 mismatches | [ORACLE.md][oracle] | `bun run oracle` | Real |
-| Laws with independent models over generated histories, and mutants of the 8 source files against those laws | 8 laws with 8 models, 70 of 70 tests pass. Mutation score 54.6%: of 377 mutants the laws reject 206 and let 171 through | [LAWS.md][laws], [GAPS.md][gaps] | `bun run laws`, `bun run gap` | Real, in jsdom |
+| Tests written for this package: a hotkey set inside a click, a production mount, keys pressed at every moment between the mount and the first tasks after it (19), views that throw (10), a target that the view fills, the order of release and registration in an update and what a failed registration does (40), and 23 type tests of what `view` and the callbacks receive | 72 and 23: all pass, the type tests against the source and against the built declarations | none | `bun run check` | Real, in jsdom |
+| The React original and the adapter side by side in Chromium, each in its own page, compared after the mount and after every step | 28 hand-written scenarios and 25 generated sequences, 339 steps compared, 0 mismatches. An adapter broken on purpose gave 10 mismatches | [ORACLE.md][oracle] | `bun run oracle` | Real |
+| Laws with independent models over generated histories, and mutants of the 8 source files against those laws | 8 laws with 8 models, 70 of 70 tests pass. Mutation score 59.9%: of 426 mutants the laws reject 255 and let 171 through | [LAWS.md][laws], [GAPS.md][gaps] | `bun run laws`, `bun run gap` | Real, in jsdom |
 | Screenshots of both at the same 4 states, compared pixel by pixel | 4 pairs, worst difference 0.00% | [evidence/SCREENS.md][screens] | `bun run screens` | Real |
-| Speed and bundle size of both, medians of 12 runs for each side | first mount (a provider and 100 registered hotkeys) 13.4 ms against 11.1 ms (1.21x, slower); 1,000 key events against 100 hotkeys, mount included, 106.8 ms against 102.8 ms (1.04x, slower); bundle of a minimal page 73,426 bytes gzip against 68,116 (1.08x, larger, the Effect UI runtime included) | [BENCH.md][bench] | `bun run bench` | Real |
+| Speed and bundle size of both, medians of 12 runs for each side | first mount (a provider and 100 registered hotkeys) 13.0 ms against 10.9 ms (1.18x, slower); 1,000 key events against 100 hotkeys, mount included, 108.0 ms against 107.6 ms (1.00x); bundle of a minimal page 73,969 bytes gzip against 68,116 (1.09x, larger, the Effect UI runtime included) | [BENCH.md][bench] | `bun run bench` | Real |
 | A consumer's install | `node_modules` holds 3 packages: this one, `effect` and `@tanstack/hotkeys` 0.24.0 | none | `npm install <tarball> effect@4.2.1` in an empty project, then the list of `node_modules` | none |
 | The usage example of this file | compiles and runs against the built package (see "Usage"). The packed package was also installed with npm into an empty project, beside `effect` 4.2.1, and the example was run there from the README inside the package | none | `bun run check` | Real, in jsdom |
 
-`bun run check` runs 494 tests in all: 491 pass, 1 is the listed failure, 2 are skipped by upstream's own condition.
+`bun run check` runs 534 tests in all: 531 pass, 1 is the listed failure, 2 are skipped by upstream's own condition.
 
 ### Which tests are whose
 
 - `upstream/react-hotkeys/tests/` holds upstream's tests of the React package, byte for byte: 14 test files, and under `skills/` 2 more with the fixtures, solutions, graders and mistakes they import. The files under `test/react-hotkeys/tests/` are the same files with their import lines untouched. `react`, `@testing-library/react` and `../src/...` resolve to `test-support/` (a small hooks shim over the test harness) and `test/react-hotkeys/src/`: a function component that calls a hook runs again inside a call of the adapter per hook. The test environment is happy-dom where upstream's `@vitest-environment` line asks for it, jsdom otherwise; Node 26 needs `--no-experimental-webstorage` for its `localStorage`, set in `vitest.config.ts`.
 - The 2 skipped tests are upstream's `it.runIf(submission)` in its two skill tasks: they grade a submission, and none is given.
 - The server tests of `useFormatForDisplay` run through a `renderToString` shim that renders into a detached DOM node, because `HtmlServer.renderToHtml` is asynchronous and the test calls `renderToString` synchronously.
-- `test/native/` holds this repository's own tests: `rebind.test.ts`, `early-window.test.ts`, `failure.test.ts`, `target.test.ts`, `production.smoke.test.ts` and `view-inference.test-d.ts`. With the parts typed `unknown` the type tests give 36 errors, typed `any` 35. Types that hold the core's hotkey unions (tens of thousands of strings) are compared there with an identity helper of the test's own, because `expectTypeOf(…).toEqualTypeOf` did not finish on them in 40 s.
+- `test/native/` holds this repository's own tests: `rebind.test.ts`, `early-window.test.ts`, `update-order.test.ts`, `failure.test.ts`, `target.test.ts`, `production.smoke.test.ts` and `view-inference.test-d.ts`. With the parts typed `unknown` the type tests give 36 errors, typed `any` 35. Types that hold the core's hotkey unions (tens of thousands of strings) are compared there with an identity helper of the test's own, because `expectTypeOf(…).toEqualTypeOf` did not finish on them in 40 s.
 - `laws/hotkeys.oracle.test.ts` holds the laws (`@tanstack/oracles` 0.0.1).
 
 ### What the mutants leave out
 
-`bun run gap` changes the 8 source files in 377 small ways and the laws reject 206 (54.6%). Of the 171 that pass, 143 survive, 18 are in code no law reaches and 10 fail at setup. They are listed in [GAPS.md][gaps]: mostly Schema declarations that Effect UI never reads and setup-error paths in `binding.ts` and the provider. The upstream tests, `test/native/` and the comparison in Chromium are not part of this score; the line that registers a hotkey in the render pass and the one that lets `onFailure` work alone are covered by `test/native/`, not by the laws.
+`bun run gap` changes the 8 source files in 426 small ways and the laws reject 255 (59.9%). Of the 171 that pass, 133 survive, 27 are in code no law reaches and 11 fail at setup. They are listed in [GAPS.md][gaps]: mostly Schema declarations that Effect UI never reads and setup-error paths in `binding.ts` and the provider. The upstream tests, `test/native/` and the comparison in Chromium are not part of this score; the order of release and registration, the failure of a registration and the line that lets `onFailure` work alone are covered by `test/native/`, not by the laws.
 
-### What an independent review found
+### What independent reviews found
 
-The packed package was reviewed from a fresh clone, with scenarios of the review's own against both implementations in Chromium. Each finding is fixed:
+The packed package was reviewed twice from a fresh clone, with scenarios of the review's own against both implementations in Chromium. Each finding is fixed. The first review:
 
 - `onFailure` without a `fallback` was accepted by the types of the eight calls and never called. It is called now ("When a view throws").
 - This file said the core is installed once. That holds for the exact versions only; "Install" gives them and says what the bare names install.
-- A hotkey was registered one task after the mount (0.8 ms in Chromium), so a press before that did nothing and a sequence that began there did not complete. The call now registers in the render pass. The review's scenarios were run again after that: the one that presses keys from the end of a flushed mount on had differed and is now equal, and its 24 generated sequences still give 0 mismatches.
+- A hotkey was registered one task after the mount (0.8 ms in Chromium), so a press before that did nothing and a sequence that began there did not complete.
 
-The review itself was not repeated.
+A second review ran scenarios against the original, the code before that last fix and the code after it. The fix had moved the registration into the render pass, and that was too early:
+
+- A call that took the place of another one with the same hotkey registered before the old one was released: a false warning by default, an empty page with `conflictBehavior: "error"`.
+- A registration that threw emptied the page in place of drawing the call's `fallback`.
+- A call whose view threw in its first render delayed the hotkeys of the calls after it by a task.
+
+The calls now register when the flush is done. The second review's scenarios were run again in Chromium after that: 21 of them have a React side and 19 of those end as React does. The other two: a page with no fallback ends equally empty, and only React also reports an uncaught error; a target whose getter throws makes React's development build throw by itself, so there is nothing to compare. Most of these scenarios are now in `test/native/update-order.test.ts` and in the comparison (`oracle/cases.ts`).
+
+Neither review was repeated.
 
 ### What is not proven
 
@@ -172,7 +180,7 @@ The review itself was not repeated.
 - Every browser check ran in Chromium only.
 - Hydration: the one listed test fails. Server rendering was tried only through the shim described above.
 - The measurements of "One copy of the core" were made once, by hand, and are not repeated by `bun run check`. The devtools panel itself was not run: its files import `HotkeyManager` and `KeyStateTracker` from `@tanstack/hotkeys` and call `getInstance()`, and the measurement made the same calls from the same installed copy. The build with the core inside was this package's source bundled with the published core's built files, not a carried copy of the core's source.
-- The times of the bench move with the machine: two runs before the last change measured 15.1 ms against 13.5 ms (1.12x) and 12.4 ms against 10.9 ms (1.13x) for first mount, 104.1 ms against 108.5 ms and 98.4 ms against 99.1 ms for the key events, and a run while the machine was busy 23.2 ms against 19.4 ms (1.20x) and 219.0 ms against 203.0 ms (1.08x).
+- The times of the bench move with the machine, which was busy. Two rounds of this version gave 12.9 ms against 10.8 ms (1.19x) and 13.0 ms against 10.9 ms (1.18x) for first mount. An earlier version, which registered a task after the mount and missed keys pressed before that, gave 1.12x and 1.13x in the same rounds. In a profile the difference is in the core's own comparison of the 100 hotkeys with each other, which takes about a millisecond longer inside the task of the mount than in a task of its own; why was not established. For the key events the two rounds gave 1.01x and 1.00x.
 - The usage example is run in jsdom, not in a browser, with nothing stubbed. Its test presses Control+S until the hotkey answers, so it does not show how soon a hotkey works; `test/native/early-window.test.ts` does.
 
 ### Running the checks
@@ -202,7 +210,7 @@ The browser checks serve on `127.0.0.1`: port 4710 the comparison, 4711 the scre
 
 MIT. [LICENSE](https://github.com/danielterwiel/effect-ui-tanstack-hotkeys/blob/main/LICENSE), which is in the package, keeps upstream's text and copyright line (Copyright (c) 2026 Tanner Linsley) and adds the adapter's (Copyright (c) 2026 danielterwiel).
 
-The adapter is the counterpart of [`@tanstack/react-hotkeys`](https://github.com/TanStack/hotkeys) 0.22.0 by Tanner Linsley and the TanStack contributors (tag `@tanstack/react-hotkeys@0.22.0`, commit `24f618ff48e83d4dabd039860ee41408326800aa`), over `@tanstack/hotkeys` 0.24.0, the core at the same commit, which is a dependency and not part of this package's files. Nothing of the React package's source is copied: the adapter follows what its hooks do, in 343 lines of its own (types and blank lines erased, `bun run loc`). Upstream's tests are copied into the repository, not into the package. [UPSTREAM.md][upstream] lists what was taken and how to check it. This package is not affiliated with TanStack or its authors, nor endorsed by them.
+The adapter is the counterpart of [`@tanstack/react-hotkeys`](https://github.com/TanStack/hotkeys) 0.22.0 by Tanner Linsley and the TanStack contributors (tag `@tanstack/react-hotkeys@0.22.0`, commit `24f618ff48e83d4dabd039860ee41408326800aa`), over `@tanstack/hotkeys` 0.24.0, the core at the same commit, which is a dependency and not part of this package's files. Nothing of the React package's source is copied: the adapter follows what its hooks do, in 389 lines of its own (types and blank lines erased, `bun run loc`). Upstream's tests are copied into the repository, not into the package. [UPSTREAM.md][upstream] lists what was taken and how to check it. This package is not affiliated with TanStack or its authors, nor endorsed by them.
 
 Generated with Claude Code.
 

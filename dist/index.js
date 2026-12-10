@@ -1,6 +1,6 @@
 import { HotkeyRecorder, detectPlatform, formatForDisplay, getHotkeyManager, getKeyStateTracker, isAppHotkey, matchesHeldModifiers, publishAppHotkeysStore, resolveAppHotkey, toHotkeyRegistrationView } from "@tanstack/hotkeys";
-import { Cause, Equal, Schema } from "effect";
-import { Component, Subscription, UiSchema } from "effect/ui";
+import { Cause, Context, Effect, Equal, Exit, Schema, Scope } from "effect";
+import { Component, Renderer, Subscription, UiSchema } from "effect/ui";
 import { activateHotkeysProviderScope, createAppHotkeysStore, createHotkeyBindings, createStore, getHotkeysProviderScopeKey, mergeHotkeysProviderDefaults, prepareHotkeyDefinitions, withDefaults } from "@tanstack/hotkeys/adapter";
 export * from "@tanstack/hotkeys";
 // src/binding.ts
@@ -9,48 +9,40 @@ var byReference = (value) => {
 	if (typeof value === "object" && value !== null) Equal.byReferenceUnsafe(value);
 	return value;
 };
-var identities = /* @__PURE__ */ new WeakMap();
-var nextIdentity = 0;
-var identityOf = (value) => {
-	const known = identities.get(value);
-	if (known !== void 0) return known;
-	nextIdentity++;
-	identities.set(value, nextIdentity);
-	return nextIdentity;
-};
 var rethrow = (failure) => {
 	throw Cause.squash(failure.cause);
 };
-var sameDeps = (a, b) => a.length === b.length && a.every((value, index) => Object.is(value, b[index]));
-var detached = Symbol("detached");
+var sameAll = (a, b) => a.length === b.length && a.every((value, index) => Object.is(value, b[index]));
+var isDue = (slot, { deps }) => slot?.deps === void 0 || deps === void 0 || !sameAll(slot.deps, deps);
 var queue = [];
+var drawings = 0;
+var enqueues = 0;
+var asking;
 var Cell = class {
-	emit;
-	started = false;
+	place;
 	queued = false;
-	context = detached;
+	missed = false;
+	drawing = 0;
+	drawn;
 	data = {};
 	watches = [];
 	subscribed = /* @__PURE__ */ new Map();
 	slots = [];
-	pending = [];
-	rendering = 0;
-	flushed = 0;
+	works = [];
 	check = () => {
 		for (const watch of this.watches) {
 			const state = watch.store.get();
 			if (Object.is(state, watch.state)) continue;
 			watch.state = state;
 			if (!Object.is(watch.select(state), watch.seen)) {
-				this.emit?.();
+				this.place?.notify();
 				return;
 			}
 		}
 	};
 	begin() {
-		this.rendering++;
 		this.watches = [];
-		this.pending = [];
+		this.works = [];
 	}
 	select(store, select) {
 		const state = store.get();
@@ -64,92 +56,152 @@ var Cell = class {
 		return seen;
 	}
 	effect(run, deps) {
-		this.pending.push({
+		this.works.push({
 			run,
 			deps
 		});
 	}
-	flush(again = false) {
-		if (!again && this.flushed === this.rendering) return;
-		this.flushed = this.rendering;
+	release() {
 		const stores = new Set(this.watches.map((watch) => watch.store));
 		for (const [store, off] of this.subscribed) if (!stores.has(store)) {
 			off();
 			this.subscribed.delete(store);
 		}
-		for (const store of stores) if (!this.subscribed.has(store)) this.subscribed.set(store, store.subscribe(this.check).unsubscribe);
-		this.pending.forEach((next, index) => {
-			const slot = this.slots[index] ??= {
-				ran: false,
-				deps: void 0,
-				cleanup: void 0
+		this.works.forEach((work, index) => {
+			if (isDue(this.slots[index], work)) this.clean(index);
+		});
+	}
+	register() {
+		for (const { store } of this.watches) if (!this.subscribed.has(store)) this.subscribed.set(store, store.subscribe(this.check).unsubscribe);
+		this.works.forEach((work, index) => {
+			if (isDue(this.slots[index], work)) this.slots[index] = {
+				deps: work.deps,
+				cleanup: work.run()
 			};
-			if (slot.ran && next.deps !== void 0 && slot.deps !== void 0 && sameDeps(slot.deps, next.deps)) return;
-			if (typeof slot.cleanup === "function") slot.cleanup();
-			slot.ran = true;
-			slot.deps = next.deps;
-			slot.cleanup = next.run();
 		});
 		this.check();
 	}
+	clean(index) {
+		const slot = this.slots[index];
+		const cleanup = slot?.cleanup;
+		if (typeof cleanup !== "function") return;
+		slot.cleanup = void 0;
+		cleanup();
+	}
 	close() {
-		this.emit = void 0;
+		this.place = void 0;
+		if (asking?.cell === this) stopAsking();
 		for (const off of this.subscribed.values()) off();
 		this.subscribed.clear();
-		for (const slot of this.slots) {
-			if (typeof slot.cleanup === "function") slot.cleanup();
-			slot.cleanup = void 0;
-		}
+		this.slots.forEach((_slot, index) => this.clean(index));
 		this.slots = [];
-		this.started = false;
-		this.context = detached;
 	}
 };
-var startQueued = () => {
-	for (const cell of queue.splice(0)) {
+var guarded = (cell, step) => {
+	if (cell.place === void 0) return;
+	try {
+		cell[step]();
+	} catch (error) {
+		cell.place?.fail(Cause.die(error));
+	}
+};
+var commit = () => {
+	const cells = queue.filter((cell) => cell.place !== void 0).sort((a, b) => a.drawing - b.drawing);
+	queue = queue.filter((cell) => cell.place === void 0);
+	for (const cell of cells) cell.queued = false;
+	for (const cell of cells) guarded(cell, "release");
+	for (const cell of cells) guarded(cell, "register");
+};
+var stopAsking = () => {
+	const asked = asking;
+	asking = void 0;
+	asked?.stop();
+};
+var commitAsked = () => {
+	stopAsking();
+	commit();
+};
+var settle = (enqueued) => {
+	if (enqueued !== enqueues) return;
+	commitAsked();
+	for (const cell of queue) {
 		cell.queued = false;
-		if (!cell.started && cell.emit !== void 0) {
-			cell.started = true;
-			cell.flush();
-		}
+		cell.missed = true;
 	}
+	queue = [];
 };
-var render = (cell, context, run) => {
-	cell.begin();
-	const out = run();
-	if (cell.started) cell.flush();
-	else if (!cell.queued) {
+var enqueue = (cell) => {
+	if (!cell.queued) {
 		cell.queued = true;
 		queue.push(cell);
 	}
-	cell.context = context;
-	return out;
+	const enqueued = ++enqueues;
+	queueMicrotask(() => settle(enqueued));
 };
-var Message = UiSchema.TaggedEnum({ Notified: {} });
-var watching = (cell, input, tick) => [Subscription.direct("binding", identityOf(cell), null, (_context, controls) => {
-	cell.emit = () => controls.emit(Message.Notified());
-	if (queue[0] === cell) startQueued();
-	return {
-		start: () => {
-			startQueued();
-			if (!cell.started) {
-				cell.started = true;
-				cell.flush();
-			}
-		},
-		close: () => cell.close()
+var askForCommit = (cell) => {
+	if (asking !== void 0 || cell.place === void 0) return;
+	asking = {
+		cell,
+		stop: cell.place.afterFlush(commitAsked)
 	};
-}), Subscription.direct("rendered", `${tick}:${identityOf(input)}`, null, () => ({
-	start: () => {
-		startQueued();
-		cell.flush(true);
-	},
-	close: () => {}
-}))];
-var bump = ($) => $.evolve({ tick: (tick) => tick + 1 });
+	cell.place.drawAgain();
+};
+var repeated = false;
+var render = (cell, causes, run) => {
+	repeated = cell.drawn !== void 0 && sameAll(cell.drawn.causes, causes);
+	if (repeated) return cell.drawn.parts;
+	cell.begin();
+	const parts = run();
+	cell.drawn = {
+		causes,
+		parts
+	};
+	if (!cell.queued) cell.drawing = ++drawings;
+	enqueue(cell);
+	askForCommit(cell);
+	return parts;
+};
+var keeping = (view) => {
+	let last;
+	return (parts) => {
+		if (!repeated || last === void 0) last = { content: view(parts) };
+		return last.content;
+	};
+};
+var afterFlush = (context, run) => {
+	const scope = Scope.makeUnsafe();
+	Effect.runSyncWith(Context.add(context, Scope.Scope, scope))(Renderer.onFlush({ after: run }));
+	return () => Effect.runSync(Scope.close(scope, Exit.void));
+};
+var Message = UiSchema.TaggedEnum({
+	Notified: {},
+	Drawn: {}
+});
+var watching = (cell) => [Subscription.direct("binding", void 0, null, (context, controls) => {
+	cell.place = {
+		notify: () => controls.emit(Message.Notified()),
+		drawAgain: () => controls.emit(Message.Drawn()),
+		afterFlush: (run) => afterFlush(context, run),
+		fail: controls.fail
+	};
+	if (cell.missed) {
+		cell.missed = false;
+		enqueue(cell);
+	} else askForCommit(cell);
+	return () => cell.close();
+})];
+var Ticks = {
+	tick: Schema.Number,
+	drawn: Schema.Number
+};
+var noTicks = {
+	tick: 0,
+	drawn: 0
+};
+var increment = (count) => count + 1;
 var viewLast = (component) => ((h, options, view) => component(h, {
 	...options,
-	view
+	view: keeping(view)
 }));
 var define = (name, parts, provider) => {
 	const component = Component.define({
@@ -157,7 +209,7 @@ var define = (name, parts, provider) => {
 		props: anyOf(),
 		model: Schema.Struct({
 			cell: anyOf(),
-			tick: Schema.Number
+			...Ticks
 		}),
 		message: Message,
 		reads: { context: {
@@ -167,18 +219,25 @@ var define = (name, parts, provider) => {
 	}).make({
 		init: () => ({
 			cell: byReference(new Cell()),
-			tick: 0
+			...noTicks
 		}),
-		update: { Notified: ($) => bump($) },
-		subscriptions: ({ model, props }) => watching(model.cell, props.input, model.tick),
+		update: {
+			Notified: ($) => $.evolve({ tick: increment }),
+			Drawn: ($) => $.evolve({ drawn: increment })
+		},
+		subscriptions: ({ model }) => watching(model.cell),
 		parts: (p, model) => {
 			const context = p.reads.context;
-			return render(model.cell, context, () => parts(model.cell, p.props.input, context));
+			return render(model.cell, [
+				p.props.input,
+				context,
+				model.tick
+			], () => parts(model.cell, p.props.input, context));
 		}
 	});
 	return (h, options, view) => component(h, {
 		...options,
-		view,
+		view: keeping(view),
 		fallback: options.fallback ?? (options.onFailure ? void 0 : rethrow),
 		props: { input: byReference({ ...options.props }) }
 	});
@@ -191,7 +250,7 @@ var HotkeysShare = Component.define({
 	model: Schema.Struct({
 		cell: anyOf(),
 		store: anyOf(),
-		tick: Schema.Number
+		...Ticks
 	}),
 	message: Message,
 	reads: { outer: {
@@ -211,21 +270,28 @@ var HotkeysShare = Component.define({
 		const { appHotkeys, customHotkeys, onCustomHotkeysChange } = $.props;
 		return $.set({
 			cell: byReference(new Cell()),
-			tick: 0,
+			...noTicks,
 			store: appHotkeys ? byReference(createAppHotkeysStore(appHotkeys, {
 				...customHotkeys !== void 0 && { customHotkeys },
 				...onCustomHotkeysChange && { onCustomHotkeysChange }
 			})) : null
 		});
 	},
-	update: { Notified: ($) => bump($) },
-	subscriptions: ({ model, props }) => watching(model.cell, props, model.tick),
+	update: {
+		Notified: ($) => $.evolve({ tick: increment }),
+		Drawn: ($) => $.evolve({ drawn: increment })
+	},
+	subscriptions: ({ model }) => watching(model.cell),
 	parts: (p, model) => {
 		const cell = model.cell;
 		const store = model.store;
 		const outer = p.reads.outer;
 		const { appHotkeys, customHotkeys, onCustomHotkeysChange, scope, exclusive = false, enabled = true } = p.props;
-		return render(cell, outer, () => {
+		return render(cell, [
+			p.props,
+			outer,
+			model.tick
+		], () => {
 			const scopeKey = getHotkeysProviderScopeKey({
 				scope,
 				exclusive,
@@ -268,6 +334,10 @@ var hotkeysParts = (cell, props, context) => {
 		...defaults && { defaults },
 		appHotkeysStore
 	};
+	cell.effect(() => () => {
+		cell.data.bindings?.destroy();
+		cell.data.bindings = null;
+	}, []);
 	cell.effect(() => {
 		cell.data.bindings ??= createHotkeyBindings({ afterDelegatedHandlers: true });
 		cell.data.bindings.update(prepareHotkeyDefinitions(props.hotkeys, {
@@ -275,10 +345,6 @@ var hotkeysParts = (cell, props, context) => {
 			resolveTarget
 		}));
 	});
-	cell.effect(() => () => {
-		cell.data.bindings?.destroy();
-		cell.data.bindings = null;
-	}, []);
 };
 var UseHotkeys = define("UseHotkeys", hotkeysParts, HotkeysShare);
 // src/useHotkey.ts

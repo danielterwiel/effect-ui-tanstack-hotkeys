@@ -16,7 +16,7 @@ import {
   mergeHotkeysProviderDefaults
 } from "@tanstack/hotkeys/adapter"
 import type { HotkeysProviderScopeProps } from "@tanstack/hotkeys/adapter"
-import { anyOf, bump, byReference, Cell, Message, render, viewLast, watching } from "./binding.ts"
+import { anyOf, byReference, Cell, increment, Message, noTicks, render, Ticks, viewLast, watching } from "./binding.ts"
 import type { UseHotkeyCommonOptions } from "./useHotkey.ts"
 
 export interface HotkeysProviderOptions {
@@ -45,7 +45,7 @@ const NO_OPTIONS: HotkeysProviderOptions = {}
 export const HotkeysShare = Component.define({
   name: "HotkeysProvider",
   props: anyOf<HotkeysProviderProps>(),
-  model: Schema.Struct({ cell: anyOf<Cell>(), store: anyOf<AppHotkeysStore | null>(), tick: Schema.Number }),
+  model: Schema.Struct({ cell: anyOf<Cell>(), store: anyOf<AppHotkeysStore | null>(), ...Ticks }),
   message: Message,
   reads: { outer: { provider: "self", optional: true } },
   shares: {
@@ -67,21 +67,20 @@ export const HotkeysShare = Component.define({
     const { appHotkeys, customHotkeys, onCustomHotkeysChange } = $.props
     return $.set({
       cell: byReference(new Cell()),
-      tick: 0,
+      ...noTicks,
       store: appHotkeys
         ? byReference(createAppHotkeysStore(appHotkeys, { ...(customHotkeys !== undefined && { customHotkeys }), ...(onCustomHotkeysChange && { onCustomHotkeysChange }) }))
         : null
     })
   },
-  update: { Notified: ($) => bump($) },
-  subscriptions: ({ model, props }) =>
-    watching(model.cell, props, model.tick),
+  update: { Notified: ($) => $.evolve({ tick: increment }), Drawn: ($) => $.evolve({ drawn: increment }) },
+  subscriptions: ({ model }) => watching(model.cell),
   parts: (p, model) => {
     const cell: Cell = model.cell
     const store: AppHotkeysStore | null = model.store
     const outer = p.reads.outer
     const { appHotkeys, customHotkeys, onCustomHotkeysChange, scope, exclusive = false, enabled = true } = p.props
-    return render(cell, outer, () => {
+    return render(cell, [p.props, outer, model.tick], () => {
       const scopeKey = getHotkeysProviderScopeKey({
         scope,
         exclusive,

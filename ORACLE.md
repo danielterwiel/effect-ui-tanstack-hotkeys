@@ -6,9 +6,9 @@ Result: **PASS**
 
 | Measure | Count |
 | --- | --- |
-| Scenarios hand-written | 10 |
+| Scenarios hand-written | 28 |
 | Scenarios generated (sequences run, shrinking included) | 25 |
-| Steps compared | 228 |
+| Steps compared | 339 |
 | Mismatches | 0 |
 
 ## What is compared
@@ -39,6 +39,24 @@ Tags, every attribute (`role`, `aria-*`, `data-*` and the rest), text, the value
 | the recorder records a chord | `board` | real | 5 | 5 | equal |
 | the recorder can be cancelled | `board` | real | 3 | 3 | equal |
 | a recorded hotkey rebinds an app hotkey | `board` | real | 4 | 4 | equal |
+| swap | `cases` | real | 8 | 8 | equal |
+| swap, error | `cases` | real | 8 | 8 | equal |
+| swap, replace | `cases` | real | 8 | 8 | equal |
+| swap with a fallback, error | `cases` | real | 8 | 8 | equal |
+| places, error | `cases` | real | 8 | 8 | equal |
+| places, replace | `cases` | real | 8 | 8 | equal |
+| screens under a provider | `cases` | real | 8 | 8 | equal |
+| nested place | `cases` | real | 8 | 8 | equal |
+| nested place, error | `cases` | real | 8 | 8 | equal |
+| provider key | `cases` | real | 5 | 5 | equal |
+| registration fails | `cases` | real | 3 | 3 | equal |
+| siblings | `cases` | real | 3 | 3 | equal |
+| siblings, replace | `cases` | real | 3 | 3 | equal |
+| siblings with a fallback, error | `cases` | real | 6 | 6 | equal |
+| three siblings | `cases` | real | 5 | 5 | equal |
+| nested calls, replace | `cases` | real | 5 | 5 | equal |
+| broken first sibling | `cases` | real | 3 | 3 | equal |
+| stays and leaves, error | `cases` | real | 6 | 6 | equal |
 
 ## Generated scenarios
 

@@ -1,7 +1,42 @@
-import type { OracleSuite, Step } from "./kit/types.ts"
+import type { Json, OracleSuite, Scenario, Step } from "./kit/types.ts"
+import type { CaseParams } from "./cases.ts"
 
 const click = (id: string): Step => ({ type: "click", target: `[data-testid=${id}]` })
 const key = (name: string): Step => ({ type: "key", key: name })
+
+const show = (screen: number): Step => ({ type: "call", command: "show", args: [screen] })
+const registered: Step = { type: "call", command: "registered" }
+
+const of = (params: CaseParams, steps: ReadonlyArray<Step>): Scenario => ({
+  name: `${params.of}${params.conflict ? `, ${params.conflict}` : ""}`,
+  subject: "cases",
+  params: params as unknown as Json,
+  steps: [registered, ...steps]
+})
+
+const s = key("Control+s")
+const toTheNextAndBack = [s, show(1), s, registered, show(0), s, registered]
+
+const cases: ReadonlyArray<Scenario> = [
+  of({ of: "swap" }, toTheNextAndBack),
+  of({ of: "swap", conflict: "error" }, toTheNextAndBack),
+  of({ of: "swap", conflict: "replace" }, toTheNextAndBack),
+  of({ of: "swap with a fallback", conflict: "error" }, toTheNextAndBack),
+  of({ of: "places", conflict: "error" }, toTheNextAndBack),
+  of({ of: "places", conflict: "replace" }, toTheNextAndBack),
+  of({ of: "screens under a provider" }, toTheNextAndBack),
+  of({ of: "nested place" }, toTheNextAndBack),
+  of({ of: "nested place", conflict: "error" }, toTheNextAndBack),
+  of({ of: "provider key" }, [key("Control+o"), show(1), key("Control+o"), registered]),
+  of({ of: "registration fails" }, [s, registered]),
+  of({ of: "siblings" }, [s, registered]),
+  of({ of: "siblings", conflict: "replace" }, [s, registered]),
+  of({ of: "siblings with a fallback", conflict: "error" }, [s, registered, show(1), s, registered]),
+  of({ of: "three siblings" }, [key("Control+a"), s, key("Control+e"), registered]),
+  of({ of: "nested calls", conflict: "replace" }, [s, show(1), s, registered]),
+  of({ of: "broken first sibling" }, [s, registered]),
+  of({ of: "stays and leaves", conflict: "error" }, [...toTheNextAndBack.slice(0, 4), key("Control+e")])
+]
 
 export const suite: OracleSuite = {
   scenarios: [
@@ -22,7 +57,8 @@ export const suite: OracleSuite = {
     { name: "a hotkey set from a click works at once", subject: "board", steps: [click("rebind"), key("Meta+e"), key("Meta+e")] },
     { name: "the recorder records a chord", subject: "board", steps: [click("record"), key("Meta+k"), key("Meta+k"), click("record"), key("Escape")] },
     { name: "the recorder can be cancelled", subject: "board", steps: [click("record"), click("cancel"), key("Meta+k")] },
-    { name: "a recorded hotkey rebinds an app hotkey", subject: "board", steps: [click("record"), key("Meta+k"), key("Meta+o"), key("Meta+k")] }
+    { name: "a recorded hotkey rebinds an app hotkey", subject: "board", steps: [click("record"), key("Meta+k"), key("Meta+o"), key("Meta+k")] },
+    ...cases
   ],
   generated: [
     {

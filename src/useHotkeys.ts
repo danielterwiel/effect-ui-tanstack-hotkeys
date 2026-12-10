@@ -32,14 +32,14 @@ export const hotkeysParts = (cell: Cell, props: HotkeysProps, context: HotkeysCo
   const defaults = context?.defaultOptions.hotkey
   const appHotkeysStore = appStoreOf(cell, context)
   const latest = { commonOptions: props.commonOptions ?? {}, ...(defaults && { defaults }), appHotkeysStore }
-  cell.effect(() => {
-    cell.data.bindings ??= createHotkeyBindings({ afterDelegatedHandlers: true })
-    cell.data.bindings.update(prepareHotkeyDefinitions(props.hotkeys, { ...latest, resolveTarget }))
-  })
   cell.effect(() => () => {
     cell.data.bindings?.destroy()
     cell.data.bindings = null
   }, [])
+  cell.effect(() => {
+    cell.data.bindings ??= createHotkeyBindings({ afterDelegatedHandlers: true })
+    cell.data.bindings.update(prepareHotkeyDefinitions(props.hotkeys, { ...latest, resolveTarget }))
+  })
   return undefined
 }
 

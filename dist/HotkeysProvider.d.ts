@@ -20,10 +20,13 @@ export interface HotkeysProviderProps<T extends AppHotkeys = AppHotkeys> extends
     readonly defaultOptions?: HotkeysProviderOptions;
 }
 export declare const HotkeysShare: Component.Headless<HotkeysProviderProps<Readonly<Record<string, import("@tanstack/hotkeys").AppHotkey<string, import("@tanstack/hotkeys").HotkeySequence | import("@tanstack/hotkeys").HotkeyChord | null>>>>, never, void, never, never, Component.Shared<"HotkeysProvider">, HotkeysContext, never, never, {
+    readonly tick: number;
+    readonly drawn: number;
     readonly cell: Cell;
     readonly store: AppHotkeysStore<Readonly<Record<string, import("@tanstack/hotkeys").AppHotkey<string, import("@tanstack/hotkeys").HotkeySequence | import("@tanstack/hotkeys").HotkeyChord | null>>>> | null;
-    readonly tick: number;
 }, {
+    readonly _tag: "Drawn";
+} | {
     readonly _tag: "Notified";
 }, {}>;
 export declare const HotkeysProvider: <Msg, RV = never, RF = never>(h: import("effect/ui/View").HelperBase<Msg, unknown>, options: {
